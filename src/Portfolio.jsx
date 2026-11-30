@@ -52,6 +52,7 @@ import RethinkHero from "./components/RethinkHero";
 import MatchaCup from "./components/MatchaCup";
 import ContactReceipt from "./components/ContactReceipt";
 import WorkRail from "./components/WorkRail";
+import SnapshotStrip from "./components/SnapshotStrip";
 import AboutLabel from "./components/AboutLabel";
 import SkillsOrder from "./components/SkillsOrder";
 import PickupWindow from "./components/PickupWindow";
@@ -361,6 +362,7 @@ export default function Portfolio({ theme = "dark" }) {
       <main>
         <RethinkHero isMobile={isMobile} />
         <LiveTicket isMobile={isMobile} />
+        <SnapshotStrip projects={featuredProjects} />
 
 
         {/* ── HERO-ABOUT DIVIDER ── */}
