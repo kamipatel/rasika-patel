@@ -68,8 +68,14 @@ export default function WorkRail({ projects, reduced, isMobile }) {
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const io = new IntersectionObserver(([en]) => document.body.classList.toggle("in-work", en.isIntersecting), { threshold: 0.15 });
+    const live = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? live.add(en.target) : live.delete(en.target)));
+      document.body.classList.toggle("in-work", live.size > 0);
+    }, { threshold: 0.15 });
     io.observe(el);
+    const snap = document.querySelector(".snap");
+    if (snap) io.observe(snap);
     return () => { io.disconnect(); document.body.classList.remove("in-work"); };
   }, []);
   const go = (dir) => scrollerRef.current?.scrollBy({ left: dir * step(), behavior });
