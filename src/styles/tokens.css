@@ -1,0 +1,42 @@
+/*
+ * Design tokens for the matcha-cafe portfolio.
+ * Every value here is one the site already uses (see src/styles/theme.md).
+ * New CSS reads these instead of repeating hex codes. The older blocks in
+ * index.css still hold their own copies; swap them over when you touch them.
+ */
+:root {
+  /* color: the cafe palette */
+  --mx-ink: #17301F;          /* text and borders on light surfaces */
+  --mx-lime: #CBD981;         /* hero and Skills background */
+  --mx-lime-soft: #DCE6AE;    /* behind screenshots */
+  --mx-oat: #E8E1C3;          /* Work section background */
+  --mx-foam: #FBFDF4;         /* card faces */
+  --mx-leaf: #4A6B2F;         /* hard offset shadows */
+  --mx-leaf-deep: #2f5a1f;    /* hand-lettered accents, scrollbars */
+  --mx-night: #14201A;        /* dark page background */
+  --mx-stage-dark: #0A0F0C;   /* backdrop for screenshots that ship dark */
+
+  /* motion */
+  --mx-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mx-t-press: 160ms;        /* press and small color changes */
+  --mx-t-hover: 200ms;        /* hover lift, tilt settling */
+  --mx-t-enter: 260ms;        /* a page or block arriving */
+  --mx-t-exit: 140ms;         /* a page leaving: always shorter than enter */
+  --mx-t-draw: 700ms;         /* bars filling as they scroll into view */
+
+  /* layout and spacing */
+  --mx-gutter: clamp(24px, 6vw, 80px);
+  --mx-section-y: clamp(60px, 8vw, 96px);
+  --mx-max: 1200px;
+  --mx-cup-lane: 262px;       /* room kept on desktop for the pinned cup */
+
+
+  /* shape */
+  --mx-border: 2px;
+  --mx-radius-card: 28px;
+  --mx-radius-sharp: 6px;
+  --mx-radius-leaf: 36px 6px 36px 6px;
+  --mx-shadow-step: 6px;      /* offset of the hard shadow */
+  --mx-notch: 22px;           /* ticket notch diameter */
+  --mx-curve-h: 44px;         /* height of the curved section edges */
+}
