@@ -31,6 +31,7 @@
 }
 [data-block="work"]::before,
 
+
 [data-block="contact"]::before { transform: translateY(calc(-100% + 1px)) scaleX(-1); }
 /* the quick look strip sits above About, so give its bottom edge room for the curve */
 .snap { padding-bottom: calc(clamp(32px, 4vw, 52px) + var(--mx-curve-h)); }
@@ -62,10 +63,11 @@
 @media (max-width: 420px) { .wk-case > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .wk-ba { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 10px 0 0; padding: 8px 10px; background: var(--mx-lime-soft); border-radius: 4px; font: 700 14px var(--mono); color: var(--mx-ink); }
 
+
 /* shapes: round is the default look from index.css */
 
 .wk-card { --wk-bg: var(--mx-oat); }
-.wk-card[data-shape] .wk-link { transition: transform var(--mx-t-hover) var(--mx-ease-out), box-shadow var(--mx-t-hover) var(--mx-ease-out), rotate var(--mx-t-hover) var(--mx-ease-out); }
+.wk-link { transition: transform var(--mx-t-hover) var(--mx-ease-out), box-shadow var(--mx-t-hover) var(--mx-ease-out), rotate 240ms var(--mx-ease-out); }
 @media (hover: hover) and (pointer: fine) { .wk-card[data-shape] .wk-link:hover { rotate: 0deg; } }
 
 .wk-card[data-shape="tilt"] .wk-link { border-radius: var(--mx-radius-leaf); rotate: 0.9deg; }
@@ -94,6 +96,7 @@
 .cs { display: grid; gap: 28px; margin: 8px 0 56px; }
 @media (min-width: 820px) {
   .cs--split { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 40px; align-items: start; }
+
   .cs-stage { position: sticky; top: 96px; }
 }
 
@@ -126,6 +129,7 @@
 .ba-vals { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font: 800 26px/1.1 var(--display); letter-spacing: -0.6px; color: var(--text-light); }
 .ba-b { opacity: 0.6; }
 .ba-arrow { font-weight: 400; }
+
 .ba-a { color: var(--accent); }
 .ba-track { position: relative; display: block; height: 10px; border-radius: 2px; background: var(--border); overflow: hidden; }
 .ba-bar { position: absolute; left: 0; top: 0; height: 100%; display: block; }
@@ -147,18 +151,63 @@
 .tm-by { display: grid; gap: 2px; font: 400 15px/1.4 var(--body); }
 .tm-by strong { font-weight: 700; }
 
-/* ── scroll-linked rise and bar fill: enhancement only ── */
+/* ── scroll-linked bar fill: enhancement only ──
+   The before/after bar grows from the starting value to the result as it
+   scrolls into view. Text blocks no longer rise in one by one: the page keeps
+   a single orchestrated moment (the hero pour) instead of a reveal on every block. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .cs-block { animation: mx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
     .ba-bar--after { animation: mx-fill linear both; animation-timeline: view(); animation-range: entry 15% cover 45%; }
   }
 }
-@keyframes mx-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes mx-fill { from { transform: scaleX(var(--from, 1)); } to { transform: scaleX(1); } }
+
+
+/* ══ Interactive polish pass ══ */
+
+/* Work rail: where you are. The counter, a hint underneath, and a straw that
+   fills with matcha as you swipe through the menu. */
+.wk-where { display: grid; gap: 10px; min-width: 0; }
+.wk-status { font-variant-numeric: tabular-nums; }
+.wk-hint { display: block; margin-top: 2px; }
+.wk-straw { position: relative; display: block; width: clamp(160px, 46vw, 260px); height: 14px; border: var(--mx-border) solid var(--mx-ink); border-radius: 999px; background: var(--mx-foam); overflow: hidden; }
+.wk-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, var(--mx-lime) 0 38%, var(--mx-leaf) 38%); transform-origin: left center; transform: scaleX(0.3); }
+
+/* The card the counter is on is "picked up": it lifts and sits level. The lift
+   is on the list item (with the `translate` property) so it never fights the
+   press transform on the link, and the ticket notches move with the card. */
+.wk-card { transition: translate 240ms var(--mx-ease-out); }
+.wk-card[data-current="true"] { translate: 0 -6px; }
+.wk-card[data-current="true"] .wk-link { rotate: 0deg; box-shadow: var(--mx-shadow-step) calc(var(--mx-shadow-step) + 4px) 0 var(--mx-leaf); }
+
+/* Role and dates on their own lines instead of a dotted string. */
+.wk-meta > span { display: block; }
+.wk-when { font-size: 14px; opacity: 0.8; }
+
+/* Press feedback on the remaining pressables that had none, and no grey tap flash
+   where a press state already answers the tap. */
+.link-card { transition: transform var(--mx-t-press) var(--mx-ease-out), border-color var(--mx-t-press) ease !important; }
+.link-card:active { transform: scale(0.98); }
+.wk-link, .wk-btn, .pk-link, .pk-send, .snap-card, .link-card, .ar-cta, .ar-back { -webkit-tap-highlight-color: transparent; }
+
+/* The receipt feeds up out of a till slot when Contact scrolls into view. */
+.rc-till { width: 100%; margin: 0 auto clamp(32px, 5vw, 56px); font-variant-numeric: tabular-nums; }
+.rc-paper-window { overflow: hidden; margin: 0 -18px; padding: 0 18px; }
+.rc-paper { transform: translateY(101%); }
+.rc-till[data-printed="true"] .rc-paper { animation: rc-feed 1.5s steps(16, end) forwards; }
+
+@keyframes rc-feed { from { transform: translateY(101%); } to { transform: translateY(0); } }
+.rc-slot { position: relative; height: 16px; margin: -4px -16px 0; border-radius: 8px; background: var(--mx-lime); box-shadow: inset 0 4px 0 var(--mx-stage-dark), 0 3px 0 var(--mx-leaf); }
+
+/* Type: balanced headings, no lone last words in paragraphs, fixed-width digits wherever numbers sit together. */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.cs-stats strong, .ba-vals, .wk-ba, .float-deco { font-variant-numeric: tabular-nums; }
 
 /* ── reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
-  .snap-card, .wk-card[data-shape] .wk-link { transition: none; }
+  .snap-card, .wk-link, .wk-card, .link-card { transition: none !important; }
   .snap-card:hover, .wk-card[data-shape] .wk-link:hover { rotate: none; }
+  .link-card:active { transform: none; }
+  .rc-paper, .rc-till[data-printed="true"] .rc-paper { transform: none; animation: none; }
 }
