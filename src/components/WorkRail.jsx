@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Mockup from "./Mockup";
+import Testimonials from "./Testimonials";
 import { shots } from "../data/shots";
+import { caseFacts, FEATURED_CASES } from "../data/caseFacts";
 
 /*
  * "The menu": selected work on one native sideways scroller, the same on
@@ -22,10 +24,20 @@ const Chevron = ({ dir }) => (
   </svg>
 );
 
+/* Card shapes cycle so the rail is not a row of identical rounded rectangles. */
+const FEATURE_SHAPES = ["round", "ticket", "round", "ticket"];
+const SHORT_SHAPES = ["tilt", "stamp", "round", "ticket", "tilt", "stamp"];
+
 export default function WorkRail({ projects, reduced, isMobile }) {
   const scrollerRef = useRef(null);
+
+  /* Deep case studies lead and get big cards; the rest are shorter. */
+  const ordered = [
+    ...FEATURED_CASES.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean),
+    ...projects.filter((p) => !FEATURED_CASES.includes(p.slug)),
+  ];
   const [pos, setPos] = useState({ current: 1, atStart: true, atEnd: false });
-  const total = projects.length;
+  const total = ordered.length;
 
   const measure = useCallback(() => {
     const el = scrollerRef.current;
@@ -51,34 +63,32 @@ export default function WorkRail({ projects, reduced, isMobile }) {
     window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(raf);
+
       el.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, [measure, projects.length]);
 
   const behavior = reduced ? "auto" : "smooth";
-  const step = () => {
-    const el = scrollerRef.current;
-    const card = el?.querySelector("[data-wk-card]");
-    if (!card) return 320;
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    return card.offsetWidth + gap;
-  };
   const wrapRef = useRef(null);
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const live = new Set();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => (en.isIntersecting ? live.add(en.target) : live.delete(en.target)));
-      document.body.classList.toggle("in-work", live.size > 0);
-    }, { threshold: 0.15 });
+    const io = new IntersectionObserver(([en]) => document.body.classList.toggle("in-work", en.isIntersecting), { threshold: 0.15 });
     io.observe(el);
-    const snap = document.querySelector(".snap");
-    if (snap) io.observe(snap);
     return () => { io.disconnect(); document.body.classList.remove("in-work"); };
   }, []);
-  const go = (dir) => scrollerRef.current?.scrollBy({ left: dir * step(), behavior });
+  /* Cards have different widths, so move to the next or previous card's left
+     edge instead of a fixed distance. */
+  const go = (dir) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
+    const lefts = [...el.querySelectorAll("[data-wk-card]")].map((c) => c.offsetLeft - pad);
+    const here = el.scrollLeft;
+    const target = dir > 0 ? lefts.find((l) => l > here + 8) : [...lefts].reverse().find((l) => l < here - 8);
+    el.scrollTo({ left: target ?? (dir > 0 ? el.scrollWidth : 0), behavior });
+  };
 
   const onKeyDown = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -86,6 +96,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
     if (!el) return;
     if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+
     else if (e.key === "Home") { e.preventDefault(); el.scrollTo({ left: 0, behavior }); }
     else if (e.key === "End") { e.preventDefault(); el.scrollTo({ left: el.scrollWidth, behavior }); }
   };
@@ -113,27 +124,55 @@ export default function WorkRail({ projects, reduced, isMobile }) {
           aria-label="Selected work. Scroll sideways, or use the left and right arrow keys."
           onKeyDown={onKeyDown}
         >
-          {projects.map((p, i) => {
+          {ordered.map((p, i) => {
             const shot = shots[p.slug] || {};
+            const facts = caseFacts[p.slug] || {};
+            const feature = FEATURED_CASES.includes(p.slug);
+            const shape = feature ? FEATURE_SHAPES[i % FEATURE_SHAPES.length] : SHORT_SHAPES[(i - FEATURED_CASES.length) % SHORT_SHAPES.length];
+
+            const stageH = feature ? (isMobile ? 250 : 300) : (isMobile ? 190 : 200);
             const to = p.href ?? `/projects/${p.slug}`;
             const titleId = `wk-t-${p.slug}`;
             const metaId = `wk-m-${p.slug}`;
+            const pair = facts.beforeAfter?.[0];
             return (
-              <li className="wk-card" key={p.slug} data-wk-card>
+              <li className={`wk-card ${feature ? "wk-card--feature" : "wk-card--short"}`} data-shape={shape} style={{ "--wk-stage-h": `${stageH}px` }} key={p.slug} data-wk-card>
                 <Link to={to} className="wk-link" draggable={false} aria-labelledby={titleId} aria-describedby={metaId}>
+                  {feature && <span className="wk-stamp" aria-hidden="true">Case study</span>}
                   <span className="wk-stage">
-                    <Mockup slug={p.slug} height={isMobile ? 250 : 290} decorative eager={i < 2} />
+                    <Mockup slug={p.slug} height={stageH} decorative eager={i < 2} />
                   </span>
                   <span className="wk-body">
                     <h3 className="wk-title" id={titleId}>{p.title}</h3>
                     <p className="wk-meta" id={metaId}>{p.role} · {p.timeline}</p>
-                    <p className="wk-line">{p.oneLiner ?? p.desc}</p>
-                    {shot.result && <p className="wk-result">{shot.result}</p>}
-                    <p className="wk-tools">
-                      {shot.tools?.length
-                        ? <><b>Built with</b> {shot.tools.join(", ")}</>
-                        : <><b>Focus</b> {p.tags.slice(0, 3).join(", ")}</>}
-                    </p>
+                    {feature ? (
+                      <>
+                        {facts.structure?.length > 0 && (
+                          <dl className="wk-case">
+                            {facts.structure.map((row) => (
+                              <div key={row.label}><dt>{row.label}</dt><dd>{row.text}</dd></div>
+                            ))}
+                          </dl>
+                        )}
+                        {pair && (
+                          <p className="wk-ba">
+                            <span>{pair.label}</span>
+                            <span><span className="mx-sr">from </span>{pair.before}<span aria-hidden="true"> → </span><span className="mx-sr"> to </span>{pair.after}</span>
+                          </p>
+                        )}
+                      </>
+                    ) : (
+
+                      <>
+                        <p className="wk-line">{p.oneLiner ?? p.desc}</p>
+                        {shot.result && <p className="wk-result">{shot.result}</p>}
+                        <p className="wk-tools">
+                          {shot.tools?.length
+                            ? <><b>Built with</b> {shot.tools.join(", ")}</>
+                            : <><b>Focus</b> {p.tags.slice(0, 3).join(", ")}</>}
+                        </p>
+                      </>
+                    )}
                     <span className="wk-cta" aria-hidden="true">Open case study</span>
                   </span>
                 </Link>
@@ -142,6 +181,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
           })}
         </ul>
       </div>
+      <Testimonials />
     </div>
   );
 }
