@@ -31,6 +31,7 @@
 }
 .ar-card[data-shape="ticket"] { border-radius: var(--mx-radius-sharp); }
 
+
 .ar-card[data-shape="leaf"] { border-radius: var(--mx-radius-leaf); rotate: 0.6deg; }
 .ar-card[data-shape="stamp"] { border-radius: var(--mx-radius-sharp); rotate: -0.6deg; }
 .ar-card[data-shape="stamp"]::after {
@@ -62,6 +63,7 @@
 .ar-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; padding-top: 6px; border-top: 1.5px dashed rgba(23, 48, 31, 0.3); }
 .ar-facts dt { font: 700 13px/1.5 var(--mono); }
 .ar-facts dd { margin: 0; font: 400 15px/1.5 var(--body); overflow-wrap: anywhere; }
+
 .ar code { font: 500 13px var(--mono); }
 
 
@@ -83,12 +85,6 @@
   .ar-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }
 
-/* scroll-linked rise, enhancement only */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ar-card { animation: mx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .ar-card, .ar-back, .ar-cta { transition: none; }
   .ar-card[data-shape] { rotate: none; }
