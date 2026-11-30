@@ -18,6 +18,63 @@ const supportsWebGL2 = () => {
 const INK = "#17301F";
 const LIME = "#CBD981";
 
+/*
+ * The pour: on first load the name starts as an outline and fills with
+ * matcha from the bottom, behind a gently sloshing surface. This is the one
+ * orchestrated moment on the page. The filled copy is aria-hidden, so screen
+ * readers hear the name once. Reduced motion shows the solid name straight away.
+ *
+ * wave(level, phase) builds a clip-path polygon whose top edge is a sine wave
+ * at `level` percent from the top. Every frame has the same number of points,
+ * so the browser can tween between them.
+ */
+const POINTS = 14;
+function wave(level, phase, amp = 5) {
+
+  const pts = [];
+  for (let i = 0; i <= POINTS; i += 1) {
+    const x = (i / POINTS) * 100;
+    const y = level + Math.sin(phase + (i / POINTS) * Math.PI * 2) * amp;
+    pts.push(`${x.toFixed(2)}% ${y.toFixed(2)}%`);
+  }
+  return `polygon(${pts.join(", ")}, 100% 130%, 0% 130%)`;
+}
+const POUR_CSS = `
+@keyframes rk-pour {
+  0%   { clip-path: ${wave(118, 0)}; }
+  55%  { clip-path: ${wave(52, Math.PI)}; }
+  100% { clip-path: ${wave(-20, Math.PI * 2, 0)}; }
+}
+@keyframes rk-solid { to { color: ${INK}; -webkit-text-stroke-width: 0; } }
+.rk-line { position: relative; display: block; }
+.rk-ink { color: ${INK}; }
+.rk-pour { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .rk-ink { color: transparent; -webkit-text-stroke: 1.5px ${INK}; animation: rk-solid 0s linear var(--solid-at) forwards; }
+  .rk-pour {
+    display: block; position: absolute; inset: 0; color: ${INK};
+    clip-path: ${wave(118, 0)};
+    animation: rk-pour 1.15s cubic-bezier(0.77, 0, 0.175, 1) var(--pour-at) forwards;
+  }
+}
+@keyframes rk-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes badge-spin { to { transform: rotate(360deg); } }
+.rk-btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px;
+  font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 0; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease;
+}
+.rk-btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .rk-btn--solid:hover { background: #2a4a33; }
+  .rk-btn--line:hover { background: ${INK}; color: ${LIME}; }
+}
+.rk-btn:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .rk-btn { transition: none; } .rk-btn:active { transform: none; } }
+`;
+
 function Badge({ spin }) {
   const text = "Founder, Xplore Austin · 700+ downloads · ";
   return (
@@ -33,9 +90,21 @@ function Badge({ spin }) {
   );
 }
 
+/* One line of the name: the outline underneath, the poured copy on top. */
+function PourLine({ text, at }) {
+  return (
+    <span className="rk-line" style={{ "--pour-at": `${at}s`, "--solid-at": `${at + 1.15}s` }}>
+      <span className="rk-ink">{text}</span>
+      <span className="rk-pour" aria-hidden="true">{text}</span>
+
+    </span>
+  );
+}
+
 export default function RethinkHero({ isMobile }) {
   const reduced = !!useReducedMotion();
-  const rise = (d) => (reduced ? {} : { animation: `rk-rise 0.9s cubic-bezier(0.22,1,0.36,1) ${d}s both` });
+  // Supporting lines fade in quickly while the name pours, so the buttons are usable almost at once.
+  const enter = (d) => (reduced ? {} : { animation: `rk-in 0.45s cubic-bezier(0.23,1,0.32,1) ${d}s both` });
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [webgl, setWebgl] = useState(false);
 
@@ -58,14 +127,9 @@ export default function RethinkHero({ isMobile }) {
       display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1.08fr 0.92fr",
       overflow: "hidden", zIndex: 11,
     }}>
-      <style>{`
-        @keyframes rk-rise { from { opacity: 0; transform: translateY(40px) } to { opacity: 1; transform: none } }
-        @keyframes badge-spin { to { transform: rotate(360deg) } }
-        .rk-btn { transition: transform .2s ease, background .2s ease; }
-        .rk-btn:hover { transform: translateY(-2px) rotate(-1deg); }
-        .rk-btn:focus-visible { outline: 3px solid ${INK}; outline-offset: 3px; }
-      `}</style>
+      <style>{POUR_CSS}</style>
       <MatchaDust reduced={reduced} />
+
       {!reduced && !isMobile && webgl && (
         <div aria-hidden="true" style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none" }}>
           <PixelTrail gridSize={46} trailSize={0.09} maxAge={320} color="#3F6B21" trailColor="#17301F" shape="circle" decay="fade" gooeyFilter={{ strength: 1.5 }} shine={0.35} glow={0.2} />
@@ -81,13 +145,13 @@ export default function RethinkHero({ isMobile }) {
           fontSize: isMobile ? "clamp(76px, 23vw, 120px)" : "clamp(96px, 13.2vw, 210px)",
           lineHeight: 0.84, letterSpacing: "-0.055em", margin: 0, color: INK,
         }}>
-          <span style={{ display: "block", ...rise(0.05) }}>Rasika</span>
-          <span style={{ display: "block", ...rise(0.17) }}>Patel.</span>
+          <PourLine text="Rasika" at={0.1} />
+          <PourLine text="Patel." at={0.28} />
         </h1>
 
         <p style={{
           fontFamily: "var(--body)", fontWeight: 400, margin: isMobile ? "26px 0 0" : "38px 0 0",
-          fontSize: isMobile ? "21px" : "clamp(22px, 2.3vw, 32px)", lineHeight: 1.22, maxWidth: "17em", ...rise(0.32),
+          fontSize: isMobile ? "21px" : "clamp(22px, 2.3vw, 32px)", lineHeight: 1.22, maxWidth: "17em", ...enter(0.2),
         }}>
           {reduced ? (
             "I build apps, then I get people to use them."
@@ -98,13 +162,14 @@ export default function RethinkHero({ isMobile }) {
               sequential
               speed={38}
               maxIterations={14}
+
               characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ·—*"
               useOriginalCharsOnly={false}
             />
           )}
         </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "26px", ...rise(0.42) }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "26px", ...enter(0.26) }}>
           <span style={{ fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 500, border: `1.5px solid ${INK}`, borderRadius: "999px", padding: "8px 16px", transform: "rotate(-2deg)" }}>
             AI expert specializing in Claude
           </span>
@@ -113,10 +178,10 @@ export default function RethinkHero({ isMobile }) {
           </span>
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "34px", ...rise(0.52) }}>
-          <a href="#work" className="rk-btn" style={{ background: INK, color: LIME, fontFamily: "var(--mono)", fontWeight: 700, fontSize: "13px", letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none", padding: "16px 26px", borderRadius: "10px" }}>View my work</a>
-          <a href="#contact" className="rk-btn" style={{ border: `1.5px solid ${INK}`, color: INK, fontFamily: "var(--mono)", fontWeight: 700, fontSize: "13px", letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none", padding: "16px 26px", borderRadius: "10px" }}>Get in touch</a>
-          <a href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer" className="rk-btn" style={{ border: `1.5px solid ${INK}`, color: INK, fontFamily: "var(--mono)", fontWeight: 700, fontSize: "13px", letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none", padding: "16px 26px", borderRadius: "10px" }}>Resume (PDF)</a>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "30px", ...enter(0.3) }}>
+          <a href="#work" className="rk-btn rk-btn--solid" style={{ background: INK, color: LIME }}>View my work</a>
+          <a href="#contact" className="rk-btn rk-btn--line" style={{ border: `1.5px solid ${INK}`, color: INK }}>Get in touch</a>
+          <a href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer" className="rk-btn rk-btn--line" style={{ border: `1.5px solid ${INK}`, color: INK }}>Resume (PDF)</a>
         </div>
       </div>
 
@@ -130,6 +195,7 @@ export default function RethinkHero({ isMobile }) {
           style={{
             position: isMobile ? "relative" : "absolute", inset: 0, width: "100%", height: isMobile ? "min(92vw, 520px)" : "100%",
             objectFit: "cover", objectPosition: "50% 60%", display: "block",
+
             WebkitMaskImage: isMobile ? "linear-gradient(to bottom, transparent 0, #000 14%)" : "linear-gradient(to right, transparent 0, #000 18%)",
             maskImage: isMobile ? "linear-gradient(to bottom, transparent 0, #000 14%)" : "linear-gradient(to right, transparent 0, #000 18%)",
             transform: reduced || isMobile ? "none" : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.03)`,
