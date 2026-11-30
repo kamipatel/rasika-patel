@@ -12,6 +12,9 @@ const CSS = `
 .pk-card { position: relative; background: var(--foam); border: 2px solid var(--text-light); border-radius: 36px; padding: clamp(24px, 5vw, 56px); box-shadow: 8px 8px 0 var(--accent); display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
 .pk-title { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 84px); line-height: 0.95; letter-spacing: -2px; color: var(--text-light); margin: 0 0 20px; overflow-wrap: break-word; min-width: 0; }
 .pk-sub { font-family: var(--body); font-size: 19px; line-height: 1.55; color: var(--text-light); max-width: 40ch; margin: 0 0 24px; }
+.pk-mailrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pk-copy { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--text-light); cursor: pointer; transition: background .2s, color .2s; }
+.pk-copy:hover, .pk-copy:focus-visible { background: var(--accent); color: #0f1d14; outline: none; }
 .pk-mail { display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 3vw, 30px); color: var(--text-light); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); overflow-wrap: anywhere; }
 .pk-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .pk-link { font-family: var(--body); font-weight: 600; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--text-light); color: var(--text-light); text-decoration: none; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms; }
@@ -33,6 +36,7 @@ const CSS = `
 
 export default function PickupWindow() {
   const [status, setStatus] = useState("idle");
+  const [copied, setCopied] = useState(false);
   const reduced = !!useReducedMotion();
   async function onSubmit(e) {
     e.preventDefault();
@@ -54,7 +58,10 @@ export default function PickupWindow() {
           )}
         </h2>
         <p className="pk-sub">Open to Summer 2027 internships in AI, marketing, and product management.</p>
-        <a className="pk-mail" href="mailto:rasikap@utexas.edu">rasikap@utexas.edu</a>
+        <div className="pk-mailrow">
+          <a className="pk-mail" href="mailto:rasikap@utexas.edu">rasikap@utexas.edu</a>
+          <button type="button" className="pk-copy" onClick={() => { navigator.clipboard?.writeText("rasikap@utexas.edu"); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>{copied ? "Copied" : "Copy"}</button>
+        </div>
         <div className="pk-links">
           <a className="pk-link" href="https://www.linkedin.com/in/rasikapatel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a className="pk-link" href="https://apps.apple.com/us/app/xplore-austin/id6758564187" target="_blank" rel="noopener noreferrer">Xplore Austin on the App Store</a>
