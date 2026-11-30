@@ -8,6 +8,7 @@ import ProjectPage from "./components/ProjectPage";
 import ResumePage from "./components/ResumePage";
 import XploreCaseStudy from "./pages/XploreCaseStudy";
 import ServiceNowCaseStudy from "./pages/ServiceNowCaseStudy";
+import ArchivePage from "./pages/ArchivePage";
 import PortfolioNav from "./components/PortfolioNav";
 import CustomCursor from "./components/CustomCursor";
 import PageTransition from "./components/PageTransition";
@@ -29,6 +30,7 @@ export default function App() {
   const [theme, setTheme] = useState("light");
   const [scrollY, setScrollY] = useState(0);
   const [activeNav, setActiveNav] = useState("hero");
+
   const location = useLocation();
 
   const isMobile = useMediaQuery("(max-width: 768px)");
@@ -62,6 +64,7 @@ export default function App() {
     };
   }, [isMobile, reduced]);
 
+
   // Theme effect
 
   useEffect(() => {
@@ -93,6 +96,7 @@ export default function App() {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
+
     return () => obs.disconnect();
   }, [location]);
 
@@ -119,9 +123,11 @@ export default function App() {
           <Route path="/work/xplore" element={<XploreCaseStudy />} />
           <Route path="/work/servicenow" element={<ServiceNowCaseStudy />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/archive" element={<ArchivePage />} />
         </Routes>
       </PageTransition>
       </ClickSpark>
     </div>
   );
+
 }
