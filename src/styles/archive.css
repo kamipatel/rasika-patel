@@ -1,0 +1,101 @@
+/*
+ * /archive: a shelf of previous versions. Same tokens and shape rules as the
+ * rest of the site (tokens.css, theme.md). Text colors follow the page theme
+ * variables so it reads in light and dark.
+ */
+.ar { max-width: 1000px; margin: 0 auto; padding: 140px var(--mx-gutter) 96px; min-height: 100vh; }
+
+.ar-back {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 40px; padding: 10px 20px;
+  border: 1px solid var(--border); border-radius: 100px; text-decoration: none;
+  font: 500 13px var(--mono); color: var(--text-mid);
+  transition: transform var(--mx-t-press) var(--mx-ease-out);
+}
+.ar-back:active { transform: scale(0.97); }
+
+.ar-head { margin-bottom: 48px; }
+.ar-title { margin: 0 0 14px; font: 800 clamp(40px, 7vw, 72px)/1.02 var(--display); letter-spacing: -2px; color: var(--text-light); }
+.ar-intro { margin: 0; max-width: 56ch; font: 400 18px/1.6 var(--body); color: var(--text-mid); }
+
+.ar-shelf { display: grid; gap: 36px; margin: 0; padding: 0; list-style: none; }
+
+.ar-card {
+  position: relative; display: grid; min-width: 0; overflow: hidden;
+  background: var(--mx-foam); color: var(--mx-ink);
+  border: var(--mx-border) solid var(--mx-ink); border-radius: var(--mx-radius-card);
+  box-shadow: var(--mx-shadow-step) var(--mx-shadow-step) 0 var(--mx-leaf);
+  transition: rotate var(--mx-t-hover) var(--mx-ease-out);
+}
+@media (min-width: 820px) {
+  .ar-card:not(.ar-card--type) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.ar-card[data-shape="ticket"] { border-radius: var(--mx-radius-sharp); }
+
+.ar-card[data-shape="leaf"] { border-radius: var(--mx-radius-leaf); rotate: 0.6deg; }
+.ar-card[data-shape="stamp"] { border-radius: var(--mx-radius-sharp); rotate: -0.6deg; }
+.ar-card[data-shape="stamp"]::after {
+  content: ""; position: absolute; inset: 7px; border: 1.5px dashed rgba(23, 48, 31, 0.35);
+  border-radius: 2px; pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) { .ar-card:hover { rotate: 0deg; } }
+
+.ar-shot { margin: 0; display: flex; flex-direction: column; background: var(--mx-foam); min-width: 0; }
+.ar-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; object-fit: cover; }
+.ar-cap {
+  padding: 8px 14px; background: var(--mx-foam); color: var(--mx-ink);
+  border-top: var(--mx-border) dashed var(--mx-ink); font: 400 13px/1.4 var(--body);
+}
+@media (min-width: 820px) {
+  /* image keeps its own height; the divider lives on the text side so it runs full height */
+  .ar-card:not(.ar-card--type) { align-items: start; }
+  .ar-card:not(.ar-card--type) .ar-body { align-self: stretch; border-left: var(--mx-border) solid var(--mx-ink); margin-left: calc(var(--mx-border) * -1); }
+}
+@media (max-width: 819px) {
+  .ar-shot { border-bottom: var(--mx-border) solid var(--mx-ink); }
+}
+
+.ar-body { display: grid; gap: 14px; align-content: start; padding: 22px 24px 24px; min-width: 0; }
+.ar-label { margin: 0; font: 800 clamp(26px, 3vw, 32px)/1.05 var(--display); letter-spacing: -0.8px; }
+.ar-dates { margin: 0; font: 700 15px/1.4 var(--mono); }
+
+.ar-facts { display: grid; gap: 6px; margin: 0; }
+.ar-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; padding-top: 6px; border-top: 1.5px dashed rgba(23, 48, 31, 0.3); }
+.ar-facts dt { font: 700 13px/1.5 var(--mono); }
+.ar-facts dd { margin: 0; font: 400 15px/1.5 var(--body); overflow-wrap: anywhere; }
+.ar code { font: 500 13px var(--mono); }
+
+
+.ar-commits { display: grid; gap: 6px; margin: 4px 0 0; padding: 10px 12px; list-style: none; background: var(--mx-lime-soft); border-radius: 4px; }
+.ar-commits li { font: 400 13px/1.45 var(--mono); overflow-wrap: anywhere; }
+.ar-commits li::before { content: "$ "; opacity: 0.5; }
+
+.ar-cta {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  background: var(--mx-ink); color: var(--mx-foam); border-radius: var(--mx-radius-sharp);
+  font: 700 14px var(--mono); text-decoration: none;
+  transition: transform var(--mx-t-press) var(--mx-ease-out);
+}
+.ar-cta:active { transform: scale(0.97); }
+.ar-back:focus-visible, .ar-cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 420px) {
+  .ar-body { padding: 18px 16px 20px; }
+  .ar-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* scroll-linked rise, enhancement only */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ar-card { animation: mx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-card, .ar-back, .ar-cta { transition: none; }
+  .ar-card[data-shape] { rotate: none; }
+}
+
+/* the quiet link under the Contact receipt */
+.ar-quiet { display: flex; justify-content: center; margin: -8px 0 clamp(28px, 4vw, 44px); }
+
+.ar-quiet a { font: 500 13px var(--mono); color: var(--text-mid); text-decoration: underline; text-underline-offset: 3px; padding: 12px 4px; }
+.ar-quiet a:hover { color: var(--text-light); }
