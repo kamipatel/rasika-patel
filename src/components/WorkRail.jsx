@@ -64,6 +64,14 @@ export default function WorkRail({ projects, reduced, isMobile }) {
     const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
     return card.offsetWidth + gap;
   };
+  const wrapRef = useRef(null);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([en]) => document.body.classList.toggle("in-work", en.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => { io.disconnect(); document.body.classList.remove("in-work"); };
+  }, []);
   const go = (dir) => scrollerRef.current?.scrollBy({ left: dir * step(), behavior });
 
   const onKeyDown = (e) => {
@@ -77,7 +85,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
   };
 
   return (
-    <div className="wk">
+    <div className="wk" ref={wrapRef}>
       <div className="wk-bar">
         <p className="wk-status" aria-live="polite">
           Project {pos.current} of {total}
@@ -93,6 +101,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
         <ul
           ref={scrollerRef}
           className="wk-scroller"
+          data-lenis-prevent-horizontal
           role="list"
           tabIndex={0}
           aria-label="Selected work. Scroll sideways, or use the left and right arrow keys."
