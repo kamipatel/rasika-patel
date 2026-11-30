@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Globe, Instagram, Palette, Smartphone, FolderOpen, Github, ExternalLink } from "lucide-react";
 import { projects } from "../data/projects";
 import { shots } from "../data/shots";
-import Mockup from "./Mockup";
+import CaseSplit from "./CaseSplit";
 import projectImages from "../data/project-images.json";
 import Seo from "./Seo";
 import { projectMeta } from "../lib/routeMeta";
@@ -30,6 +30,7 @@ function SellRetreatCarousel() {
   useEffect(() => {
     if (hovered || !scrollRef.current) return;
     const el = scrollRef.current;
+
     const interval = setInterval(() => {
       if (el) {
         el.scrollLeft += 1;
@@ -62,6 +63,7 @@ function SellRetreatCarousel() {
         scrollbarWidth: "none",
         msOverflowStyle: "none",
       }}
+
     >
       <style>{`.sell-retreat-scroll::-webkit-scrollbar { display: none; }`}</style>
       {images.map(img => (
@@ -94,6 +96,7 @@ function getLinkMeta(url, captionOrTitle) {
   try {
     const hostname = new URL(url).hostname;
     if (hostname.includes("vercel.app"))
+
       return { label: captionOrTitle || "Live demo", description: "View the live app", icon: Globe, color: "#00C4B4" };
     if (hostname.includes("instagram.com"))
       return { label: captionOrTitle || "Instagram", description: "View on Instagram", icon: Instagram, color: "#E1306C" };
@@ -126,6 +129,7 @@ function SectionHeading({ index, children }) {
         display: "flex",
         alignItems: "center",
         gap: "12px",
+
       }}
     >
       <span style={{ color: "var(--accent)" }}>0{index + 1}</span>
@@ -159,6 +163,7 @@ function ImageStrip({ slug, images, title, isMobile }) {
           : isMobile ? "260px" : "13.33%"
           : isMobile ? "280px" : "320px";
 
+
         return (
           <div
             key={src}
@@ -190,6 +195,7 @@ function ImageStrip({ slug, images, title, isMobile }) {
 
 /** Well Water Finders video, swipe gallery, and swipe hint. */
 function WellWaterFindersMedia() {
+
   return (
     <>
       {/* Video Hero */}
@@ -222,6 +228,7 @@ function WellWaterFindersMedia() {
       <div
         style={{
           display: "flex",
+
           overflowX: "auto",
           gap: "16px",
           paddingBottom: "16px",
@@ -254,6 +261,7 @@ function WellWaterFindersMedia() {
               style={{
                 width: "100%",
                 height: "auto",
+
                 display: "block",
                 objectFit: "cover",
               }}
@@ -286,6 +294,7 @@ function WellWaterFindersMedia() {
             ease: "easeInOut",
           }}
           style={{ fontSize: "14px", display: "inline-block" }}
+
         >
           →
         </motion.div>
@@ -318,6 +327,7 @@ function CoverImage({ slug, src, alt, isMobile }) {
       }
     >
       <img
+
         src={src}
         alt={alt}
         style={{
@@ -350,6 +360,7 @@ function OpenProjectLink({ to }) {
         marginTop: "24px",
         padding: "10px 20px",
         borderRadius: "100px",
+
         border: "1px solid var(--border)",
         transition: "all 0.3s ease",
       }}
@@ -382,6 +393,7 @@ function TexasConvergentParts({ isMobile }) {
       </div>
       <div style={{ marginBottom: "48px" }}>
         <SectionHeading index={1}>{wwf.title}</SectionHeading>
+
         <p style={intro}>{wwf.oneLiner}</p>
         <WellWaterFindersMedia />
         <CoverImage
@@ -414,6 +426,7 @@ export default function ProjectPage() {
   // Impacts are optional, and are either a figure plus a label ("700+ downloads")
   // or a plain phrase. Splitting a phrase on the first space renders its first
   // word as a giant figure, so only split when it starts with a figure.
+
   const isFigure = /^[~\d$]/.test(project.impact ?? "");
   const impactNum = isFigure ? project.impact.split(" ")[0] : null;
   const impactLabel = isFigure
@@ -446,6 +459,7 @@ export default function ProjectPage() {
             alignItems: "center",
             gap: "8px",
             textDecoration: "none",
+
             fontFamily: "var(--mono)",
             fontSize: "12px",
             letterSpacing: "1.5px",
@@ -478,6 +492,7 @@ export default function ProjectPage() {
         </h1>
 
         {/* Case file: role, dates and tools at a glance, plus the real work */}
+
         <dl className="cf">
           <div><dt>Role</dt><dd>{project.role}</dd></div>
           <div><dt>When</dt><dd>{project.timeline}</dd></div>
@@ -486,9 +501,6 @@ export default function ProjectPage() {
             <dd>{(shots[project.slug]?.tools?.length ? shots[project.slug].tools : project.tags.slice(0, 3)).join(", ")}</dd>
           </div>
         </dl>
-        {shots[project.slug] && shots[project.slug].kind !== "plate" && (
-          <div className="cf-stage"><Mockup slug={project.slug} height={360} eager /></div>
-        )}
 
         {/* Description */}
         <p
@@ -513,6 +525,7 @@ export default function ProjectPage() {
               color: "var(--text-dim)",
               marginTop: "-32px",
               marginBottom: "48px",
+
             }}
           >
             Clients ·{" "}
@@ -521,6 +534,8 @@ export default function ProjectPage() {
             </span>
           </div>
         )}
+
+        <CaseSplit slug={project.slug} />
 
         {/* Impact stat */}
         {project.impact && (
@@ -543,6 +558,7 @@ export default function ProjectPage() {
                   fontFamily: "var(--display)",
                   fontSize: "clamp(40px, 6vw, 64px)",
                   fontWeight: 800,
+
                   color: "var(--accent)",
                   lineHeight: 1,
                 }}
@@ -574,6 +590,7 @@ export default function ProjectPage() {
             </div>
           </div>
         )}
+
 
         {/* Tags */}
         <div
@@ -607,6 +624,7 @@ export default function ProjectPage() {
           const embeds = (manifest.embeds || []).map((e) => ({ url: e.url, ...getLinkMeta(e.url, e.caption) }));
           const links = (manifest.links || []).map((l) => ({ url: l.url, ...getLinkMeta(l.url, l.title) }));
           const seen = new Set();
+
           const allLinks = [
             ...(project.link ? [{ url: project.link, ...getLinkMeta(project.link, "Official Site") }] : []),
             ...embeds,
@@ -639,6 +657,7 @@ export default function ProjectPage() {
                       className="clickable link-card"
                       style={{
                         display: "flex",
+
                         alignItems: "center",
                         gap: "14px",
                         textDecoration: "none",
@@ -671,6 +690,7 @@ export default function ProjectPage() {
                             fontWeight: 700,
                             color: "var(--text-light)",
                             letterSpacing: "0.5px",
+
                           }}
                         >
                           {label}
@@ -704,6 +724,7 @@ export default function ProjectPage() {
           );
         })()}
 
+
         {/* Custom Layout for Well Water Finders (Video + Gallery at bottom) */}
         {slug === "well-water-finders" && (
           <div style={{ marginTop: "80px" }}>
@@ -735,6 +756,7 @@ export default function ProjectPage() {
                 color: "var(--accent)",
                 marginBottom: "24px",
               }}
+
             >
               {slug === "herdup" ? "User interfaces" : "Project gallery"}
             </div>
@@ -767,6 +789,7 @@ export default function ProjectPage() {
               alignItems: "center",
               gap: isMobile ? "24px" : "0",
               padding: "20px 0",
+
             }}>
               <img
                 src="/projects/sell-fellowship/tshirt1.png"
@@ -799,6 +822,7 @@ export default function ProjectPage() {
         {/* SELL Fellowship: Retreat Carousel */}
         {slug === "sell-fellowship" && (
           <div style={{ marginTop: "80px" }}>
+
             <div
               style={{
                 fontFamily: "var(--mono)",
@@ -831,6 +855,7 @@ export default function ProjectPage() {
                 animate={{ x: [0, 5, 0] }}
                 transition={{
                   duration: 1.5,
+
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
@@ -863,6 +888,7 @@ export default function ProjectPage() {
                 // Some previews have no public URL to link to.
                 const Wrap = site.url ? "a" : "div";
                 const wrapProps = site.url
+
                   ? { href: site.url, target: "_blank", rel: "noopener noreferrer", className: "clickable" }
                   : {};
                 return (
@@ -895,6 +921,7 @@ export default function ProjectPage() {
                       gap: "16px",
                       flexWrap: "wrap",
                       marginTop: "14px",
+
                     }}
                   >
                     <div>
@@ -927,6 +954,7 @@ export default function ProjectPage() {
                           letterSpacing: "1px",
                           textTransform: "uppercase",
                           color: "var(--accent)",
+
                           whiteSpace: "nowrap",
                         }}
                       >
@@ -959,6 +987,7 @@ export default function ProjectPage() {
                 >
                   {section.images.map((src, i) => (
                     <div
+
                       key={src}
                       style={{
                         borderRadius: "16px",
@@ -991,4 +1020,5 @@ export default function ProjectPage() {
       </main>
     </motion.div>
   );
+
 }
