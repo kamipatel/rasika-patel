@@ -35,7 +35,7 @@ export default function LiveTicket({ isMobile }) {
   const expanded = open;
 
   return (
-    <aside aria-label="Order ticket: a running summary of this page" style={{
+    <aside className="float-deco" aria-label="Order ticket: a running summary of this page" style={{
       position: "fixed", zIndex: 50, right: isMobile ? 10 : 20, bottom: isMobile ? 10 : 20,
       width: isMobile ? "calc(100vw - 20px)" : 270, background: "#FBFDF4", color: INK,
       border: `2px solid ${INK}`, borderRadius: 14, boxShadow: `5px 5px 0 ${INK}`, fontFamily: "var(--mono)", fontSize: 12,
