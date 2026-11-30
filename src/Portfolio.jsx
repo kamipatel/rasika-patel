@@ -49,7 +49,8 @@ import Reveal from "./components/Reveal";
 import MagButton from "./components/MagButton";
 import LiveTicket from "./components/LiveTicket";
 import RethinkHero from "./components/RethinkHero";
-import ReceiptScroll from "./components/ReceiptScroll";
+import MatchaCup from "./components/MatchaCup";
+import ContactReceipt from "./components/ContactReceipt";
 import WorkRail from "./components/WorkRail";
 import AboutLabel from "./components/AboutLabel";
 import SkillsOrder from "./components/SkillsOrder";
@@ -282,6 +283,7 @@ function AboutLink({ to, children }) {
 /* ─── main ─── */
 export default function Portfolio({ theme = "dark" }) {
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const [pearls, setPearls] = useState(0);
   const [formStatus, setFormStatus] = useState("idle");
 
   const prefersReduced = useReducedMotion();
@@ -331,6 +333,9 @@ export default function Portfolio({ theme = "dark" }) {
       {/* Scroll progress bar */}
       {!reduced && <ScrollProgressBar />}
 
+      {/* the one cup the whole page pours */}
+      <MatchaCup reduced={reduced} isMobile={isMobile} pearls={pearls} />
+
       {/* grain overlay: hidden on mobile, reduced in light mode */}
       {!isMobile && (
         <div style={{
@@ -357,14 +362,13 @@ export default function Portfolio({ theme = "dark" }) {
         <RethinkHero isMobile={isMobile} />
         <LiveTicket isMobile={isMobile} />
 
-        <ReceiptScroll isMobile={isMobile} />
 
         {/* ── HERO-ABOUT DIVIDER ── */}
         <Marquee items={projectMarqueeItems} speed={30} direction="left" separator="·" />
 
         {/* About: the cup label */}
         <div data-theme="dark" data-block="about" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="about" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <section id="about" className="cup-pad" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               A product marketer who builds with AI.
@@ -375,7 +379,7 @@ export default function Portfolio({ theme = "dark" }) {
 
         {/* Work: the menu board */}
         <div data-theme="light" data-block="work" style={{ background: "#E8E1C3", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="work" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <section id="work" className="cup-pad" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               The menu: selected work.
@@ -386,18 +390,19 @@ export default function Portfolio({ theme = "dark" }) {
 
         {/* Skills: the customizer */}
         <div data-theme="light" data-block="skills" style={{ background: "#CBD981", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="skills" aria-label="Skills section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <section id="skills" className="cup-pad" aria-label="Skills section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               Build your order.
             </h2>
           </Reveal>
-          <SkillsOrder />
+          <SkillsOrder onPearls={setPearls} />
         </section></div>
 
         {/* Contact: the pickup window */}
         <div data-theme="dark" data-block="contact" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="contact" aria-label="Contact section" style={{ padding: "clamp(40px, 6vw, 80px) clamp(24px, 6vw, 80px) clamp(60px, 8vw, 100px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <section id="contact" className="cup-pad" aria-label="Contact section" style={{ padding: "clamp(40px, 6vw, 80px) clamp(24px, 6vw, 80px) clamp(60px, 8vw, 100px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+          <ContactReceipt isMobile={isMobile} />
           <PickupWindow />
         </section></div>
 
