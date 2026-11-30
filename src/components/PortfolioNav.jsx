@@ -30,12 +30,15 @@ export default function PortfolioNav({ activeNav }) {
     location.pathname.startsWith("/work/") ||
     location.pathname.startsWith("/projects/");
 
+
   // Route pages own the active state; section tracking only applies on home
   const activeTab = isWorkPage
     ? "Work"
     : location.pathname === "/resume"
       ? "Resume"
-      : getDisplayName(activeNav);
+      : location.pathname === "/archive"
+        ? null
+        : getDisplayName(activeNav);
 
   return <NavBar items={navItems} activeTab={activeTab} />;
 }

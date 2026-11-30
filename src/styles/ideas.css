@@ -1,0 +1,213 @@
+/*
+ * Shape variety, curved section edges, case-study blocks, before/after bars,
+ * testimonials and the route fade. Loaded after index.css so equal-specificity
+ * rules here win. Values come from tokens.css; rules live in theme.md.
+ */
+
+/* ── helpers ── */
+.mx-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── route fade ──
+   The fade is run by PageTransition. Each page root also animates itself, so
+   its opacity and movement are pinned off to leave a single calm fade. */
+.route-shell > * { opacity: 1 !important; transform: none !important; }
+
+/* ── soft curved edges between home sections ──
+   Each section paints a curve on its own top edge, in its own background, up
+   into the bottom of the section above. */
+[data-block="about"]::before,
+[data-block="work"]::before,
+[data-block="skills"]::before,
+[data-block="contact"]::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: var(--mx-curve-h);
+  transform: translateY(calc(-100% + 1px));
+  background: inherit;
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44V26C150 4 330 2 520 20C740 40 930 36 1200 12V44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44V26C150 4 330 2 520 20C740 40 930 36 1200 12V44Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+[data-block="work"]::before,
+
+
+[data-block="contact"]::before { transform: translateY(calc(-100% + 1px)) scaleX(-1); }
+/* the quick look strip sits above About, so give its bottom edge room for the curve */
+.snap { padding-bottom: calc(clamp(32px, 4vw, 52px) + var(--mx-curve-h)); }
+
+/* ── quick look strip: shapes ── */
+.snap-item:nth-child(4n+2) .snap-card { border-radius: var(--mx-radius-sharp); }
+.snap-item:nth-child(4n+3) .snap-card { border-radius: var(--mx-radius-leaf); rotate: -1deg; }
+.snap-item:nth-child(4n+4) .snap-card { border-radius: var(--mx-radius-sharp); border-style: dashed; rotate: 0.8deg; }
+.snap-card { transition: transform var(--mx-t-hover) var(--mx-ease-out), rotate var(--mx-t-hover) var(--mx-ease-out); }
+@media (hover: hover) and (pointer: fine) { .snap-card:hover { rotate: 0deg; } }
+
+/* ── Work rail: featured case studies are big, the rest are short ── */
+.wk-scroller { align-items: flex-start; }
+.wk-card.wk-card--feature { width: clamp(310px, 88vw, 560px); }
+.wk-card.wk-card--short { width: clamp(250px, 72vw, 290px); }
+@media (min-width: 769px) {
+  .wk-card.wk-card--feature { width: clamp(340px, 40vw, 560px); }
+  .wk-card.wk-card--short { width: clamp(260px, 22vw, 300px); }
+}
+.wk-link { position: relative; }
+.wk-card--short .wk-title { font-size: 22px; letter-spacing: -0.5px; }
+.wk-card--feature .wk-title { font-size: clamp(26px, 3vw, 32px); }
+.wk-card--short .wk-body { padding: 14px 16px 18px; }
+.wk-stamp { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 3px 10px; background: var(--mx-foam); border: var(--mx-border) solid var(--mx-ink); border-radius: 2px; font: 700 13px var(--mono); color: var(--mx-ink); rotate: -3deg; }
+.wk-case { display: grid; gap: 8px; margin: 6px 0 0; }
+.wk-case > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding-top: 8px; border-top: 1.5px dashed rgba(23, 48, 31, 0.3); }
+.wk-case dt { font: 700 13px/1.5 var(--mono); color: var(--mx-ink); }
+.wk-case dd { margin: 0; font: 400 15px/1.45 var(--body); overflow-wrap: anywhere; }
+@media (max-width: 420px) { .wk-case > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+.wk-ba { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 10px 0 0; padding: 8px 10px; background: var(--mx-lime-soft); border-radius: 4px; font: 700 14px var(--mono); color: var(--mx-ink); }
+
+
+/* shapes: round is the default look from index.css */
+
+.wk-card { --wk-bg: var(--mx-oat); }
+.wk-link { transition: transform var(--mx-t-hover) var(--mx-ease-out), box-shadow var(--mx-t-hover) var(--mx-ease-out), rotate 240ms var(--mx-ease-out); }
+@media (hover: hover) and (pointer: fine) { .wk-card[data-shape] .wk-link:hover { rotate: 0deg; } }
+
+.wk-card[data-shape="tilt"] .wk-link { border-radius: var(--mx-radius-leaf); rotate: 0.9deg; }
+.wk-card[data-shape="stamp"] .wk-link { border-radius: var(--mx-radius-sharp); rotate: -1.1deg; }
+.wk-card[data-shape="stamp"] .wk-link::after { content: ""; position: absolute; inset: 7px; z-index: 2; border: 1.5px dashed rgba(23, 48, 31, 0.4); border-radius: 2px; pointer-events: none; }
+.wk-card[data-shape="stamp"] .wk-stage { border-bottom-style: dashed; }
+
+.wk-card[data-shape="ticket"] .wk-link { border-radius: var(--mx-radius-sharp); }
+.wk-card[data-shape="ticket"] .wk-stage { border-bottom-style: dashed; }
+.wk-card[data-shape="ticket"] { position: relative; }
+.wk-card[data-shape="ticket"]::before,
+.wk-card[data-shape="ticket"]::after {
+  content: ""; position: absolute; z-index: 4; pointer-events: none;
+  top: calc(var(--wk-stage-h) - 10px);
+  width: var(--mx-notch); height: var(--mx-notch); border-radius: 50%;
+  background: var(--wk-bg); border: var(--mx-border) solid var(--mx-ink);
+}
+.wk-card[data-shape="ticket"]::before { left: calc(var(--mx-notch) / -2); clip-path: inset(0 0 0 50%); }
+.wk-card[data-shape="ticket"]::after { right: calc(var(--mx-notch) / -2); clip-path: inset(0 50% 0 0); }
+
+/* ── Skills: panel and proof table take a different shape ── */
+#skills .so-panel { border-radius: var(--mx-radius-leaf); }
+#skills .sp { margin-top: 32px; padding-top: 22px; border-top: 2px dashed var(--mx-ink); }
+
+/* ── case blocks (problem, decisions, impact) beside a sticky screenshot ── */
+.cs { display: grid; gap: 28px; margin: 8px 0 56px; }
+@media (min-width: 820px) {
+  .cs--split { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 40px; align-items: start; }
+
+  .cs-stage { position: sticky; top: 96px; }
+}
+
+.cs-stage { margin: 0; border: var(--mx-border) solid var(--mx-ink); border-radius: var(--mx-radius-sharp); overflow: hidden; background: var(--mx-foam); box-shadow: var(--mx-shadow-step) var(--mx-shadow-step) 0 var(--mx-leaf); }
+.cs-cap { padding: 10px 14px; border-top: var(--mx-border) dashed var(--mx-ink); font: 400 14px/1.4 var(--body); color: var(--mx-ink); }
+.cs-text { display: grid; gap: 36px; min-width: 0; }
+.cs-block { min-width: 0; }
+.cs-h { margin: 0 0 12px; font: 800 28px/1.1 var(--display); letter-spacing: -0.8px; color: var(--text-light); }
+.cs-problem { margin: 0; max-width: 56ch; font: 400 19px/1.6 var(--body); color: var(--text-light); overflow-wrap: anywhere; }
+.cs-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.cs-list li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; font: 400 17px/1.55 var(--body); color: var(--text-light); overflow-wrap: anywhere; }
+.cs-num { display: grid; place-items: center; width: 32px; height: 32px; border: var(--mx-border) solid var(--text-light); border-radius: 4px; font: 700 14px var(--mono); }
+.cs-list li:nth-child(even) .cs-num { border-radius: 50%; }
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cs-stats li { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: var(--mx-border) solid var(--text-light); border-radius: 4px; background: var(--card); min-width: 0; }
+.cs-stats li:nth-child(even) { border-radius: var(--mx-radius-leaf); }
+.cs-stats strong { font: 800 30px/1.05 var(--display); letter-spacing: -1px; color: var(--accent); overflow-wrap: anywhere; }
+.cs-stats span { font: 400 15px/1.4 var(--body); color: var(--text-light); overflow-wrap: anywhere; }
+.cs-note { margin: 14px 0 0; max-width: 56ch; font: 400 16px/1.55 var(--body); color: var(--text-mid); }
+.cs-struct { display: grid; gap: 10px; margin: 0; }
+.cs-struct > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding-top: 10px; border-top: 1.5px dashed var(--border); }
+.cs-struct dt { font: 700 14px/1.5 var(--mono); color: var(--text-light); }
+.cs-struct dd { margin: 0; font: 400 16px/1.5 var(--body); color: var(--text-light); overflow-wrap: anywhere; }
+@media (max-width: 520px) { .cs-struct > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* ── before and after ── */
+.ba { display: grid; gap: 18px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ba-row { display: grid; gap: 6px; min-width: 0; }
+.ba-label { margin: 0; font: 500 14px/1.4 var(--mono); color: var(--text-mid); }
+.ba-vals { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; font: 800 26px/1.1 var(--display); letter-spacing: -0.6px; color: var(--text-light); }
+.ba-b { opacity: 0.6; }
+.ba-arrow { font-weight: 400; }
+
+.ba-a { color: var(--accent); }
+.ba-track { position: relative; display: block; height: 10px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.ba-bar { position: absolute; left: 0; top: 0; height: 100%; display: block; }
+
+.ba-bar--after { width: 100%; background: var(--accent); transform-origin: left center; }
+.ba-bar--before { background: var(--text-light); }
+.ba-note { margin: 0; font: 400 14px/1.4 var(--body); color: var(--text-mid); }
+
+/* ── testimonials: nothing renders until data is approved ── */
+.tm { padding: 8px var(--wk-pad, var(--mx-gutter)) 0; }
+@media (min-width: 769px) { .tm { padding-right: calc(clamp(14px, 2.5vw, 40px) + var(--mx-cup-lane)); } }
+.tm-title { margin: 0 0 16px; font: 800 28px/1.1 var(--display); letter-spacing: -0.8px; }
+.tm-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin: 0; padding: 0 0 8px; list-style: none; }
+.tm-card { padding: 20px 22px; background: var(--mx-foam); border: var(--mx-border) solid var(--mx-ink); border-radius: var(--mx-radius-card); box-shadow: var(--mx-shadow-step) var(--mx-shadow-step) 0 var(--mx-leaf); color: var(--mx-ink); min-width: 0; }
+.tm-card[data-shape="sharp"] { border-radius: var(--mx-radius-sharp); rotate: -0.8deg; }
+.tm-card[data-shape="leaf"] { border-radius: var(--mx-radius-leaf); rotate: 0.8deg; }
+.tm-quote { margin: 0 0 14px; }
+.tm-quote p { margin: 0; font: 400 18px/1.55 var(--body); overflow-wrap: anywhere; }
+.tm-by { display: grid; gap: 2px; font: 400 15px/1.4 var(--body); }
+.tm-by strong { font-weight: 700; }
+
+/* ── scroll-linked bar fill: enhancement only ──
+   The before/after bar grows from the starting value to the result as it
+   scrolls into view. Text blocks no longer rise in one by one: the page keeps
+   a single orchestrated moment (the hero pour) instead of a reveal on every block. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ba-bar--after { animation: mx-fill linear both; animation-timeline: view(); animation-range: entry 15% cover 45%; }
+  }
+}
+@keyframes mx-fill { from { transform: scaleX(var(--from, 1)); } to { transform: scaleX(1); } }
+
+
+/* ══ Interactive polish pass ══ */
+
+/* Work rail: where you are. The counter, a hint underneath, and a straw that
+   fills with matcha as you swipe through the menu. */
+.wk-where { display: grid; gap: 10px; min-width: 0; }
+.wk-status { font-variant-numeric: tabular-nums; }
+.wk-hint { display: block; margin-top: 2px; }
+.wk-straw { position: relative; display: block; width: clamp(160px, 46vw, 260px); height: 14px; border: var(--mx-border) solid var(--mx-ink); border-radius: 999px; background: var(--mx-foam); overflow: hidden; }
+.wk-fill { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, var(--mx-lime) 0 38%, var(--mx-leaf) 38%); transform-origin: left center; transform: scaleX(0.3); }
+
+/* The card the counter is on is "picked up": it lifts and sits level. The lift
+   is on the list item (with the `translate` property) so it never fights the
+   press transform on the link, and the ticket notches move with the card. */
+.wk-card { transition: translate 240ms var(--mx-ease-out); }
+.wk-card[data-current="true"] { translate: 0 -6px; }
+.wk-card[data-current="true"] .wk-link { rotate: 0deg; box-shadow: var(--mx-shadow-step) calc(var(--mx-shadow-step) + 4px) 0 var(--mx-leaf); }
+
+/* Role and dates on their own lines instead of a dotted string. */
+.wk-meta > span { display: block; }
+.wk-when { font-size: 14px; opacity: 0.8; }
+
+/* Press feedback on the remaining pressables that had none, and no grey tap flash
+   where a press state already answers the tap. */
+.link-card { transition: transform var(--mx-t-press) var(--mx-ease-out), border-color var(--mx-t-press) ease !important; }
+.link-card:active { transform: scale(0.98); }
+.wk-link, .wk-btn, .pk-link, .pk-send, .snap-card, .link-card, .ar-cta, .ar-back { -webkit-tap-highlight-color: transparent; }
+
+/* The receipt feeds up out of a till slot when Contact scrolls into view. */
+.rc-till { width: 100%; margin: 0 auto clamp(32px, 5vw, 56px); font-variant-numeric: tabular-nums; }
+.rc-paper-window { overflow: hidden; margin: 0 -18px; padding: 0 18px; }
+.rc-paper { transform: translateY(101%); }
+.rc-till[data-printed="true"] .rc-paper { animation: rc-feed 1.5s steps(16, end) forwards; }
+
+@keyframes rc-feed { from { transform: translateY(101%); } to { transform: translateY(0); } }
+.rc-slot { position: relative; height: 16px; margin: -4px -16px 0; border-radius: 8px; background: var(--mx-lime); box-shadow: inset 0 4px 0 var(--mx-stage-dark), 0 3px 0 var(--mx-leaf); }
+
+/* Type: balanced headings, no lone last words in paragraphs, fixed-width digits wherever numbers sit together. */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.cs-stats strong, .ba-vals, .wk-ba, .float-deco { font-variant-numeric: tabular-nums; }
+
+/* ── reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .snap-card, .wk-link, .wk-card, .link-card { transition: none !important; }
+  .snap-card:hover, .wk-card[data-shape] .wk-link:hover { rotate: none; }
+  .link-card:active { transform: none; }
+  .rc-paper, .rc-till[data-printed="true"] .rc-paper { transform: none; animation: none; }
+}

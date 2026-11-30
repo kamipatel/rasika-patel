@@ -1,13 +1,17 @@
 import { useState, useEffect, useCallback } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import Lenis from "./vendor/lenis.mjs";
+import ClickSpark from "./components/bits/ClickSpark";
 import Portfolio from "./Portfolio";
 import ProjectPage from "./components/ProjectPage";
 import ResumePage from "./components/ResumePage";
 import XploreCaseStudy from "./pages/XploreCaseStudy";
 import ServiceNowCaseStudy from "./pages/ServiceNowCaseStudy";
+import ArchivePage from "./pages/ArchivePage";
 import PortfolioNav from "./components/PortfolioNav";
 import CustomCursor from "./components/CustomCursor";
+import PageTransition from "./components/PageTransition";
 import { useHashScroll } from "./lib/useHashScroll";
 
 const useMediaQuery = (query) => {
@@ -23,15 +27,46 @@ const useMediaQuery = (query) => {
 };
 
 export default function App() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   const [scrollY, setScrollY] = useState(0);
   const [activeNav, setActiveNav] = useState("hero");
+
   const location = useLocation();
+
   const isMobile = useMediaQuery("(max-width: 768px)");
+  const reduced = !!useReducedMotion();
 
   useHashScroll(location.hash);
 
+  /* Smooth inertial scrolling (lenis), desktop + full motion only. Exposed on
+     window.__lenis so useHashScroll can route anchor jumps through it. */
+  useEffect(() => {
+    if (isMobile || reduced) return undefined;
+    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
+    window.__lenis = lenis;
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href^="#"]');
+      if (!a) return;
+      const el = document.querySelector(a.getAttribute("href"));
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: -72 });
+    };
+    document.addEventListener("click", onClick);
+    let raf;
+    const loop = (t) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener("click", onClick);
+      lenis.destroy();
+      delete window.__lenis;
+    };
+  }, [isMobile, reduced]);
+
+
   // Theme effect
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -61,8 +96,10 @@ export default function App() {
       const el = document.getElementById(id);
       if (el) obs.observe(el);
     });
+
     return () => obs.disconnect();
   }, [location]);
+
 
 
   return (
@@ -74,9 +111,10 @@ export default function App() {
       {/* Nav */}
       <PortfolioNav activeNav={activeNav} />
 
-      {/* Routes with page transitions */}
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
+      {/* Routes with one calm fade between pages (PageTransition); ClickSpark adds a matcha spark burst on clicks/taps */}
+      <ClickSpark sparkColor="#3F6B21" sparkSize={9} sparkRadius={24} sparkCount={7} duration={430}>
+      <PageTransition routeKey={location.pathname}>
+        <Routes location={location}>
           <Route
             path="/"
             element={<Portfolio theme={theme} />}
@@ -85,8 +123,11 @@ export default function App() {
           <Route path="/work/xplore" element={<XploreCaseStudy />} />
           <Route path="/work/servicenow" element={<ServiceNowCaseStudy />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
+          <Route path="/archive" element={<ArchivePage />} />
         </Routes>
-      </AnimatePresence>
+      </PageTransition>
+      </ClickSpark>
     </div>
   );
+
 }

@@ -30,9 +30,10 @@ export const resumeMeta = () => {
 
 export const xploreMeta = () => ({
   path: "/work/xplore",
+
   title: "Xplore Austin Case Study | Rasika Patel",
   description: truncate(
-    "How I built Xplore Austin solo with Claude Code and got 246K Instagram views in 90 days with $0 in ads."
+    "How I built Xplore Austin solo with Claude Code, then grew it on Instagram with ranked lists and $0 in ads."
   ),
 });
 
@@ -40,7 +41,15 @@ export const servicenowMeta = () => ({
   path: "/work/servicenow",
   title: "Rebuilding the Speakers Bureau | Rasika Patel",
   description: truncate(
-    "How I rebuilt ServiceNow's executive Speakers Bureau: 15+ interviews, a new application-based model, and 438 rewritten expertise notes."
+    "How I rebuilt ServiceNow's executive Speakers Bureau: 15+ interviews, a new application-based model, and a handoff to Digital Technology."
+  ),
+});
+
+export const archiveMeta = () => ({
+  path: "/archive",
+  title: "Previous versions | Rasika Patel",
+  description: truncate(
+    "Earlier versions of this portfolio, from its git history, with the date range of each."
   ),
 });
 
@@ -55,11 +64,13 @@ export const projectMeta = (project) => ({
 // own, so only featured projects with their own page are listed.
 const SUPERSEDED_SLUGS = new Set(["xplore-austin", "servicenow"]);
 
+
 export const ALL_ROUTES = [
   homeMeta(),
   resumeMeta(),
   xploreMeta(),
   servicenowMeta(),
+  archiveMeta(),
   ...projects
     .filter((p) => p.featured && !SUPERSEDED_SLUGS.has(p.slug))
     .map(projectMeta),
