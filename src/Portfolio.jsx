@@ -39,7 +39,6 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { Link } from "react-router-dom";
-import Marquee from "./components/Marquee";
 import { useScrollSequence } from "./components/useScrollSequence";
 import { projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
@@ -101,13 +100,6 @@ const useMediaQuery = (query) => {
 };
 
 /* ─── data ─── */
-// The marquee keeps its own lineup and order, independent of the card grid's
-// order, and leaves out Texas Convergent (its two projects are listed instead).
-const MARQUEE_SLUGS = [
-  "xplore-austin", "foundry", "harkey", "servicenow", "center-for-integrated-design",
-  "texas-momentum", "herdup", "sell-fellowship", "well-water-finders", "ama", "cultured-carrot",
-];
-const projectMarqueeItems = MARQUEE_SLUGS.map((slug) => projects.find((p) => p.slug === slug).title);
 const HERO_NAME_GRADIENT = {
   background: "linear-gradient(135deg, #B7D46F, #7FA650, #E3EBA6)",
   backgroundSize: "200% 200%", animation: "gradShift 6s ease infinite",
@@ -364,10 +356,6 @@ export default function Portfolio({ theme = "dark" }) {
         <LiveTicket isMobile={isMobile} />
         <SnapshotStrip projects={featuredProjects} />
 
-
-        {/* ── HERO-ABOUT DIVIDER ── */}
-        <Marquee items={projectMarqueeItems} speed={30} direction="left" separator="·" />
-
         {/* About: the cup label */}
         <div data-theme="dark" data-block="about" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="about" className="cup-pad" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
@@ -381,12 +369,17 @@ export default function Portfolio({ theme = "dark" }) {
 
         {/* Work: the menu board */}
         <div data-theme="light" data-block="work" style={{ background: "#E8E1C3", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="work" className="cup-pad" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
-          <Reveal reduced={reduced}>
-            <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
-              The menu: selected work.
-            </h2>
-          </Reveal>
+        <section id="work" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) 0", position: "relative", zIndex: 10 }}>
+          <div className="cup-pad" style={{ padding: "0 clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto 32px" }}>
+            <Reveal reduced={reduced}>
+              <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 14px", maxWidth: "18ch", overflowWrap: "break-word" }}>
+                The menu: selected work.
+              </h2>
+              <p style={{ margin: 0, maxWidth: "52ch", fontFamily: "var(--body)", fontSize: 18, lineHeight: 1.5 }}>
+                Real screens and posts from each project. Open one for the role, the tools and what I made.
+              </p>
+            </Reveal>
+          </div>
           <WorkRail projects={featuredProjects} reduced={reduced} isMobile={isMobile} />
         </section></div>
 
