@@ -31,6 +31,8 @@ const SHORT_SHAPES = ["tilt", "stamp", "round", "ticket", "tilt", "stamp"];
 export default function WorkRail({ projects, reduced, isMobile }) {
   const scrollerRef = useRef(null);
 
+  const fillRef = useRef(null);
+
   /* Deep case studies lead and get big cards; the rest are shorter. */
   const ordered = [
     ...FEATURED_CASES.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean),
@@ -50,10 +52,18 @@ export default function WorkRail({ projects, reduced, isMobile }) {
     }
     const max = el.scrollWidth - el.clientWidth;
     if (el.scrollLeft >= max - 2 && max > 0) current = cards.length;
+    /* The straw shows how much of the menu you have seen. It is written to the
+       fill element directly (not through a CSS variable on a parent) so only
+       that one element restyles while you swipe. */
+    if (fillRef.current) {
+      const seen = el.scrollWidth > 0 ? Math.min(1, (el.scrollLeft + el.clientWidth) / el.scrollWidth) : 1;
+      fillRef.current.style.transform = `scaleX(${seen.toFixed(4)})`;
+    }
     setPos({ current, atStart: el.scrollLeft <= 2, atEnd: el.scrollLeft >= max - 2 });
   }, []);
 
   useEffect(() => {
+
     measure();
     const el = scrollerRef.current;
     if (!el) return undefined;
@@ -86,6 +96,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
     const pad = parseFloat(getComputedStyle(el).paddingLeft) || 0;
     const lefts = [...el.querySelectorAll("[data-wk-card]")].map((c) => c.offsetLeft - pad);
     const here = el.scrollLeft;
+
     const target = dir > 0 ? lefts.find((l) => l > here + 8) : [...lefts].reverse().find((l) => l < here - 8);
     el.scrollTo({ left: target ?? (dir > 0 ? el.scrollWidth : 0), behavior });
   };
@@ -104,10 +115,13 @@ export default function WorkRail({ projects, reduced, isMobile }) {
   return (
     <div className="wk" ref={wrapRef}>
       <div className="wk-bar">
-        <p className="wk-status" aria-live="polite">
-          Project {pos.current} of {total}
-          <span className="wk-hint"> · {isMobile ? "swipe sideways" : "scroll sideways or use the arrows"}</span>
-        </p>
+        <div className="wk-where">
+          <p className="wk-status" aria-live="polite">
+            Project {pos.current} of {total}{" "}
+            <span className="wk-hint">{isMobile ? "Swipe sideways" : "Scroll sideways or use the arrows"}</span>
+          </p>
+          <span className="wk-straw" aria-hidden="true"><span className="wk-fill" ref={fillRef} /></span>
+        </div>
         <div className="wk-ctrls">
           <button type="button" className="wk-btn" aria-label="Previous project" disabled={pos.atStart} onClick={() => go(-1)}><Chevron dir="left" /></button>
           <button type="button" className="wk-btn" aria-label="Next project" disabled={pos.atEnd} onClick={() => go(1)}><Chevron dir="right" /></button>
@@ -115,6 +129,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
       </div>
 
       <div className="wk-frame">
+
         <ul
           ref={scrollerRef}
           className="wk-scroller"
@@ -136,7 +151,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
             const metaId = `wk-m-${p.slug}`;
             const pair = facts.beforeAfter?.[0];
             return (
-              <li className={`wk-card ${feature ? "wk-card--feature" : "wk-card--short"}`} data-shape={shape} style={{ "--wk-stage-h": `${stageH}px` }} key={p.slug} data-wk-card>
+              <li className={`wk-card ${feature ? "wk-card--feature" : "wk-card--short"}`} data-shape={shape} data-current={pos.current === i + 1 ? "true" : undefined} style={{ "--wk-stage-h": `${stageH}px` }} key={p.slug} data-wk-card>
                 <Link to={to} className="wk-link" draggable={false} aria-labelledby={titleId} aria-describedby={metaId}>
                   {feature && <span className="wk-stamp" aria-hidden="true">Case study</span>}
                   <span className="wk-stage">
@@ -144,9 +159,10 @@ export default function WorkRail({ projects, reduced, isMobile }) {
                   </span>
                   <span className="wk-body">
                     <h3 className="wk-title" id={titleId}>{p.title}</h3>
-                    <p className="wk-meta" id={metaId}>{p.role} · {p.timeline}</p>
+                    <p className="wk-meta" id={metaId}><span>{p.role}</span>{" "}<span className="wk-when">{p.timeline}</span></p>
                     {feature ? (
                       <>
+
                         {facts.structure?.length > 0 && (
                           <dl className="wk-case">
                             {facts.structure.map((row) => (
@@ -179,6 +195,7 @@ export default function WorkRail({ projects, reduced, isMobile }) {
               </li>
             );
           })}
+
         </ul>
       </div>
       <Testimonials />
