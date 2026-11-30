@@ -116,6 +116,7 @@ export default function RethinkHero({ isMobile }) {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "34px", ...rise(0.52) }}>
           <a href="#work" className="rk-btn" style={{ background: INK, color: LIME, fontFamily: "var(--mono)", fontWeight: 700, fontSize: "13px", letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none", padding: "16px 26px", borderRadius: "10px" }}>View my work</a>
           <a href="#contact" className="rk-btn" style={{ border: `1.5px solid ${INK}`, color: INK, fontFamily: "var(--mono)", fontWeight: 700, fontSize: "13px", letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none", padding: "16px 26px", borderRadius: "10px" }}>Get in touch</a>
+          <a href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer" className="rk-btn" style={{ border: `1.5px solid ${INK}`, color: INK, fontFamily: "var(--mono)", fontWeight: 700, fontSize: "13px", letterSpacing: "1.5px", textTransform: "uppercase", textDecoration: "none", padding: "16px 26px", borderRadius: "10px" }}>Resume (PDF)</a>
         </div>
       </div>
 
