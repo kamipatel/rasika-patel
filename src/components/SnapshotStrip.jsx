@@ -38,7 +38,7 @@ export default function SnapshotStrip({ projects }) {
         <span className="snap-hand">the quick look</span>
         <span className="snap-hint">swipe or scroll sideways</span>
       </div>
-      <ul className="snap-strip" role="list" aria-label="Projects at a glance">
+      <ul className="snap-strip" data-lenis-prevent-horizontal role="list" aria-label="Projects at a glance">
         {projects.map((p) => (
           <li className="snap-item" key={p.slug}>
             <Link to={p.href ?? `/projects/${p.slug}`} className="snap-card" draggable={false}>
