@@ -1,21 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform, useMotionValueEvent } from "framer-motion";
+import { useRef, useState } from "react";
 import ProjectCard from "./ProjectCard";
 import SelectedWorkList from "./SelectedWorkList";
 import ProjectGrid from "./ProjectGrid";
 
 /*
- * "The menu rail": on desktop the selected work slides sideways as you scroll
- * down, like sliding plates along a cafe counter. Mobile and reduced-motion
+ * "The menu rail": on desktop the selected work sits on a counter you slide
+ * sideways directly - trackpad two-finger scroll, swipe, shift+wheel, or drag.
+ * No vertical-to-horizontal conversion: the page keeps scrolling normally and
+ * the plates only move when you move them sideways. Mobile and reduced-motion
  * visitors keep the original grid.
  */
 
 const RAIL_COUNT = 6;
 const INK = "#17301F";
 
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-function RailCounter({ index, total }) {
+function RailCounter({ index, total, progress }) {
   return (
     <div style={{
       position: "absolute", left: "clamp(24px, 6vw, 80px)", bottom: 22, zIndex: 5,
@@ -24,7 +23,7 @@ function RailCounter({ index, total }) {
     }}>
       <span style={{ fontWeight: 700 }}>On the counter</span>
       <span style={{ display: "inline-block", width: 90, height: 2, background: "rgba(23,48,31,0.2)", position: "relative", overflow: "hidden", borderRadius: 2 }}>
-        <span style={{ position: "absolute", inset: 0, width: `${(index / total) * 100}%`, background: INK, transition: "width .25s ease" }} />
+        <span style={{ position: "absolute", inset: 0, width: `${progress * 100}%`, background: INK, transition: "width .15s ease-out" }} />
       </span>
       <span>{String(index).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
     </div>
@@ -35,113 +34,134 @@ export default function WorkRail({ projects, reduced, isMobile }) {
   const railProjects = projects.slice(0, RAIL_COUNT);
   const rest = projects.slice(RAIL_COUNT);
 
-  const trackRef = useRef(null);
   const stripRef = useRef(null);
-  const [range, setRange] = useState(0);
+  const dragRef = useRef({ down: false, startX: 0, startLeft: 0, moved: 0 });
+  const suppressClick = useRef(false);
   const [current, setCurrent] = useState(1);
-
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
-  const smooth = useSpring(scrollYProgress, { stiffness: 110, damping: 30, mass: 0.5 });
-  const x = useTransform(smooth, [0.02, 0.98], [0, -range]);
-
-  useMotionValueEvent(smooth, "change", (v) => {
-    setCurrent(1 + Math.round(clamp(v) * (railProjects.length - 1)));
-  });
-
-  useEffect(() => {
-    if (isMobile || reduced) return undefined;
-    const measure = () => {
-      const strip = stripRef.current;
-      if (!strip) return;
-      const overflow = strip.scrollWidth - window.innerWidth;
-      setRange(Math.max(0, overflow));
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const t = setTimeout(measure, 600);
-    return () => { window.removeEventListener("resize", measure); clearTimeout(t); };
-  }, [isMobile, reduced, railProjects.length]);
+  const [progress, setProgress] = useState(0);
+  const [dragging, setDragging] = useState(false);
 
   if (isMobile || reduced) {
     return <ProjectGrid projects={projects} reduced={reduced} isMobile={isMobile} />;
   }
 
+  const onScroll = () => {
+    const el = stripRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const f = max > 0 ? el.scrollLeft / max : 0;
+    setProgress(f);
+    setCurrent(1 + Math.round(f * (railProjects.length - 1)));
+  };
+
+  const onPointerDown = (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const el = stripRef.current;
+    if (!el) return;
+    dragRef.current = { down: true, startX: e.clientX, startLeft: el.scrollLeft, moved: 0 };
+  };
+
+  const onPointerMove = (e) => {
+    const d = dragRef.current;
+    const el = stripRef.current;
+    if (!d.down || !el) return;
+    const dx = e.clientX - d.startX;
+    d.moved = Math.max(d.moved, Math.abs(dx));
+    if (d.moved > 6) {
+      if (!dragging) setDragging(true);
+      el.scrollLeft = d.startLeft - dx;
+    }
+  };
+
+  const endDrag = () => {
+    if (dragRef.current.down && dragRef.current.moved > 6) suppressClick.current = true;
+    dragRef.current.down = false;
+    setDragging(false);
+  };
+
+  const onClickCapture = (e) => {
+    if (suppressClick.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick.current = false;
+    }
+  };
+
   return (
     <div>
       <section
-        ref={trackRef}
         aria-label="Selected work, sliding menu rail"
-        style={{ height: `calc(100dvh + ${range + 200}px)`, position: "relative" }}
+        style={{ position: "relative", height: "100dvh" }}
       >
         <div style={{
-          position: "sticky", top: 0, height: "100dvh", overflow: "clip",
-          display: "flex", alignItems: "flex-start",
+          position: "absolute", top: 84, right: "clamp(24px, 6vw, 80px)", zIndex: 5,
+          fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "2px", textTransform: "uppercase",
+          color: INK, opacity: 0.75, pointerEvents: "none",
         }}>
-          <div style={{
-            position: "absolute", top: 84, right: "clamp(24px, 6vw, 80px)", zIndex: 5,
-            fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "2px", textTransform: "uppercase",
-            color: INK, opacity: 0.75, pointerEvents: "none",
-          }}>
-            Scroll to slide the counter →
-          </div>
-          <div style={{
-            position: "absolute", top: 84, left: "clamp(24px, 6vw, 80px)", zIndex: 5,
-            fontFamily: "var(--mono)", fontSize: 12, fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase",
-            color: INK, opacity: 0.85, pointerEvents: "none",
-          }}>
-            The menu · selected work
-          </div>
+          Drag or scroll sideways →
+        </div>
+        <div style={{
+          position: "absolute", top: 84, left: "clamp(24px, 6vw, 80px)", zIndex: 5,
+          fontFamily: "var(--mono)", fontSize: 12, fontWeight: 700, letterSpacing: "2.5px", textTransform: "uppercase",
+          color: INK, opacity: 0.85, pointerEvents: "none",
+        }}>
+          The menu · selected work
+        </div>
 
-          <motion.div
-            ref={stripRef}
-            style={{
-              x, display: "flex", alignItems: "flex-start", gap: "clamp(24px, 3vw, 44px)",
-              paddingLeft: "clamp(24px, 6vw, 80px)", paddingRight: "12vw", willChange: "transform",
-              paddingTop: "clamp(120px, 17dvh, 190px)",
-            }}
-          >
-            {railProjects.map((p, i) => (
-              <div
-                key={p.slug}
-                onFocusCapture={() => {
-                  // keyboard: tabbing to an offscreen plate slides the counter to it
-                  const track = trackRef.current;
-                  if (!track) return;
-                  const frac = i / Math.max(1, railProjects.length - 1);
-                  const span = track.offsetHeight - window.innerHeight;
-                  const y = track.getBoundingClientRect().top + window.scrollY + frac * span;
-                  if (window.__lenis) window.__lenis.scrollTo(y); else window.scrollTo({ top: y });
-                }}
-                style={{
+        <div
+          ref={stripRef}
+          onScroll={onScroll}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={endDrag}
+          onClickCapture={onClickCapture}
+          className="workrail-strip"
+          style={{
+            height: "100%", overflowX: "auto", overflowY: "hidden",
+            display: "flex", alignItems: "flex-start", gap: "clamp(24px, 3vw, 44px)",
+            paddingLeft: "clamp(24px, 6vw, 80px)", paddingRight: "12vw",
+            paddingTop: "clamp(120px, 17dvh, 190px)",
+            scrollbarWidth: "none", msOverflowStyle: "none",
+            WebkitOverflowScrolling: "touch",
+            overscrollBehaviorX: "contain",
+            cursor: dragging ? "grabbing" : "grab",
+          }}
+        >
+          {railProjects.map((p, i) => (
+            <div
+              key={p.slug}
+              style={{
                 flex: "0 0 auto", width: "clamp(330px, 25vw, 410px)",
                 marginTop: i % 2 ? 64 : 0,
+              }}
+            >
+              <div style={{
+                fontFamily: "var(--mono)", fontSize: 12, fontWeight: 700, letterSpacing: "2.5px",
+                textTransform: "uppercase", color: INK, opacity: 0.65, marginBottom: 10, paddingLeft: 4,
               }}>
-                <div style={{
-                  fontFamily: "var(--mono)", fontSize: 12, fontWeight: 700, letterSpacing: "2.5px",
-                  textTransform: "uppercase", color: INK, opacity: 0.65, marginBottom: 10, paddingLeft: 4,
-                }}>
-                  No. {String(i + 1).padStart(2, "0")}
-                </div>
-                <ProjectCard project={p} index={i} reduced={false} />
+                No. {String(i + 1).padStart(2, "0")}
               </div>
-            ))}
-
-            {/* end plate */}
-            <div style={{
-              flex: "0 0 auto", width: "clamp(280px, 20vw, 340px)", marginTop: 20,
-              border: `2px dashed ${INK}`, borderRadius: 24, padding: "34px 28px",
-              fontFamily: "var(--mono)", color: INK, textAlign: "center", background: "rgba(251,253,244,0.6)",
-            }}>
-              <div style={{ fontSize: 34, lineHeight: 1, marginBottom: 14 }} aria-hidden="true">✦</div>
-              <div style={{ fontWeight: 700, fontSize: 14, letterSpacing: "1.5px", textTransform: "uppercase" }}>That's the headliners</div>
-              <div style={{ fontSize: 13, marginTop: 10, opacity: 0.75, lineHeight: 1.5 }}>
-                The rest of the menu is just below, and every plate opens its own page.
-              </div>
+              <ProjectCard project={p} index={i} reduced={false} />
             </div>
-          </motion.div>
+          ))}
 
-          <RailCounter index={current} total={railProjects.length} />
+          {/* end plate */}
+          <div style={{
+            flex: "0 0 auto", width: "clamp(280px, 20vw, 340px)", marginTop: 20,
+            border: `2px dashed ${INK}`, borderRadius: 24, padding: "34px 28px",
+            fontFamily: "var(--mono)", color: INK, textAlign: "center", background: "rgba(251,253,244,0.6)",
+          }}>
+            <div style={{ fontSize: 34, lineHeight: 1, marginBottom: 14 }} aria-hidden="true">✦</div>
+            <div style={{ fontWeight: 700, fontSize: 14, letterSpacing: "1.5px", textTransform: "uppercase" }}>That's the headliners</div>
+            <div style={{ fontSize: 13, marginTop: 10, opacity: 0.75, lineHeight: 1.5 }}>
+              The rest of the menu is just below, and every plate opens its own page.
+            </div>
+          </div>
         </div>
+
+        <RailCounter index={current} total={railProjects.length} progress={progress} />
       </section>
 
       {rest.length > 0 && (
