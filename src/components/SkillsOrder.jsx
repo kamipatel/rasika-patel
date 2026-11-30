@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { skillGroups } from "../data/skills";
 
 const CSS = `
@@ -14,22 +14,19 @@ const CSS = `
 .so-foot { margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--text-light); display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--mono); font-size: 14px; color: var(--text-light); flex-wrap: wrap;
 }
 .so-cup { display: flex; align-items: center; gap: 14px; }
-.so-fill { transition: transform 320ms cubic-bezier(0.34,1.56,0.64,1); }
 .so-pill[aria-pressed="true"] { animation: so-plop 280ms cubic-bezier(0.23,1,0.32,1); }
 @keyframes so-plop { 0% { transform: translateY(-6px) scale(1.06); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .so-fill { transition: none; } .so-pill[aria-pressed="true"] { animation: none; } }
-.so-foot-x { font-family: var(--mono); font-size: 14px; color: var(--text-light); flex-wrap: wrap; }
 .so-note { font-family: var(--body); font-size: 16px; color: var(--text-dim); margin-top: 20px; max-width: 62ch; }
 @media (max-width: 720px) { .so-panel { padding: 22px 18px; border-radius: 24px; } .so-row { grid-template-columns: 1fr; gap: 8px; } .so-group { padding-top: 0; } }
-@media (prefers-reduced-motion: reduce) { .so-pill { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .so-pill { transition: none; animation: none; } }
 `;
 
-export default function SkillsOrder() {
+export default function SkillsOrder({ onPearls }) {
   const [picked, setPicked] = useState(() => new Set());
   const toggle = (name) => setPicked((prev) => { const n = new Set(prev); n.has(name) ? n.delete(name) : n.add(name); return n; });
   const n = picked.size;
-  const total = skillGroups.reduce((a, g) => a + g.items.length, 0);
-  const level = Math.min(1, n / total);
+  // every tap drops a pearl into the one cup pinned beside the page
+  useEffect(() => { onPearls?.(n); }, [n, onPearls]);
   return (
     <div>
       <style>{CSS}</style>
@@ -46,16 +43,7 @@ export default function SkillsOrder() {
         ))}
         <div className="so-foot" aria-live="polite">
           <span className="so-cup">
-            <svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true">
-              <defs><clipPath id="so-clip"><path d="M6 8 H38 L34 52 H10 Z" /></clipPath></defs>
-              <g clipPath="url(#so-clip)">
-                <rect x="0" y="0" width="44" height="56" fill="var(--bg)" />
-                <rect className="so-fill" x="0" y="8" width="44" height="48" fill="var(--accent)" style={{ transform: `translateY(${(1 - level) * 46}px)` }} />
-              </g>
-              <path d="M6 8 H38 L34 52 H10 Z" fill="none" stroke="var(--text-light)" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M26 2 L30 8" stroke="var(--text-light)" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
-            <span>{n === 0 ? "Tap anything to add it to the order" : `${n} ${n === 1 ? "item" : "items"} on the order`}</span>
+            <span>{n === 0 ? "Tap anything to drop a pearl in the cup" : `${n} ${n === 1 ? "pearl" : "pearls"} in the cup`}</span>
           </span>
           {n > 0 && <button type="button" className="so-pill" style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }} onClick={() => setPicked(new Set())}>Clear</button>}
         </div>
