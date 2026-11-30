@@ -557,3 +557,6 @@ html.lenis, html.lenis body { height: auto; }
   .snap-card:hover, .wk-link:hover { transform: none; }
   .snap-strip, .wk-scroller { scroll-behavior: auto; }
 }
+
+/* Keep floating decorations off the Work rail on small screens so cards stay readable and swipeable. */
+@media (max-width: 768px) { body.in-work .float-deco { display: none; } }
