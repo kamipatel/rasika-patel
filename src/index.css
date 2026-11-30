@@ -443,3 +443,11 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* work rail: native horizontal scrolling, hidden scrollbar */
+.workrail-strip::-webkit-scrollbar { display: none; }
+.workrail-strip { -webkit-user-select: none; user-select: none; }
+.workrail-strip a, .workrail-strip button { -webkit-user-select: none; user-select: none; }
+
+/* keep content clear of the pinned cup on desktop */
+@media (min-width: 769px) { .cup-pad { padding-right: calc(clamp(24px, 6vw, 80px) + 220px) !important; } }
