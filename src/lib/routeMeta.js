@@ -30,6 +30,7 @@ export const resumeMeta = () => {
 
 export const xploreMeta = () => ({
   path: "/work/xplore",
+
   title: "Xplore Austin Case Study | Rasika Patel",
   description: truncate(
     "How I built Xplore Austin solo with Claude Code, then grew it on Instagram with ranked lists and $0 in ads."
@@ -44,6 +45,14 @@ export const servicenowMeta = () => ({
   ),
 });
 
+export const archiveMeta = () => ({
+  path: "/archive",
+  title: "Previous versions | Rasika Patel",
+  description: truncate(
+    "Earlier versions of this portfolio, from its git history, with the date range of each."
+  ),
+});
+
 export const projectMeta = (project) => ({
   path: `/projects/${project.slug}`,
   title: `${project.title} | Rasika Patel`,
@@ -55,11 +64,13 @@ export const projectMeta = (project) => ({
 // own, so only featured projects with their own page are listed.
 const SUPERSEDED_SLUGS = new Set(["xplore-austin", "servicenow"]);
 
+
 export const ALL_ROUTES = [
   homeMeta(),
   resumeMeta(),
   xploreMeta(),
   servicenowMeta(),
+  archiveMeta(),
   ...projects
     .filter((p) => p.featured && !SUPERSEDED_SLUGS.has(p.slug))
     .map(projectMeta),
