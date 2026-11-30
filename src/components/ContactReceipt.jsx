@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Receipt } from "./ReceiptScroll";
 
 /*
@@ -9,6 +10,7 @@ import { Receipt } from "./ReceiptScroll";
 export default function ContactReceipt({ isMobile }) {
   const reduced = !!useReducedMotion();
   return (
+    <>
     <div style={{ display: "flex", justifyContent: "center", marginBottom: "clamp(32px, 5vw, 56px)" }}>
       <motion.div
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: -70 }}
@@ -20,5 +22,8 @@ export default function ContactReceipt({ isMobile }) {
         <Receipt p={1} all compact={isMobile} />
       </motion.div>
     </div>
+    {/* Quiet link to past versions of the site (not in the main nav) */}
+    <p className="ar-quiet"><Link to="/archive">Previous versions of this site</Link></p>
+    </>
   );
 }
