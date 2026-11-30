@@ -163,7 +163,7 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
 
   if (isMobile) {
     return (
-      <div aria-hidden="true" style={{
+      <div className="float-deco" aria-hidden="true" style={{
         position: "fixed", right: 12, bottom: 76, zIndex: 40,
         background: "rgba(251,253,244,0.92)", border: `2px solid ${INK}`, borderRadius: 14,
         padding: "6px 6px 2px", boxShadow: "3px 3px 0 rgba(23,48,31,0.35)",
