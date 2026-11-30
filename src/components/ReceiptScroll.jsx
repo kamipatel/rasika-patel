@@ -17,7 +17,7 @@ const LINES = [
 // the photo is at this share of the scroll when each line prints
 const AT = [0.1, 0.32, 0.54, 0.76];
 
-function Receipt({ p, all, compact }) {
+export function Receipt({ p, all, compact }) {
   const shown = (i) => all || p >= AT[i];
   const total = all || p >= 0.9;
   // the bottom stub peels away at the very end of the scroll, like tearing a receipt
