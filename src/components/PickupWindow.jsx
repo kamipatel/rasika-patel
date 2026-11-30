@@ -65,7 +65,8 @@ export default function PickupWindow() {
         <div className="pk-links">
           <a className="pk-link" href="https://www.linkedin.com/in/rasikapatel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a className="pk-link" href="https://apps.apple.com/us/app/xplore-austin/id6758564187" target="_blank" rel="noopener noreferrer">Xplore Austin on the App Store</a>
-          <Link className="pk-link" to="/resume">Resume</Link>
+          <Link className="pk-link" to="/resume">Resume page</Link>
+          <a className="pk-link" href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
         </div>
       </div>
       <div>
