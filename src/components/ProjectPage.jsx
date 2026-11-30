@@ -3,6 +3,8 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Globe, Instagram, Palette, Smartphone, FolderOpen, Github, ExternalLink } from "lucide-react";
 import { projects } from "../data/projects";
+import { shots } from "../data/shots";
+import Mockup from "./Mockup";
 import projectImages from "../data/project-images.json";
 import Seo from "./Seo";
 import { projectMeta } from "../lib/routeMeta";
@@ -475,37 +477,18 @@ export default function ProjectPage() {
           {project.title}
         </h1>
 
-        {/* Role badge */}
-        <div
-          style={{
-            display: "inline-block",
-            fontFamily: "var(--mono)",
-            fontSize: "11px",
-            letterSpacing: "1px",
-            color: "var(--accent)",
-            background: "var(--accent-bg)",
-            border: "1px solid var(--accent-dim)",
-            padding: "6px 16px",
-            borderRadius: "100px",
-            marginBottom: "32px",
-          }}
-        >
-          {project.role}
-        </div>
-
-        {/* Timeline */}
-        <div
-          style={{
-            fontFamily: "var(--mono)",
-            fontSize: "12px",
-            color: "var(--text-dim)",
-            letterSpacing: "1px",
-            marginBottom: "40px",
-          }}
-        >
-          {project.timeline}
-        </div>
-
+        {/* Case file: role, dates and tools at a glance, plus the real work */}
+        <dl className="cf">
+          <div><dt>Role</dt><dd>{project.role}</dd></div>
+          <div><dt>When</dt><dd>{project.timeline}</dd></div>
+          <div>
+            <dt>{shots[project.slug]?.tools?.length ? "Built with" : "Focus"}</dt>
+            <dd>{(shots[project.slug]?.tools?.length ? shots[project.slug].tools : project.tags.slice(0, 3)).join(", ")}</dd>
+          </div>
+        </dl>
+        {shots[project.slug] && shots[project.slug].kind !== "plate" && (
+          <div className="cf-stage"><Mockup slug={project.slug} height={360} eager /></div>
+        )}
 
         {/* Description */}
         <p
@@ -526,8 +509,7 @@ export default function ProjectPage() {
             style={{
               fontFamily: "var(--mono)",
               fontSize: "12px",
-              letterSpacing: "1.5px",
-              textTransform: "uppercase",
+              letterSpacing: "0.5px",
               color: "var(--text-dim)",
               marginTop: "-32px",
               marginBottom: "48px",
