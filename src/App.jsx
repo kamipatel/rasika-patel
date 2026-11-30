@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import Lenis from "./vendor/lenis.mjs";
 import ClickSpark from "./components/bits/ClickSpark";
 import Portfolio from "./Portfolio";
@@ -10,6 +10,7 @@ import XploreCaseStudy from "./pages/XploreCaseStudy";
 import ServiceNowCaseStudy from "./pages/ServiceNowCaseStudy";
 import PortfolioNav from "./components/PortfolioNav";
 import CustomCursor from "./components/CustomCursor";
+import PageTransition from "./components/PageTransition";
 import { useHashScroll } from "./lib/useHashScroll";
 
 const useMediaQuery = (query) => {
@@ -29,6 +30,7 @@ export default function App() {
   const [scrollY, setScrollY] = useState(0);
   const [activeNav, setActiveNav] = useState("hero");
   const location = useLocation();
+
   const isMobile = useMediaQuery("(max-width: 768px)");
   const reduced = !!useReducedMotion();
 
@@ -61,6 +63,7 @@ export default function App() {
   }, [isMobile, reduced]);
 
   // Theme effect
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
@@ -94,6 +97,7 @@ export default function App() {
   }, [location]);
 
 
+
   return (
     <div style={{ background: "var(--bg)", color: "var(--text-light)", minHeight: "100vh", overflowX: "clip" }}>
 
@@ -103,10 +107,10 @@ export default function App() {
       {/* Nav */}
       <PortfolioNav activeNav={activeNav} />
 
-      {/* Routes with page transitions; ClickSpark adds a matcha spark burst on clicks/taps */}
+      {/* Routes with one calm fade between pages (PageTransition); ClickSpark adds a matcha spark burst on clicks/taps */}
       <ClickSpark sparkColor="#3F6B21" sparkSize={9} sparkRadius={24} sparkCount={7} duration={430}>
-      <AnimatePresence mode="wait">
-        <Routes location={location} key={location.pathname}>
+      <PageTransition routeKey={location.pathname}>
+        <Routes location={location}>
           <Route
             path="/"
             element={<Portfolio theme={theme} />}
@@ -116,7 +120,7 @@ export default function App() {
           <Route path="/work/servicenow" element={<ServiceNowCaseStudy />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
         </Routes>
-      </AnimatePresence>
+      </PageTransition>
       </ClickSpark>
     </div>
   );
