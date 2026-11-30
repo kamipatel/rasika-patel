@@ -559,4 +559,4 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* Keep floating decorations off the Work rail on small screens so cards stay readable and swipeable. */
-@media (max-width: 768px) { body.in-work .float-deco { display: none; } }
+@media (max-width: 768px) { body.in-work .float-deco:not(:focus-within):not([data-open="true"]) { display: none; } }
