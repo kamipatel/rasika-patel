@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
-import { skillGroups } from "../data/skills";
+import { Link } from "react-router-dom";
+import { skillGroups, skillProof } from "../data/skills";
+import { projects } from "../data/projects";
+
+const titleOf = (slug) => projects.find((p) => p.slug === slug)?.title ?? slug;
+const hrefOf = (slug) => {
+  const p = projects.find((x) => x.slug === slug);
+  return p?.href ?? `/projects/${slug}`;
+};
 
 const CSS = `
 .so-panel { background: var(--foam); border: 2px solid var(--text-light); border-radius: 32px; padding: 40px; box-shadow: 8px 8px 0 var(--accent); }
@@ -47,6 +55,26 @@ export default function SkillsOrder({ onPearls }) {
           </span>
           {n > 0 && <button type="button" className="so-pill" style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }} onClick={() => setPicked(new Set())}>Clear</button>}
         </div>
+      </div>
+      <div className="sp">
+        <h3 className="sp-title">Where I used them</h3>
+        <table className="sp-table">
+          <tbody>
+            {Object.entries(skillProof).map(([tool, slugs]) => (
+              <tr key={tool} data-picked={picked.has(tool)}>
+                <th scope="row">{tool}</th>
+                <td>
+                  {slugs.map((slug, i) => (
+                    <span key={slug}>
+                      {i > 0 && <span className="sp-sep"> · </span>}
+                      <Link className="sp-link" to={hrefOf(slug)}>{titleOf(slug)}</Link>
+                    </span>
+                  ))}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <p className="so-note">Relevant coursework: Software Design, Decision Science, MIS, Design Thinking, Business Stats.</p>
     </div>
