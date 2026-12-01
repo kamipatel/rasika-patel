@@ -1,14 +1,16 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import Lenis from "./vendor/lenis.mjs";
 import ClickSpark from "./components/bits/ClickSpark";
 import Portfolio from "./Portfolio";
-import ProjectPage from "./components/ProjectPage";
-import ResumePage from "./components/ResumePage";
-import XploreCaseStudy from "./pages/XploreCaseStudy";
-import ServiceNowCaseStudy from "./pages/ServiceNowCaseStudy";
-import ArchivePage from "./pages/ArchivePage";
+import NotFound from "./pages/NotFound";
+/* Inner pages load on demand so the home page ships less JavaScript. */
+const ProjectPage = lazy(() => import("./components/ProjectPage"));
+const ResumePage = lazy(() => import("./components/ResumePage"));
+const XploreCaseStudy = lazy(() => import("./pages/XploreCaseStudy"));
+const ServiceNowCaseStudy = lazy(() => import("./pages/ServiceNowCaseStudy"));
+const ArchivePage = lazy(() => import("./pages/ArchivePage"));
 import PortfolioNav from "./components/PortfolioNav";
 import CustomCursor from "./components/CustomCursor";
 import PageTransition from "./components/PageTransition";
@@ -105,6 +107,8 @@ export default function App() {
   return (
     <div style={{ background: "var(--bg)", color: "var(--text-light)", minHeight: "100vh", overflowX: "clip" }}>
 
+      <a href="#main" className="skip-link">Skip to content</a>
+
       {/* Custom cursor: desktop only */}
       {!isMobile && <CustomCursor />}
 
@@ -114,6 +118,7 @@ export default function App() {
       {/* Routes with one calm fade between pages (PageTransition); ClickSpark adds a matcha spark burst on clicks/taps */}
       <ClickSpark sparkColor="#3F6B21" sparkSize={9} sparkRadius={24} sparkCount={7} duration={430}>
       <PageTransition routeKey={location.pathname}>
+        <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
         <Routes location={location}>
           <Route
             path="/"
@@ -124,7 +129,9 @@ export default function App() {
           <Route path="/work/servicenow" element={<ServiceNowCaseStudy />} />
           <Route path="/projects/:slug" element={<ProjectPage />} />
           <Route path="/archive" element={<ArchivePage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </PageTransition>
       </ClickSpark>
     </div>

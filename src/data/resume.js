@@ -64,7 +64,7 @@ export const experience = [
     slug: "xplore-austin",
     href: "/work/xplore",
     bullets: [
-      "Grew a campus content engine to 300K+ organic views & 1.2K+ followers with zero paid spend; 127K views in a 30-day period",
+      "Grew a campus content engine to 300K+ organic views & 1.3K+ followers with zero paid spend; 127K views in a 30-day period",
       "Developed a ranked local-guide content format driving 100K views & 3.7K shares on a single post, 79% from non-followers",
       "Launched UT-only discovery app on the App Store, converting into 700+ downloads; selected as a KS WELI Spark Founder",
     ],

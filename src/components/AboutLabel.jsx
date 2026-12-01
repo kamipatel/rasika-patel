@@ -7,25 +7,25 @@ const TABS = [
     label: "Marketing",
     body: (
       <>
-        I ran marketing at Texas Momentum, where our content hit 150K+ organic views. In summer 2026 I interned in marketing at ServiceNow in New York. Now I'm at the Harkey Institute at McCombs, running marketing for the entrepreneurship programs.
+        I run social and the content calendar for the Harkey Institute at McCombs. Last summer I interned in marketing at ServiceNow in New York and rebuilt their Speakers Bureau. Before that I ran design and marketing at Texas Momentum, where our content hit 150K+ organic views.
       </>
     ),
   },
   {
-    id: "building",
-    label: "Building",
+    id: "product",
+    label: "Product",
     body: (
       <>
-        I built <Link to="/work/xplore" className="about-link">Xplore Austin</Link> solo with Claude Code. At Harkey I build Claude workflows that turn our Meta analytics into what to post next.
+        I took <Link to="/work/xplore" className="about-link">Xplore Austin</Link> from a SELL Fellowship idea to the App Store, solo, with Claude Code. I watch the numbers in PostHog and let them make the calls. A 43% drop at the login wall is why the app is guest-first now.
       </>
     ),
   },
   {
-    id: "design",
-    label: "Design",
+    id: "off",
+    label: "Off the clock",
     body: (
       <>
-        I was Director of Design and Marketing at Texas Momentum. When I'm not in Figma, I'm making playlists, trying food around Austin, or hunting for the best matcha in the city. Always happy to share my recs.
+        When I'm not in Figma, I'm making playlists, trying food around Austin, or hunting for the best matcha in the city. Always happy to share my recs.
       </>
     ),
   },
@@ -75,7 +75,8 @@ export default function AboutLabel() {
           <dt>studying</dt><dd>UT Austin, McCombs</dd>
           <dt>founder of</dt><dd>Xplore Austin</dd>
           <dt>currently</dt><dd>Communications at the Harkey Institute</dd>
-          <dt>open to</dt><dd>Summer 2027 internships</dd>
+          <dt>looking for</dt><dd>Marketing and PM internships</dd>
+          <dt>when</dt><dd>Summer 2027</dd>
         </dl>
       </div>
       <div className="about-copy">

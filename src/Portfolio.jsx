@@ -39,31 +39,19 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useScrollSequence } from "./components/useScrollSequence";
 import { projects } from "./data/projects";
-import { skillGroups } from "./data/skills";
 import Seo from "./components/Seo";
 import { homeMeta } from "./lib/routeMeta";
 import Reveal from "./components/Reveal";
-import MagButton from "./components/MagButton";
 import LiveTicket from "./components/LiveTicket";
 import RethinkHero from "./components/RethinkHero";
 import MatchaCup from "./components/MatchaCup";
 import ContactReceipt from "./components/ContactReceipt";
-import WorkRail from "./components/WorkRail";
-import SnapshotStrip from "./components/SnapshotStrip";
 import AboutLabel from "./components/AboutLabel";
 import SkillsOrder from "./components/SkillsOrder";
 import PickupWindow from "./components/PickupWindow";
-import Vortex from "./components/Vortex";
-import IconCloud from "./components/IconCloud";
-import { Icon, EvervaultCard } from "./components/ui/evervault-card";
-import { Spotlight } from "./components/ui/spotlight";
-import { DotPattern } from "./components/ui/dot-pattern";
-import { Meteors } from "./components/ui/meteors";
-import MagneticButton from "./components/ui/magnetic-button";
-import { FloatingDock } from "./components/ui/floating-dock";
-import { AnimatedBeam } from "./components/ui/animated-beam";
+import WorkMenu from "./components/WorkMenu";
+import Decisions from "./components/Decisions";
 
 const STABLE_ICON_SLUGS = [
   "react", 
@@ -277,6 +265,7 @@ function AboutLink({ to, children }) {
 export default function Portfolio({ theme = "dark" }) {
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [pearls, setPearls] = useState(0);
+  const [heroPearls, setHeroPearls] = useState(0);
   const [formStatus, setFormStatus] = useState("idle");
 
   const prefersReduced = useReducedMotion();
@@ -284,27 +273,6 @@ export default function Portfolio({ theme = "dark" }) {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
   const featuredProjects = useMemo(() => projects.filter((p) => p.featured && !p.hideFromGrid), []);
-
-  const { scrollY: motionScrollY } = useScroll();
-  const heroBlob1Y = useTransform(motionScrollY, [0, 800], [0, -120]);
-  const heroBlob2Y = useTransform(motionScrollY, [0, 800], [0, -80]);
-
-  const heroRef = useRef(null);
-  const beamContainerRef = useRef(null);
-  const beamHubRef = useRef(null);
-  const beamDesignRef = useRef(null);
-  const beamCodeRef = useRef(null);
-  const beamAnalyticsRef = useRef(null);
-  const beamToolsRef = useRef(null);
-  const beamAIRef = useRef(null);
-  const getFramePath = useCallback((i) => `/sequence/frame_${String(i).padStart(3, '0')}.gif`, []);
-  const { canvasRef } = useScrollSequence({
-    frameCount: 128,
-    framePath: getFramePath,
-    scrollRef: heroRef,
-    enabled: false,
-    mode: "scroll",
-  });
 
   useEffect(() => {
     if (isMobile) return;
@@ -327,7 +295,7 @@ export default function Portfolio({ theme = "dark" }) {
       {!reduced && <ScrollProgressBar />}
 
       {/* the one cup the whole page pours */}
-      <MatchaCup reduced={reduced} isMobile={isMobile} pearls={pearls} />
+      <MatchaCup reduced={reduced} isMobile={isMobile} pearls={pearls + heroPearls} />
 
       {/* grain overlay: hidden on mobile, reduced in light mode */}
       {!isMobile && (
@@ -351,36 +319,46 @@ export default function Portfolio({ theme = "dark" }) {
         }} />
       )}
 
-      <main>
-        <RethinkHero isMobile={isMobile} />
+      <main id="main" tabIndex={-1} style={{ outline: "none" }}>
+        <RethinkHero isMobile={isMobile} onPearl={() => setHeroPearls((n) => Math.min(n + 1, 6))} />
         <LiveTicket isMobile={isMobile} />
-        <SnapshotStrip projects={featuredProjects} />
 
         {/* About: the cup label */}
         <div data-theme="dark" data-block="about" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="about" className="cup-pad" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
-              A product marketer who builds with AI.
+              I build the product, not just the campaign.
             </h2>
           </Reveal>
           <AboutLabel />
         </section></div>
 
+        {/* Decisions: the calls I made, for PM and marketing readers */}
+        <div data-theme="light" data-block="decisions" style={{ background: "#F2F6E6", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
+        <section id="decisions" className="cup-pad" aria-labelledby="decisions-title" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+          <Reveal reduced={reduced}>
+            <h2 id="decisions-title" style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 14px", maxWidth: "18ch", overflowWrap: "break-word" }}>
+              The calls I made.
+            </h2>
+            <p style={{ margin: 0, maxWidth: "46ch", fontFamily: "var(--body)", fontSize: 19, lineHeight: 1.5 }}>
+              Every one started with a number. Tap a card to see what I did about it.
+            </p>
+          </Reveal>
+          <Decisions />
+        </section></div>
+
         {/* Work: the menu board */}
         <div data-theme="light" data-block="work" style={{ background: "#E8E1C3", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="work" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) 0", position: "relative", zIndex: 10 }}>
-          <div className="cup-pad" style={{ padding: "0 clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto 32px" }}>
+          <div style={{ padding: "0 clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto 32px" }}>
             <Reveal reduced={reduced}>
-              <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 14px", maxWidth: "18ch", overflowWrap: "break-word" }}>
+              <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: 0, maxWidth: "18ch", overflowWrap: "break-word" }}>
                 The menu: selected work.
               </h2>
-              <p style={{ margin: 0, maxWidth: "52ch", fontFamily: "var(--body)", fontSize: 18, lineHeight: 1.5 }}>
-                Real screens and posts from each project. Open one for the role, the tools and what I made.
-              </p>
             </Reveal>
           </div>
-          <WorkRail projects={featuredProjects} reduced={reduced} isMobile={isMobile} />
+          <WorkMenu projects={featuredProjects} />
         </section></div>
 
         {/* Skills: the customizer */}

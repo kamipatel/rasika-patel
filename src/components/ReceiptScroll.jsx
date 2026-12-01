@@ -62,7 +62,7 @@ export function Receipt({ p, all, compact }) {
       }}>
         <strong style={{ letterSpacing: "0.08em", textTransform: "uppercase" }}>Now serving</strong>
         <br />Open to Summer 2027 internships in AI, marketing, and product management.
-        <br /><span style={{ opacity: 0.62 }}>Thank you! Work is just below.</span>
+        <br /><span style={{ opacity: 0.62 }}>Thanks for reading. Say hi below.</span>
       </div>
     </div>
   );

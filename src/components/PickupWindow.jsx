@@ -13,9 +13,10 @@ const CSS = `
 .pk-title { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 84px); line-height: 0.95; letter-spacing: -2px; color: var(--text-light); margin: 0 0 20px; overflow-wrap: break-word; min-width: 0; }
 .pk-sub { font-family: var(--body); font-size: 19px; line-height: 1.55; color: var(--text-light); max-width: 40ch; margin: 0 0 24px; }
 .pk-mailrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.pk-copy { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--text-light); cursor: pointer; transition: background .2s, color .2s; }
-.pk-copy:hover, .pk-copy:focus-visible { background: var(--accent); color: #0f1d14; outline: none; }
-.pk-mail { display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 3vw, 30px); color: var(--text-light); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); overflow-wrap: anywhere; }
+.pk-copy { font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--text-light); cursor: pointer; transition: background .2s, color .2s; }
+.pk-copy:hover, .pk-copy:focus-visible { background: var(--accent); color: #0f1d14; }
+.pk-copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pk-mail { display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(18px, 2.3vw, 28px); color: var(--text-light); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); white-space: nowrap; }
 .pk-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .pk-link { font-family: var(--body); font-weight: 600; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--text-light); color: var(--text-light); text-decoration: none; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms; }
 .pk-link:active { transform: scale(0.97); }
@@ -57,7 +58,7 @@ export default function PickupWindow() {
             <DecryptedText text="Order's up. Say hi." animateOn="inViewHover" sequential speed={45} maxIterations={10} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ·*" />
           )}
         </h2>
-        <p className="pk-sub">Open to Summer 2027 internships in AI, marketing, and product management.</p>
+        <p className="pk-sub">Hiring a marketing or PM intern for summer 2027? I'd love to chat.</p>
         <div className="pk-mailrow">
           <a className="pk-mail" href="mailto:rasikap@utexas.edu">rasikap@utexas.edu</a>
           <button type="button" className="pk-copy" onClick={() => { navigator.clipboard?.writeText("rasikap@utexas.edu"); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>{copied ? "Copied" : "Copy"}</button>
@@ -77,7 +78,7 @@ export default function PickupWindow() {
             <input className="pk-input" required type="text" name="name" placeholder="Name" autoComplete="name" aria-label="Name" />
             <input className="pk-input" required type="email" name="email" placeholder="Email" autoComplete="email" aria-label="Email" />
             <textarea className="pk-input" required name="message" placeholder="Message" rows={4} aria-label="Message" />
-            <button className="pk-send" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending..." : "Send message"}</button>
+            <button className="pk-send" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending…" : "Send message"}</button>
             {status === "error" && <span className="pk-err" role="alert">Something went wrong. Please try again.</span>}
           </form>
         )}

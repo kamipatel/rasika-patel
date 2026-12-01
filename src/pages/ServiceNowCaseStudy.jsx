@@ -158,7 +158,7 @@ export default function ServiceNowCaseStudy() {
       <Seo {...servicenowMeta()} />
       <style>{BASE_CSS + HERO_CSS}</style>
 
-      <main style={{ minHeight: "100vh", paddingBottom: "80px" }}>
+      <main id="main" style={{ minHeight: "100vh", paddingBottom: "80px" }}>
         <Hero />
 
         <Section id="context" label={context.label} heading={context.heading} reduced={reduced}>
