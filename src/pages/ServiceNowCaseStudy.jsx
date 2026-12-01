@@ -38,6 +38,20 @@ const HERO_CSS = `
 .sn-deck { font-family: var(--body); font-weight: 300; font-size: clamp(19px, 2.4vw, 28px); line-height: 1.4; color: var(--text-light); max-width: 760px; margin: 0; }
 .sn-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 30px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: var(--sn-small); letter-spacing: 0.1em; line-height: 1.6; text-transform: uppercase; color: var(--text-dim); }
 .sn-meta li:not(:last-child)::after { content: "\\00B7"; margin-left: 12px; }
+.sn-tldr { padding: 8px 0 24px; }
+.sn-tldr-title { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; margin: 0 0 16px; color: var(--text-light); }
+.sn-tldr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.sn-tldr-grid > div { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; padding: 20px; box-shadow: 5px 5px 0 var(--mx-leaf); }
+.sn-tldr-grid dt { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.sn-tldr-grid dd { margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.45; color: var(--mx-ink); }
+.sn-more { margin: 24px 0; }
+.sn-more > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding-top: 20px; padding-bottom: 20px; border-top: 2px solid var(--mx-ink); border-bottom: 2px solid var(--mx-ink); font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); color: var(--mx-ink); }
+.sn-more > summary::-webkit-details-marker { display: none; }
+.sn-more > summary::before { content: "+"; font-family: var(--mono); width: 1.2em; }
+.sn-more[open] > summary::before { content: "\\2212"; }
+.sn-more > summary small { font-family: var(--body); font-weight: 400; font-size: 16px; opacity: .75; }
+.sn-more > summary:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 2px; }
+@media (max-width: 820px) { .sn-tldr-grid { grid-template-columns: minmax(0, 1fr); } }
 `;
 
 function Hero() {
@@ -158,8 +172,20 @@ export default function ServiceNowCaseStudy() {
       <Seo {...servicenowMeta()} />
       <style>{BASE_CSS + HERO_CSS}</style>
 
-      <main style={{ minHeight: "100vh", paddingBottom: "80px" }}>
+      <main id="main" style={{ minHeight: "100vh", paddingBottom: "80px" }}>
         <Hero />
+
+        {/* In 30 seconds: the whole case for a recruiter who reads nothing else */}
+        <section aria-labelledby="sn-tldr-title" className="sn-tldr">
+          <div className="sn-wrap">
+            <h2 id="sn-tldr-title" className="sn-tldr-title">In 30 seconds</h2>
+            <dl className="sn-tldr-grid">
+              <div><dt>The problem</dt><dd>Coordinators needed internal experts for C-suite briefings. 90 to 95% of ~450 speaker profiles were dormant, so they worked around the platform.</dd></div>
+              <div><dt>What I did</dt><dd>15+ interviews, 4 root causes. I moved the Speakers Bureau from open nomination to an application, with an 8-step onboarding flow and 5 lifecycle emails.</dd></div>
+              <div><dt>What happened</dt><dd>I presented it to about 10 directors in July. They endorsed it and handed it to the internal tech team to build.</dd></div>
+            </dl>
+          </div>
+        </section>
 
         <Section id="context" label={context.label} heading={context.heading} reduced={reduced}>
           <Lead reduced={reduced}>{context.body}</Lead>
@@ -179,6 +205,12 @@ export default function ServiceNowCaseStudy() {
 
         <Reframe reduced={reduced} />
 
+        <Section id="impact" label={impact.label} reduced={reduced}>
+          <ImpactStats delivered={impact.delivered} projected={impact.projected} reduced={reduced} />
+        </Section>
+
+        <details className="sn-more">
+          <summary className="sn-wrap"><span>See the full build</span> <small>Application, onboarding, emails, data work, timeline and handoff</small></summary>
         <Section id="paths" label={paths.label} heading={paths.heading} reduced={reduced}>
           <TwoPaths data={paths} reduced={reduced} />
         </Section>
@@ -216,14 +248,12 @@ export default function ServiceNowCaseStudy() {
           <Lead reduced={reduced}>{timeline.body}</Lead>
         </Section>
 
-        <Section id="impact" label={impact.label} reduced={reduced}>
-          <ImpactStats delivered={impact.delivered} projected={impact.projected} reduced={reduced} />
-        </Section>
-
         <Section id="handoff" label={handoff.label} heading={handoff.heading} reduced={reduced}>
           {handoff.body.map((p) => <Lead key={p} reduced={reduced}>{p}</Lead>)}
           <DocTiles docs={handoff.docs} reduced={reduced} />
         </Section>
+
+        </details>
 
         <Section id="lessons" label={lessons.label} reduced={reduced}>
           <Lessons reduced={reduced} />

@@ -18,7 +18,7 @@ const list = (items) => `<ul>${items.map((i) => `<li>${escapeHtml(i)}</li>`).joi
    color is set inside the React app. */
 const OPEN = [
   "<style>*{cursor:auto!important}</style>",
-  '<main style="color:#EDE8F5;font-family:sans-serif;line-height:1.6;max-width:680px;margin:0 auto;padding:48px 24px">',
+  '<main style="color:#17301F;background:#F2F6E6;font-family:sans-serif;line-height:1.6;max-width:680px;margin:0 auto;padding:48px 24px">',
 ].join("");
 
 export function homeStaticBody() {

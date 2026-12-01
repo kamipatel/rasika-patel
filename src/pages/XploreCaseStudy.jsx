@@ -110,7 +110,7 @@ const CSS = `
 .xp-chip { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-mid); border: 1px solid var(--border); border-radius: 999px; padding: 7px 14px; background: var(--card); }
 .xp-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .xp-phones { position: relative; display: flex; justify-content: center; align-items: flex-end; min-height: 420px; }
-.xp-phone { width: clamp(168px, 20vw, 236px); aspect-ratio: 1242 / 2688; border-radius: clamp(28px, 3vw, 38px); padding: 7px; background: linear-gradient(150deg, #3a2c6b, #120c26 60%); box-shadow: 0 40px 80px -30px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.10); flex-shrink: 0; }
+.xp-phone { width: clamp(168px, 20vw, 236px); aspect-ratio: 1242 / 2688; border-radius: clamp(28px, 3vw, 38px); padding: 7px; background: #17301F; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.10); flex-shrink: 0; }
 .xp-phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: clamp(22px, 2.5vw, 31px); background: #fff; }
 .xp-phones .xp-phone:first-child { transform: rotate(-7deg) translate(18%, 6%); z-index: 1; opacity: 0.92; }
 .xp-phones .xp-phone:last-child { transform: rotate(5deg) translate(-12%, -4%); z-index: 2; }
@@ -596,7 +596,7 @@ export default function XploreCaseStudy() {
       {!reduced && <ProgressBar />}
       <ChapterRail />
 
-      <main>
+      <main id="main">
         {/* ── Hero ── */}
         <header className="xp-hero">
           <div className="xp-hero-glow" aria-hidden="true" />

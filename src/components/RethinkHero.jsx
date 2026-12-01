@@ -59,6 +59,19 @@ const POUR_CSS = `
 }
 @keyframes rk-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes badge-spin { to { transform: rotate(360deg); } }
+.rk-proof { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--body); font-size: 17px; line-height: 1.3; color: ${INK}; }
+.rk-proof li { display: flex; align-items: baseline; gap: 6px; }
+.rk-proof b { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.rk-mail { font-family: var(--mono); font-size: 14px; font-weight: 700; color: ${INK}; text-decoration: underline; text-underline-offset: 4px; padding: 12px 4px; }
+.rk-mail:focus-visible { outline: 3px solid ${INK}; outline-offset: 2px; }
+.rk-glass { all: unset; position: absolute; inset: 0; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rk-glass:focus-visible { outline: 3px solid ${INK}; outline-offset: -6px; border-radius: 12px; }
+@media (max-width: 768px) { .rk-glass { position: relative; } }
+.rk-drop { position: absolute; top: 18%; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5a4433, #1c130c 70%); box-shadow: 0 2px 4px rgba(0,0,0,.3); animation: rk-drop 1.2s cubic-bezier(0.55, 0, 0.75, 0.4) forwards; z-index: 4; pointer-events: none; }
+@keyframes rk-drop { 0% { transform: translateY(-40px) scale(.6); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(46vh) scale(1); opacity: 1; } 82% { transform: translateY(44vh) scale(1.08, .92); } 100% { transform: translateY(46vh); opacity: 0; } }
+@media (max-width: 768px) { @keyframes rk-drop { 0% { transform: translateY(-30px) scale(.6); opacity: 0; } 15% { opacity: 1; } 70% { transform: translateY(260px); opacity: 1; } 100% { transform: translateY(268px); opacity: 0; } } }
+.rk-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%) rotate(-3deg); z-index: 4; font-family: var(--mono); font-size: 13px; font-weight: 700; background: ${INK}; color: ${LIME}; border-radius: 999px; padding: 6px 14px; pointer-events: none; white-space: nowrap; }
+@media (max-width: 768px) { .rk-hint { left: 24px; transform: rotate(-3deg); bottom: 26px; } }
 .rk-btn {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px;
   font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 0; text-decoration: none;
@@ -76,7 +89,7 @@ const POUR_CSS = `
 `;
 
 function Badge({ spin }) {
-  const text = "Founder, Xplore Austin · 700+ downloads · ";
+  const text = "Founder, Xplore Austin · McCombs · Austin, TX · ";
   return (
     <svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true"
       style={{ animation: spin ? "badge-spin 28s linear infinite" : "none" }}>
@@ -101,12 +114,21 @@ function PourLine({ text, at }) {
   );
 }
 
-export default function RethinkHero({ isMobile }) {
+export default function RethinkHero({ isMobile, onPearl }) {
   const reduced = !!useReducedMotion();
   // Supporting lines fade in quickly while the name pours, so the buttons are usable almost at once.
   const enter = (d) => (reduced ? {} : { animation: `rk-in 0.45s cubic-bezier(0.23,1,0.32,1) ${d}s both` });
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [webgl, setWebgl] = useState(false);
+  const [drops, setDrops] = useState([]);
+  const dropPearl = () => {
+    onPearl?.();
+    if (reduced) return;
+    const id = Date.now() + Math.random();
+    const left = 38 + Math.random() * 22;
+    setDrops((d) => [...d.slice(-5), { id, left }]);
+    setTimeout(() => setDrops((d) => d.filter((x) => x.id !== id)), 1300);
+  };
 
   useEffect(() => {
     setWebgl(supportsWebGL2() && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
@@ -117,7 +139,7 @@ export default function RethinkHero({ isMobile }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: py * -5, ry: px * 7 });
+    setTilt({ rx: py * -9, ry: px * 13 });
   };
 
   return (
@@ -169,19 +191,22 @@ export default function RethinkHero({ isMobile }) {
           )}
         </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "26px", ...enter(0.26) }}>
-          <span style={{ fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 500, border: `1.5px solid ${INK}`, borderRadius: "999px", padding: "8px 16px", transform: "rotate(-2deg)" }}>
-            AI expert specializing in Claude
-          </span>
-          <span style={{ fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 500, background: INK, color: LIME, borderRadius: "999px", padding: "8px 16px", transform: "rotate(1.5deg)" }}>
-            Open to Summer 2027 internships
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "24px", ...enter(0.24) }}>
+          <span style={{ fontFamily: "var(--mono)", fontSize: "14px", fontWeight: 700, background: INK, color: LIME, borderRadius: "999px", padding: "9px 18px", transform: "rotate(-1.5deg)" }}>
+            Marketing + PM intern, summer 2027
           </span>
         </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "30px", ...enter(0.3) }}>
-          <a href="#work" className="rk-btn rk-btn--solid" style={{ background: INK, color: LIME }}>View my work</a>
-          <a href="#contact" className="rk-btn rk-btn--line" style={{ border: `1.5px solid ${INK}`, color: INK }}>Get in touch</a>
+        <ul className="rk-proof" aria-label="Results" style={enter(0.27)}>
+          <li><b>700+</b> downloads on my app</li>
+          <li><b>100K+</b> views on one post, $0 in ads</li>
+          <li><b>ServiceNow</b> marketing intern</li>
+        </ul>
+
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginTop: "30px", ...enter(0.3) }}>
+          <a href="#work" className="rk-btn rk-btn--solid" style={{ background: INK, color: LIME }}>See my work</a>
           <a href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer" className="rk-btn rk-btn--line" style={{ border: `1.5px solid ${INK}`, color: INK }}>Resume (PDF)</a>
+          <a href="mailto:rasikap@utexas.edu" className="rk-mail">rasikap@utexas.edu</a>
         </div>
       </div>
 
@@ -190,6 +215,7 @@ export default function RethinkHero({ isMobile }) {
         onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
         style={{ position: "relative", minHeight: isMobile ? "min(70vw, 440px)" : undefined, perspective: 1100 }}
       >
+        <button type="button" className="rk-glass" onClick={dropPearl} aria-label="Drop a boba pearl into the cup">
         <img src="/hero-latte.webp" alt="An iced matcha latte with a green straw, photographed on a lime backdrop"
           width="1000" height="1250" fetchpriority="high"
           style={{
@@ -201,6 +227,9 @@ export default function RethinkHero({ isMobile }) {
             transform: reduced || isMobile ? "none" : `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.03)`,
             transition: "transform 0.35s cubic-bezier(0.22,1,0.36,1)",
           }} />
+        {drops.map((d) => <span key={d.id} className="rk-drop" aria-hidden="true" style={{ left: `${d.left}%` }} />)}
+        </button>
+        <span className="rk-hint" aria-hidden="true">{isMobile ? "Tap the glass" : "Click the glass"}</span>
         <div style={{ position: "absolute", right: isMobile ? 14 : "8%", top: isMobile ? "auto" : "17%", bottom: isMobile ? 18 : "auto", zIndex: 3 }}>
           <Badge spin={!reduced} />
         </div>

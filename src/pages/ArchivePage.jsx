@@ -41,7 +41,7 @@ export default function ArchivePage() {
   return (
     <div className="ar-page">
       <Seo {...archiveMeta()} />
-      <main className="ar">
+      <main id="main" className="ar">
         <Link to="/" className="ar-back">← Back</Link>
 
         <header className="ar-head">

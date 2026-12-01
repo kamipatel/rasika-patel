@@ -442,7 +442,7 @@ export default function ProjectPage() {
     >
       <Seo {...projectMeta(project)} />
 
-      <main
+      <main id="main"
         style={{
           minHeight: "100vh",
           padding: "140px clamp(24px, 6vw, 80px) 80px",

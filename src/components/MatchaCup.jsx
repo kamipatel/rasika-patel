@@ -23,10 +23,10 @@ const LAYERS = [
 
 // measuring marks: physical fill height where each number sits (layer boundaries)
 const MARKS = [
-  { at: 0.42, pos: 0.30, val: 700, suffix: "+", label: "downloads" },
-  { at: 0.66, pos: 0.52, val: 100, suffix: "K+", label: "views" },
-  { at: 0.85, pos: 0.74, val: 3.7, suffix: "K+", label: "shares", decimals: 1 },
-  { at: 0.97, pos: 0.96, val: 1.3, suffix: "K+", label: "followers", decimals: 1 },
+  { at: 0.42, pos: 0.30, val: 700, suffix: "+", label: "Downloads" },
+  { at: 0.66, pos: 0.52, val: 100, suffix: "K+", label: "Views" },
+  { at: 0.85, pos: 0.74, val: 3.7, suffix: "K+", label: "Shares", decimals: 1 },
+  { at: 0.97, pos: 0.96, val: 1.3, suffix: "K+", label: "Followers", decimals: 1 },
 ];
 
 // layer heights sum to 148: base 62, oat 36, honey 28, foam 22
@@ -42,26 +42,10 @@ const PEARL_SLOTS = [
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
-function CountUp({ val, suffix = "", decimals = 0, on }) {
-  const [shown, setShown] = useState(0);
-  useEffect(() => {
-    if (!on) return undefined;
-    let raf; const t0 = performance.now();
-    const step = (t) => {
-      const p = clamp((t - t0) / 750);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setShown(val * eased);
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [on, val]);
-  return <span style={{ fontVariantNumeric: "tabular-nums" }}>{shown.toFixed(decimals)}{suffix}</span>;
-}
-
 export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick }) {
   const [levels, setLevels] = useState({ base: 0, oat: 0, honey: 0, foam: 0 });
   const [sealed, setSealed] = useState(false);
+  const [away, setAway] = useState(true);
   const poured = useRef(false);
 
   // The hero pour: once per visit the base pours on load, then scroll takes over.
@@ -101,6 +85,15 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
         return (next.base === prev.base && next.oat === prev.oat && next.honey === prev.honey && next.foam === prev.foam) ? prev : next;
       });
       setSealed((s) => s || isSealed);
+      // Step out of the way over the hero (it has its own glass) and over wide
+      // card layouts, so the pinned cup never covers content.
+      const hero = document.getElementById("hero");
+      const overHero = hero ? hero.getBoundingClientRect().bottom > vh * 0.45 : false;
+      const overWide = [...document.querySelectorAll("[data-cup-avoid]")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < vh * 0.8 && r.bottom > vh * 0.2;
+      });
+      setAway(overHero || overWide);
     };
     measure();
     let raf = 0;
@@ -185,7 +178,9 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
 
   return (
     <div style={{
-      position: "fixed", right: "clamp(14px, 2.5vw, 40px)", top: "50%", transform: "translateY(-50%)",
+      position: "fixed", right: "clamp(14px, 2.5vw, 40px)", top: "50%",
+      transform: away ? "translate(calc(100% + 60px), -50%) rotate(8deg)" : "translateY(-50%)",
+      transition: reduced ? "none" : "transform .5s cubic-bezier(0.34,1.3,0.64,1)",
       zIndex: 40, display: "flex", alignItems: "center", gap: 10,
       background: "rgba(251,253,244,0.88)", border: `2px solid ${INK}`, borderRadius: 22,
       padding: "14px 12px", boxShadow: "5px 5px 0 rgba(23,48,31,0.3)",
@@ -202,13 +197,13 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
           return (
             <div key={m.label} style={{
               position: "absolute", left: 0, top: `${(1 - m.pos) * 100}%`, transform: "translateY(-50%)",
-              opacity: on ? 1 : 0.28, transition: "opacity .4s ease",
+              opacity: on ? 1 : 0.55, transition: "opacity .4s ease",
               borderTop: `2px solid ${INK}`, paddingLeft: 8, paddingTop: 2, minWidth: 78,
             }}>
               <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1 }}>
-                {on ? <CountUp val={m.val} suffix={m.suffix} decimals={m.decimals || 0} on={on} /> : `${m.val}${m.suffix}`}
+                {`${m.val}${m.suffix}`}
               </div>
-              <div style={{ fontSize: 9, letterSpacing: "1px", textTransform: "uppercase", opacity: 0.7 }}>{m.label}</div>
+              <div style={{ fontSize: 11, opacity: 0.85 }}>{m.label}</div>
             </div>
           );
         })}
@@ -217,7 +212,7 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
         <div style={{
           position: "absolute", bottom: -14, left: "50%", transform: "translateX(-50%)",
           background: INK, color: CREAM, fontFamily: "var(--mono)", fontSize: 10, fontWeight: 700,
-          letterSpacing: "1px", textTransform: "uppercase", borderRadius: 999, padding: "4px 10px",
+          borderRadius: 999, padding: "4px 10px",
           whiteSpace: "nowrap",
         }}>
           {pearls} {pearls === 1 ? "pearl" : "pearls"} in
