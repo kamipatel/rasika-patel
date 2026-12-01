@@ -33,59 +33,72 @@ const CSS = `
 .so-cup { display: flex; align-items: center; gap: 14px; }
 .so-pill[aria-pressed="true"] { animation: so-plop 280ms cubic-bezier(0.23,1,0.32,1); }
 @keyframes so-plop { 0% { transform: translateY(-6px) scale(1.06); } 100% { transform: none; } }
-.so-note { font-family: var(--body); font-size: 16px; color: var(--text-dim); margin-top: 20px; max-width: 62ch; }
+.so-hint { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--text-light); opacity: .8; margin: 0 0 22px; }
+.so-pill[aria-pressed="true"] .so-dot { background: #fff; }
+.so-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); vertical-align: middle; margin-left: 8px; }
+.so-slip { margin-top: 26px; padding: 18px 20px 16px; border: 2px dashed var(--text-light); border-radius: 18px; background: #fff; font-family: var(--mono); color: var(--text-light); transform-origin: top center; animation: so-print 320ms cubic-bezier(0.23,1,0.32,1); }
+@keyframes so-print { from { opacity: 0; transform: translateY(-8px) scaleY(.92); } to { opacity: 1; transform: none; } }
+.so-slip-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; opacity: .75; margin-bottom: 10px; }
+.so-slip-item { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; line-height: 1.1; }
+.so-slip-where { margin-top: 8px; font-family: var(--body); font-size: 17px; line-height: 1.5; }
+.so-slip-where a { color: var(--text-light); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.so-slip-where a:hover { text-decoration-thickness: 3px; }
+.so-clear { font-family: var(--mono); font-size: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--text-light); background: transparent; color: var(--text-light); cursor: pointer; }
+.so-clear:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 720px) { .so-panel { padding: 22px 18px; border-radius: 24px; } .so-row { grid-template-columns: 1fr; gap: 8px; } .so-group { padding-top: 0; } }
-@media (prefers-reduced-motion: reduce) { .so-pill { transition: none; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .so-pill, .so-slip { transition: none; animation: none; } }
 `;
+
+const join = (slugs) => slugs.map((slug, i) => (
+  <span key={slug}>
+    {i > 0 && (i === slugs.length - 1 ? " and " : ", ")}
+    <Link to={hrefOf(slug)}>{titleOf(slug)}</Link>
+  </span>
+));
 
 export default function SkillsOrder({ onPearls }) {
   const [picked, setPicked] = useState(() => new Set());
-  const toggle = (name) => setPicked((prev) => { const n = new Set(prev); n.has(name) ? n.delete(name) : n.add(name); return n; });
+  const [last, setLast] = useState(null);
+  const toggle = (name) => {
+    setPicked((prev) => { const n = new Set(prev); n.has(name) ? n.delete(name) : n.add(name); return n; });
+    setLast(name);
+  };
   const n = picked.size;
   // every tap drops a pearl into the one cup pinned beside the page
   useEffect(() => { onPearls?.(n); }, [n, onPearls]);
+  const where = last ? skillProof[last] : null;
   return (
     <div>
       <style>{CSS}</style>
       <div className="so-panel">
+        <p className="so-hint">Tap a skill to see where I used it. <span className="so-dot" aria-hidden="true" style={{ marginLeft: 4 }} /> = shipped in real work</p>
         {HOME_GROUPS.map((g) => (
           <div className="so-row" key={g.label}>
             <div className="so-group">{g.label}</div>
             <div className="so-pills">
               {g.items.map((it) => (
-                <button key={it} type="button" className="so-pill" aria-pressed={picked.has(it)} onClick={() => toggle(it)}>{it}</button>
+                <button key={it} type="button" className="so-pill" aria-pressed={picked.has(it)} onClick={() => toggle(it)}>
+                  {it}{skillProof[it] && <><span className="so-dot" aria-hidden="true" /><span className="sr-only"> (used in real work)</span></>}
+                </button>
               ))}
             </div>
           </div>
         ))}
-        {n > 0 && (
-          <div className="so-foot" aria-live="polite">
-            <span className="so-cup"><span>{`${n} ${n === 1 ? "pearl" : "pearls"} in the cup`}</span></span>
-            <button type="button" className="so-pill" style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }} onClick={() => setPicked(new Set())}>Clear</button>
-          </div>
-        )}
+        <div aria-live="polite">
+          {last && (
+            <div className="so-slip" key={last}>
+              <div className="so-slip-top">
+                <span>{n} {n === 1 ? "item" : "items"} in your order · {n} {n === 1 ? "pearl" : "pearls"} in the cup</span>
+                <button type="button" className="so-clear" onClick={() => { setPicked(new Set()); setLast(null); }}>Clear</button>
+              </div>
+              <div className="so-slip-item">1 x {last}</div>
+              <p className="so-slip-where" style={{ margin: "8px 0 0" }}>
+                {where ? <>Used at {join(where)}.</> : <>Not on a project page yet. Ask me about it.</>}
+              </p>
+            </div>
+          )}
+        </div>
       </div>
-      <div className="sp">
-        <h3 className="sp-title">Where I used them</h3>
-        <table className="sp-table">
-          <tbody>
-            {Object.entries(skillProof).map(([tool, slugs]) => (
-              <tr key={tool} data-picked={picked.has(tool)}>
-                <th scope="row">{tool}</th>
-                <td>
-                  {slugs.map((slug, i) => (
-                    <span key={slug}>
-                      {i > 0 && <span className="sp-sep"> · </span>}
-                      <Link className="sp-link" to={hrefOf(slug)}>{titleOf(slug)}</Link>
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="so-note">Relevant coursework: Software Design, Decision Science, MIS, Design Thinking, Business Stats.</p>
     </div>
   );
 }
