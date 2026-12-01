@@ -58,7 +58,7 @@ export default function PickupWindow() {
             <DecryptedText text="Order's up. Say hi." animateOn="inViewHover" sequential speed={45} maxIterations={10} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZ·*" />
           )}
         </h2>
-        <p className="pk-sub">Hiring a marketing or PM intern for summer 2027? I'd love to chat.</p>
+        <p className="pk-sub">Hiring a summer 2027 intern in marketing, product, communications, innovation or AI? I'd love to chat.</p>
         <div className="pk-mailrow">
           <a className="pk-mail" href="mailto:rasikap@utexas.edu">rasikap@utexas.edu</a>
           <button type="button" className="pk-copy" onClick={() => { navigator.clipboard?.writeText("rasikap@utexas.edu"); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>{copied ? "Copied" : "Copy"}</button>

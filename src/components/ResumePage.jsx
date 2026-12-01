@@ -172,9 +172,11 @@ export default function ResumePage() {
           }}
         >
           Open to Summer 2027 internships in{" "}
-          <strong style={{ fontWeight: 700, color: "var(--hl-ai)" }}>AI</strong>,{" "}
-          <strong style={{ fontWeight: 700, color: "var(--accent)" }}>marketing</strong>, and{" "}
-          <strong style={{ fontWeight: 700, color: "var(--hl-product)" }}>product management</strong>.
+          <strong style={{ fontWeight: 700, color: "var(--accent)" }}>marketing</strong>,{" "}
+          <strong style={{ fontWeight: 700, color: "var(--hl-product)" }}>product management</strong>,{" "}
+          <strong style={{ fontWeight: 700, color: "var(--accent)" }}>communications</strong>,{" "}
+          <strong style={{ fontWeight: 700, color: "var(--hl-product)" }}>innovation</strong>, and{" "}
+          <strong style={{ fontWeight: 700, color: "var(--hl-ai)" }}>AI</strong>.
         </p>
 
         {/* Contact links */}

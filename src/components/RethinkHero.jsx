@@ -193,7 +193,7 @@ export default function RethinkHero({ isMobile, onPearl }) {
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "24px", ...enter(0.24) }}>
           <span style={{ fontFamily: "var(--mono)", fontSize: "14px", fontWeight: 700, background: INK, color: LIME, borderRadius: "999px", padding: "9px 18px", transform: "rotate(-1.5deg)" }}>
-            Marketing + PM intern, summer 2027
+            Summer 2027 intern: marketing, PM, comms, innovation, AI
           </span>
         </div>
 
