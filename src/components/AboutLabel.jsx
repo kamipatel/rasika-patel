@@ -75,7 +75,7 @@ export default function AboutLabel() {
           <dt>studying</dt><dd>UT Austin, McCombs</dd>
           <dt>founder of</dt><dd>Xplore Austin</dd>
           <dt>currently</dt><dd>Communications at the Harkey Institute</dd>
-          <dt>looking for</dt><dd>Marketing and PM internships</dd>
+          <dt>looking for</dt><dd>Marketing, PM, communications, innovation and AI internships</dd>
           <dt>when</dt><dd>Summer 2027</dd>
         </dl>
       </div>

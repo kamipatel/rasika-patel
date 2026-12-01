@@ -8,7 +8,7 @@ const LINES = [
   { id: "decisions", qty: "5", item: "Calls backed by data", note: "Tap to flip" },
   { id: "work", qty: "1", item: "Xplore Austin, founder", note: "700+ downloads" },
   { id: "skills", qty: "1", item: "Skills, your pick", note: "Build your order" },
-  { id: "contact", qty: "", item: "Total: one summer 2027 internship", note: "Marketing or PM" },
+  { id: "contact", qty: "", item: "Total: one summer 2027 internship", note: "Marketing, PM, comms, innovation, AI" },
 ];
 
 export default function LiveTicket({ isMobile }) {
