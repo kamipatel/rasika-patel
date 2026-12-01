@@ -59,6 +59,11 @@ const POUR_CSS = `
 }
 @keyframes rk-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes badge-spin { to { transform: rotate(360deg); } }
+.rk-proof { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--body); font-size: 17px; line-height: 1.3; color: ${INK}; }
+.rk-proof li { display: flex; align-items: baseline; gap: 6px; }
+.rk-proof b { font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+.rk-mail { font-family: var(--mono); font-size: 14px; font-weight: 700; color: ${INK}; text-decoration: underline; text-underline-offset: 4px; padding: 12px 4px; }
+.rk-mail:focus-visible { outline: 3px solid ${INK}; outline-offset: 2px; }
 .rk-glass { all: unset; position: absolute; inset: 0; display: block; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .rk-glass:focus-visible { outline: 3px solid ${INK}; outline-offset: -6px; border-radius: 12px; }
 @media (max-width: 768px) { .rk-glass { position: relative; } }
@@ -186,18 +191,22 @@ export default function RethinkHero({ isMobile, onPearl }) {
           )}
         </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "26px", ...enter(0.26) }}>
-          <span style={{ fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 500, border: `1.5px solid ${INK}`, borderRadius: "999px", padding: "8px 16px", transform: "rotate(-2deg)" }}>
-            AI expert specializing in Claude
-          </span>
-          <span style={{ fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 500, background: INK, color: LIME, borderRadius: "999px", padding: "8px 16px", transform: "rotate(1.5deg)" }}>
-            Open to Summer 2027 internships
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "24px", ...enter(0.24) }}>
+          <span style={{ fontFamily: "var(--mono)", fontSize: "14px", fontWeight: 700, background: INK, color: LIME, borderRadius: "999px", padding: "9px 18px", transform: "rotate(-1.5deg)" }}>
+            Marketing + PM intern, summer 2027
           </span>
         </div>
+
+        <ul className="rk-proof" aria-label="Results" style={enter(0.27)}>
+          <li><b>700+</b> downloads on my app</li>
+          <li><b>100K+</b> views on one post, $0 in ads</li>
+          <li><b>ServiceNow</b> marketing intern</li>
+        </ul>
 
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginTop: "30px", ...enter(0.3) }}>
           <a href="#work" className="rk-btn rk-btn--solid" style={{ background: INK, color: LIME }}>See my work</a>
           <a href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer" className="rk-btn rk-btn--line" style={{ border: `1.5px solid ${INK}`, color: INK }}>Resume (PDF)</a>
+          <a href="mailto:rasikap@utexas.edu" className="rk-mail">rasikap@utexas.edu</a>
         </div>
       </div>
 

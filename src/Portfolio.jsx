@@ -46,7 +46,6 @@ import Reveal from "./components/Reveal";
 import LiveTicket from "./components/LiveTicket";
 import RethinkHero from "./components/RethinkHero";
 import MatchaCup from "./components/MatchaCup";
-import ContactReceipt from "./components/ContactReceipt";
 import AboutLabel from "./components/AboutLabel";
 import SkillsOrder from "./components/SkillsOrder";
 import PickupWindow from "./components/PickupWindow";
@@ -321,7 +320,7 @@ export default function Portfolio({ theme = "dark" }) {
 
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
         <RethinkHero isMobile={isMobile} onPearl={() => setHeroPearls((n) => Math.min(n + 1, 6))} />
-        <LiveTicket isMobile={isMobile} />
+        {!isMobile && <LiveTicket isMobile={isMobile} />}
 
         {/* About: the cup label */}
         <div data-theme="dark" data-block="about" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
@@ -375,7 +374,6 @@ export default function Portfolio({ theme = "dark" }) {
         {/* Contact: the pickup window */}
         <div data-theme="dark" data-block="contact" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="contact" className="cup-pad" aria-label="Contact section" style={{ padding: "clamp(40px, 6vw, 80px) clamp(24px, 6vw, 80px) clamp(60px, 8vw, 100px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
-          <ContactReceipt isMobile={isMobile} />
           <PickupWindow />
         </section></div>
 

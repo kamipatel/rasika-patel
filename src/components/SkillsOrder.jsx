@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { skillGroups, skillProof } from "../data/skills";
+import { skillProof } from "../data/skills";
 import { projects } from "../data/projects";
+
+/* Home order: marketing and PM tools first, trimmed for screeners. The full
+   list stays on /resume. */
+const HOME_GROUPS = [
+  { label: "Analytics", items: ["PostHog", "SQL", "Excel", "Qualtrics"] },
+  { label: "Design", items: ["Figma", "Canva", "Illustrator", "Photoshop"] },
+  { label: "AI", items: ["Claude", "Claude Code", "MCP", "ChatGPT", "Gemini", "Perplexity"] },
+  { label: "Build", items: ["React", "Next.js", "JavaScript", "HTML/CSS", "Python", "Supabase", "Vercel", "Airtable"] },
+];
 
 const titleOf = (slug) => projects.find((p) => p.slug === slug)?.title ?? slug;
 const hrefOf = (slug) => {
@@ -39,7 +48,7 @@ export default function SkillsOrder({ onPearls }) {
     <div>
       <style>{CSS}</style>
       <div className="so-panel">
-        {skillGroups.map((g) => (
+        {HOME_GROUPS.map((g) => (
           <div className="so-row" key={g.label}>
             <div className="so-group">{g.label}</div>
             <div className="so-pills">
@@ -49,12 +58,12 @@ export default function SkillsOrder({ onPearls }) {
             </div>
           </div>
         ))}
-        <div className="so-foot" aria-live="polite">
-          <span className="so-cup">
-            <span>{n === 0 ? "Tap anything to drop a pearl in the cup" : `${n} ${n === 1 ? "pearl" : "pearls"} in the cup`}</span>
-          </span>
-          {n > 0 && <button type="button" className="so-pill" style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }} onClick={() => setPicked(new Set())}>Clear</button>}
-        </div>
+        {n > 0 && (
+          <div className="so-foot" aria-live="polite">
+            <span className="so-cup"><span>{`${n} ${n === 1 ? "pearl" : "pearls"} in the cup`}</span></span>
+            <button type="button" className="so-pill" style={{ minHeight: 32, padding: "0 12px", fontSize: 12 }} onClick={() => setPicked(new Set())}>Clear</button>
+          </div>
+        )}
       </div>
       <div className="sp">
         <h3 className="sp-title">Where I used them</h3>
