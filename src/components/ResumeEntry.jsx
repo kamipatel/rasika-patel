@@ -15,7 +15,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
   return (
     <motion.div
       ref={ref}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30 }}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={reduced ? { duration: 0.01 } : { ...springConfig, delay: index * 0.06 }}
       style={{
@@ -174,7 +174,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
               paddingBottom: "2px",
             }}
           >
-            Case study &rarr;
+            Read the case study
           </Link>
         )}
       </div>

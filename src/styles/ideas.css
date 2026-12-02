@@ -216,7 +216,7 @@ p, li, dd { text-wrap: pretty; }
 
 /* Skip link: hidden until a keyboard user tabs to it. */
 .skip-link { position: fixed; left: 12px; top: -60px; z-index: 10000; padding: 10px 16px; border-radius: 10px; background: var(--mx-ink); color: var(--mx-lime); font: 700 14px var(--mono); text-decoration: none; transition: top 160ms var(--mx-ease-out); }
-.skip-link:focus { top: 12px; outline: 3px solid var(--mx-lime); outline-offset: 2px; }
+.skip-link:focus { top: 12px; outline: 3px solid var(--mx-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--mx-foam); }
 
 /* Sentence case everywhere: no all-caps eyebrows or labels. Catches class
    rules and inline styles; the wide tracking those labels used goes too. */

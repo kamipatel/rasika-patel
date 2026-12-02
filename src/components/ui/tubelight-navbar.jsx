@@ -54,9 +54,9 @@ export function NavBar({ items, className, activeTab, onTabChange }) {
                 {...linkProps}
                 onClick={() => onTabChange?.(item.name)}
                 className={cn(
-                  "relative cursor-pointer text-[16px] font-bold px-7 py-3.5 rounded-full transition-all duration-300",
+                  "relative cursor-pointer text-[16px] font-bold px-7 py-3.5 rounded-full transition-colors duration-200",
                   "text-[var(--text-mid)] hover:text-[var(--text-light)]",
-                  isActive && "text-[var(--accent)] font-black"
+                  isActive && "text-[var(--accent)]"
                 )}
               >
                 <span className="relative z-10">{item.name}</span>
@@ -92,10 +92,11 @@ export function NavBar({ items, className, activeTab, onTabChange }) {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            animate={{ opacity: 1, backdropFilter: "blur(20px)" }}
-            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
-            className="fixed inset-0 z-[90] bg-black/60 flex items-center justify-center"
+            /* The blur stays fixed; only opacity animates (animating a blur is heavy on phones). */
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] } }}
+            exit={{ opacity: 0, transition: { duration: 0.15, ease: [0.23, 1, 0.32, 1] } }}
+            className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-xl flex items-center justify-center"
           >
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
@@ -122,7 +123,7 @@ export function NavBar({ items, className, activeTab, onTabChange }) {
                       onTabChange?.(item.name);
                     }}
                     className={cn(
-                      "flex items-center gap-4 text-3xl font-bold tracking-tight py-4 px-8 rounded-2xl transition-all",
+                      "flex items-center gap-4 text-3xl font-bold tracking-tight py-4 px-8 rounded-2xl transition-colors",
                       isActive ? "text-[var(--accent)]" : "text-[var(--text-light)]"
                     )}
                   >

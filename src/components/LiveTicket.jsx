@@ -62,7 +62,7 @@ export default function LiveTicket({ isMobile }) {
           ))}
           {seen === LINES.length && (
             <li style={{ paddingTop: 10 }}>
-              <a href="#contact" style={{ color: INK, fontWeight: 700 }}>Order ready: say hello →</a>
+              <a href="#contact" style={{ color: INK, fontWeight: 700 }}>Say hello</a>
             </li>
           )}
         </ul>

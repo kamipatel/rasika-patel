@@ -94,7 +94,8 @@ const HERO_NAME_GRADIENT = {
 };
 
 /* ─── animation helpers ─── */
-const springConfig = { type: "spring", stiffness: 60, damping: 20 };
+/* Same 500ms ease-out reveal as lib/animation.js. */
+const springConfig = { duration: 0.5, ease: [0.23, 1, 0.32, 1] };
 
 /* ─── components ─── */
 
@@ -148,7 +149,7 @@ function SkillRow({ group, index, reduced, isMobile }) {
     <motion.div
       ref={ref}
       className="skill-grid"
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30 }}
+      initial={reduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={reduced ? { duration: 0.01 } : { ...springConfig, delay: index * 0.07 }}
       style={{
@@ -262,7 +263,6 @@ function AboutLink({ to, children }) {
 
 /* ─── main ─── */
 export default function Portfolio({ theme = "dark" }) {
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [pearls, setPearls] = useState(0);
   const [heroPearls, setHeroPearls] = useState(0);
   const [formStatus, setFormStatus] = useState("idle");
@@ -272,13 +272,6 @@ export default function Portfolio({ theme = "dark" }) {
   const isMobile = useMediaQuery("(max-width: 768px)");
 
   const featuredProjects = useMemo(() => projects.filter((p) => p.featured && !p.hideFromGrid), []);
-
-  useEffect(() => {
-    if (isMobile) return;
-    const onMouse = (e) => setMouse({ x: e.clientX, y: e.clientY });
-    window.addEventListener("mousemove", onMouse, { passive: true });
-    return () => window.removeEventListener("mousemove", onMouse);
-  }, [isMobile]);
 
   return (
     <motion.div
@@ -306,18 +299,6 @@ export default function Portfolio({ theme = "dark" }) {
         }} />
       )}
 
-      {/* subtle cursor glow: hidden on mobile */}
-      {!isMobile && (
-        <div style={{
-          position: "fixed", left: mouse.x - 250, top: mouse.y - 250,
-          width: 500, height: 500,
-          background: "radial-gradient(circle, rgba(183,212,111,0.04), transparent 70%)",
-          borderRadius: "50%", pointerEvents: "none", zIndex: 1,
-          transition: "left 0.6s cubic-bezier(0.22,1,0.36,1), top 0.6s cubic-bezier(0.22,1,0.36,1)",
-          filter: "blur(20px)",
-        }} />
-      )}
-
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
         <RethinkHero isMobile={isMobile} onPearl={() => setHeroPearls((n) => Math.min(n + 1, 6))} />
         {!isMobile && <LiveTicket isMobile={isMobile} />}
@@ -334,21 +315,21 @@ export default function Portfolio({ theme = "dark" }) {
         </section></div>
 
         {/* Decisions: the calls I made, for PM and marketing readers */}
-        <div data-theme="light" data-block="decisions" style={{ background: "#F2F6E6", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="decisions" className="cup-pad" aria-labelledby="decisions-title" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <div data-theme="light" data-block="decisions" style={{ background: "var(--mx-milk)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
+        <section id="decisions" data-cup-avoid aria-labelledby="decisions-title" style={{ padding: "clamp(64px, 8vw, 128px) clamp(24px, 6vw, 80px)", maxWidth: "1400px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 id="decisions-title" style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 14px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               The calls I made.
             </h2>
             <p style={{ margin: 0, maxWidth: "46ch", fontFamily: "var(--body)", fontSize: 19, lineHeight: 1.5 }}>
-              Every one started with a number. Tap a card to see what I did about it.
+              Every one started with a number. Tap one to see what I did.
             </p>
           </Reveal>
           <Decisions />
         </section></div>
 
         {/* Work: the menu board */}
-        <div data-theme="light" data-block="work" style={{ background: "#E8E1C3", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
+        <div data-theme="light" data-block="work" style={{ background: "var(--mx-oat)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="work" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) 0", position: "relative", zIndex: 10 }}>
           <div style={{ padding: "0 clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto 32px" }}>
             <Reveal reduced={reduced}>
@@ -361,7 +342,7 @@ export default function Portfolio({ theme = "dark" }) {
         </section></div>
 
         {/* Skills: the customizer */}
-        <div data-theme="light" data-block="skills" style={{ background: "#CBD981", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
+        <div data-theme="light" data-block="skills" style={{ background: "var(--mx-lime)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="skills" className="cup-pad" aria-label="Skills section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
@@ -386,7 +367,7 @@ export default function Portfolio({ theme = "dark" }) {
             <span style={{ fontFamily: "var(--display)", fontSize: "15px", fontWeight: 800 }}>
               <span style={{ color: "var(--accent)" }}>R</span>P
             </span>
-            <span style={{ fontFamily: "var(--mono)", fontSize: "10px", color: "var(--text-dim)" }}>© 2026 Rasika Patel</span>
+            <span style={{ fontFamily: "var(--body)", fontSize: "14px", color: "var(--text-dim)" }}>© 2026 Rasika Patel</span>
           </div>
         </footer>
       </Reveal>

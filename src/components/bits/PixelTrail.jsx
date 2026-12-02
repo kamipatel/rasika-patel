@@ -733,7 +733,7 @@ export default function PixelTrail({
         ...style
       }}
     >
-      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%' }} />
+      <canvas ref={canvasRef} aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }} />
     </div>
   );
 }

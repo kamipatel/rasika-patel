@@ -9,6 +9,13 @@
  *   "dark"     a screenshot that ships on its own black backdrop
  *   "plate"    no safe screenshot exists (internal work), so a typographic plate
  *              that only repeats wording already on the site
+ *   "fan"      a drawn diagram (no screenshots exist): the channels from the case
+ *              study's "Seven channels, one system" figure, converging on one box
+ *   "search"   a drawn search card (consulting work, nothing to screenshot) that
+ *              only repeats facts already on the site
+ *
+ * card: a 16:10 cover made for the small "More on the menu" cards, composed
+ * only from the project's own images in /public (scripts kept out of the repo).
  *
  * tools: only tools the site's own data names for that project (tags, resume
  * bullets, the Xplore case study). Projects without one show their focus tags.
@@ -27,13 +34,17 @@ export const shots = {
     result: "700+ App Store downloads",
   },
   servicenow: {
-    kind: "plate",
-    plate: { top: "Open nomination", mid: "became", bottom: "Application-based" },
-    note: "Internal tools, so no screenshots here. The case study uses recreated mockups.",
+    kind: "fan",
+    /* Shortened from the case study's "Seven channels, one system" figure. */
+    fan: {
+      from: ["Personal networks", "Word of mouth", "Who's-who doc", "Org chart searches", "Other request tools", "Advocate recs", "Internal AI tool"],
+      to: ["One application-", "based Bureau"],
+    },
   },
   harkey: {
     kind: "poster",
     images: [{ src: `${P}/harkey/longhorn-market-flyer.png`, alt: "Longhorn Market flyer I designed for the Harkey Institute" }],
+    card: { src: `${P}/harkey/card.webp`, wide: `${P}/harkey/card-wide.webp`, alt: "Stickers I designed for the Harkey Institute" },
     tools: ["Claude", "Airtable"],
   },
   foundry: {
@@ -47,29 +58,33 @@ export const shots = {
   "texas-momentum": {
     kind: "poster",
     images: [{ src: `${P}/texas-momentum/recruitment-timeline.png`, alt: "Texas Momentum recruitment timeline post" }],
+    card: { src: `${P}/texas-momentum/card.webp`, alt: "Two Texas Momentum recruiting flyers" },
   },
   "sell-fellowship": {
     kind: "poster",
     images: [{ src: `${P}/sell-fellowship/001.png`, alt: "SELL Fellowship coffee chat social graphic" }],
+    card: { src: `${P}/sell-fellowship/card.webp`, alt: "SELL Fellowship group photo from a post I made" },
   },
   "center-for-integrated-design": {
     kind: "poster",
     square: true,
     images: [{ src: `${P}/center-for-integrated-design/004.png`, alt: "Why CID? social graphic for the Center for Integrated Design" }],
+    card: { src: `${P}/center-for-integrated-design/card.webp`, alt: "Two CID social graphics" },
     tools: ["Figma", "Canva"],
   },
   "texas-convergent": {
     kind: "dark",
     images: [{ src: `${P}/herdup/004.png`, alt: "HerdUp app screens: discover orgs, browse by category" }],
+    card: { src: `${P}/herdup/card.webp`, alt: "Three HerdUp app screens" },
     tools: ["Figma"],
   },
   ama: {
-    kind: "plate",
-    plate: { top: "SEO rework", mid: "plus a", bottom: "content roadmap" },
-    note: "For Baya Systems. Consulting work, so there is no screenshot to show.",
+    kind: "search",
+    search: { query: "Baya Systems", site: "bayasystems.com", tag: "Organic traffic +40%" },
   },
   "cultured-carrot": {
     kind: "poster",
     images: [{ src: `${P}/cultured-carrot/001.png`, alt: "The Cultured Carrot product poster" }],
+    card: { src: `${P}/cultured-carrot/card.webp`, alt: "The Cultured Carrot dressings" },
   },
 };

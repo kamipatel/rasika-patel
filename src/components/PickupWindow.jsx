@@ -25,14 +25,20 @@ const CSS = `
 .pk-form { display: flex; flex-direction: column; gap: 12px; }
 .pk-input { width: 100%; box-sizing: border-box; font-family: var(--body); font-size: 17px; line-height: 1.5; padding: 16px 20px; border-radius: 18px; border: 1.5px solid var(--text-light); background: var(--bg); color: var(--text-light); }
 .pk-input::placeholder { color: var(--text-dim); }
-.pk-send { font-family: var(--body); font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 999px; border: 2px solid var(--text-light); background: var(--accent); color: #fff; cursor: pointer; box-shadow: 4px 4px 0 var(--text-light); transition: transform 160ms cubic-bezier(0.23,1,0.32,1), box-shadow 160ms cubic-bezier(0.23,1,0.32,1); }
+.pk-send { font-family: var(--body); font-weight: 700; font-size: 17px; min-height: 52px; border-radius: 999px; border: 2px solid var(--text-light); background: var(--accent); color: var(--mx-ink); cursor: pointer; box-shadow: 4px 4px 0 var(--text-light); transition: transform 160ms cubic-bezier(0.23,1,0.32,1), box-shadow 160ms cubic-bezier(0.23,1,0.32,1); }
 @media (hover: hover) and (pointer: fine) { .pk-send:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--text-light); } }
 .pk-send:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--text-light); }
 .pk-send:disabled { opacity: 0.6; cursor: default; }
-.pk-ok { font-family: var(--body); font-size: 20px; padding: 28px; border-radius: 20px; border: 1.5px solid var(--accent); background: var(--bg); color: var(--text-light); }
+.pk-ok { font-family: var(--body); font-size: 20px; padding: 28px; border-radius: 20px; border: 1.5px solid var(--accent); background: var(--bg); color: var(--text-light); animation: pk-ok-in 300ms var(--mx-ease-out) both; transform-origin: 50% 0; }
+@keyframes pk-ok-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+/* "Copy" and "Copied" share one grid cell, so the button never changes width and the swap is a 150ms crossfade. */
+.pk-copy-labels { display: inline-grid; }
+.pk-copy-labels > span { grid-area: 1 / 1; text-align: center; transition: opacity 150ms var(--mx-ease-out); }
+.pk-copy-labels > span[aria-hidden="true"] { opacity: 0; }
 .pk-err { color: #B3261E; font-family: var(--body); font-size: 15px; }
 @media (max-width: 820px) { .pk-card { grid-template-columns: minmax(0,1fr); border-radius: 26px; } }
-@media (prefers-reduced-motion: reduce) { .pk-link, .pk-send { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pk-link, .pk-send { transition: none; } .pk-ok { animation-name: pk-ok-fade; } }
+@keyframes pk-ok-fade { from { opacity: 0; } to { opacity: 1; } }
 `;
 
 export default function PickupWindow() {
@@ -61,11 +67,11 @@ export default function PickupWindow() {
         <p className="pk-sub">Hiring a summer 2027 intern in marketing, product, communications, innovation or AI? I'd love to chat.</p>
         <div className="pk-mailrow">
           <a className="pk-mail" href="mailto:rasikap@utexas.edu">rasikap@utexas.edu</a>
-          <button type="button" className="pk-copy" onClick={() => { navigator.clipboard?.writeText("rasikap@utexas.edu"); setCopied(true); setTimeout(() => setCopied(false), 1800); }}>{copied ? "Copied" : "Copy"}</button>
+          <button type="button" className="pk-copy" onClick={() => { navigator.clipboard?.writeText("rasikap@utexas.edu"); setCopied(true); setTimeout(() => setCopied(false), 1800); }}><span className="pk-copy-labels"><span aria-hidden={copied}>Copy</span><span aria-hidden={!copied}>Copied</span></span></button>
         </div>
         <div className="pk-links">
           <a className="pk-link" href="https://www.linkedin.com/in/rasikapatel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a className="pk-link" href="https://apps.apple.com/us/app/xplore-austin/id6758564187" target="_blank" rel="noopener noreferrer">Xplore Austin on the App Store</a>
+          <a className="pk-link" href="https://apps.apple.com/us/app/xplore-austin/id6758564187" target="_blank" rel="noopener noreferrer">Xplore on the App Store</a>
           <Link className="pk-link" to="/resume">Resume page</Link>
           <a className="pk-link" href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
         </div>
