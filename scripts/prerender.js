@@ -45,7 +45,7 @@ const HOME_PRELOAD = '<link rel="preload" as="image" href="/hero-latte.webp" fet
  */
 const HOME_FIRST_FRAME = `<style>
 .pf{min-height:min(100dvh,860px);background:#CBD981;color:#17301F;display:grid;grid-template-columns:1.08fr .92fr;overflow:hidden}
-.pf-l{padding:120px clamp(24px,5vw,72px) 56px clamp(24px,6vw,88px);display:flex;flex-direction:column;justify-content:center}
+.pf-l{padding:120px clamp(24px,5vw,72px) 56px max(clamp(24px,6vw,88px),calc(50vw - 700px));display:flex;flex-direction:column;justify-content:center}
 .pf h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(96px,13.2vw,210px);line-height:.84;letter-spacing:-.055em;margin:0;color:transparent;-webkit-text-stroke:1.5px #17301F}
 .pf h1 span{display:block}
 .pf p{font-family:'Outfit',sans-serif;font-size:clamp(22px,2.3vw,32px);line-height:1.22;max-width:17em;margin:38px 0 0}

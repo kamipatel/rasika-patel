@@ -159,7 +159,7 @@ export default function RethinkHero({ isMobile, onPearl }) {
       )}
 
       <div style={{
-        padding: isMobile ? "96px 24px 28px" : "120px clamp(24px, 5vw, 72px) 56px clamp(24px, 6vw, 88px)",
+        padding: isMobile ? "96px 24px 28px" : "120px clamp(24px, 5vw, 72px) 56px max(clamp(24px, 6vw, 88px), calc(50vw - 700px))",
         display: "flex", flexDirection: "column", justifyContent: "center", position: "relative", zIndex: 2,
       }}>
         <h1 style={{

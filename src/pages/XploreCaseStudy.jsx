@@ -939,15 +939,14 @@ export default function XploreCaseStudy() {
         {/* ── 08 Lessons ── */}
         <Chapter id="lessons">
           <h2 id="lessons-title" className="xp-h2">{lessons.headline}</h2>
-          <div className="xp-three">
-            {lessons.items.map((l, i) => (
-              <div key={l.title} className="xp-card xp-lesson">
-                <span className="xp-label">Lesson 0{i + 1}</span>
+          <ol className="xp-three" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {lessons.items.map((l) => (
+              <li key={l.title} className="xp-card xp-lesson">
                 <h3 className="xp-h3">{l.title}</h3>
                 <p className="xp-body">{l.text}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
           <p className="xp-next">
             <strong>What's next: </strong>
             {lessons.next.replace(/^Next: /, "")}

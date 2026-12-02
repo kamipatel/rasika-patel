@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion, MotionConfig } from "framer-motion";
 import Lenis from "./vendor/lenis.mjs";
 import ClickSpark from "./components/bits/ClickSpark";
 import Portfolio from "./Portfolio";
@@ -12,7 +12,6 @@ const XploreCaseStudy = lazy(() => import("./pages/XploreCaseStudy"));
 const ServiceNowCaseStudy = lazy(() => import("./pages/ServiceNowCaseStudy"));
 const ArchivePage = lazy(() => import("./pages/ArchivePage"));
 import PortfolioNav from "./components/PortfolioNav";
-import CustomCursor from "./components/CustomCursor";
 import PageTransition from "./components/PageTransition";
 import { useHashScroll } from "./lib/useHashScroll";
 
@@ -105,12 +104,13 @@ export default function App() {
 
 
   return (
+    /* reducedMotion="user": every Framer Motion animation (nav, menus, previews,
+       loops) drops its transform motion when the visitor asks for less motion.
+       The CSS reduce rule in index.css can't reach these JS animations. */
+    <MotionConfig reducedMotion="user">
     <div style={{ background: "var(--bg)", color: "var(--text-light)", minHeight: "100vh", overflowX: "clip" }}>
 
       <a href="#main" className="skip-link">Skip to content</a>
-
-      {/* Custom cursor: desktop only */}
-      {!isMobile && <CustomCursor />}
 
       {/* Nav */}
       <PortfolioNav activeNav={activeNav} />
@@ -135,6 +135,7 @@ export default function App() {
       </PageTransition>
       </ClickSpark>
     </div>
+    </MotionConfig>
   );
 
 }

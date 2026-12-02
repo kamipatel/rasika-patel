@@ -7,7 +7,7 @@ const TABS = [
     label: "Marketing",
     body: (
       <>
-        I run social and the content calendar for the Harkey Institute at McCombs. Last summer I interned in marketing at ServiceNow in New York and rebuilt their Speakers Bureau. Before that I ran design and marketing at Texas Momentum, where our content hit 150K+ organic views.
+        I run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, my Texas Momentum content hit 150K+ organic views.
       </>
     ),
   },
@@ -16,7 +16,7 @@ const TABS = [
     label: "Product",
     body: (
       <>
-        I took <Link to="/work/xplore" className="about-link">Xplore Austin</Link> from a SELL Fellowship idea to the App Store, solo, with Claude Code. I watch the numbers in PostHog and let them make the calls. A 43% drop at the login wall is why the app is guest-first now.
+        I took <Link to="/work/xplore" className="about-link">Xplore Austin</Link> from a SELL Fellowship idea to the App Store, solo, with Claude Code. I let the numbers in PostHog make the calls.
       </>
     ),
   },

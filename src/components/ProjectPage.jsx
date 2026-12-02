@@ -290,7 +290,7 @@ function WellWaterFindersMedia() {
           animate={{ x: [0, 5, 0] }}
           transition={{
             duration: 1.5,
-            repeat: Infinity,
+            repeat: 2, /* three nudges, then it rests */
             ease: "easeInOut",
           }}
           style={{ fontSize: "14px", display: "inline-block" }}
@@ -362,10 +362,10 @@ function OpenProjectLink({ to }) {
         borderRadius: "100px",
 
         border: "1px solid var(--border)",
-        transition: "all 0.3s ease",
+        transition: "color 200ms var(--mx-ease-out), background-color 200ms var(--mx-ease-out), border-color 200ms var(--mx-ease-out)",
       }}
     >
-      Open full project →
+      Open the full project
     </Link>
   );
 }
@@ -435,7 +435,7 @@ export default function ProjectPage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -469,7 +469,7 @@ export default function ProjectPage() {
             padding: "10px 20px",
             borderRadius: "100px",
             border: "1px solid var(--border)",
-            transition: "all 0.3s ease",
+            transition: "color 200ms var(--mx-ease-out), background-color 200ms var(--mx-ease-out), border-color 200ms var(--mx-ease-out)",
           }}
           className="clickable"
         >
@@ -665,7 +665,7 @@ export default function ProjectPage() {
                         border: "1px solid var(--border)",
                         borderRadius: "16px",
                         padding: "16px 18px",
-                        transition: "all 0.3s ease",
+                        transition: "transform 160ms var(--mx-ease-out), background-color 200ms var(--mx-ease-out), border-color 200ms var(--mx-ease-out), box-shadow 200ms var(--mx-ease-out)",
                       }}
                     >
                       <div
@@ -856,7 +856,7 @@ export default function ProjectPage() {
                 transition={{
                   duration: 1.5,
 
-                  repeat: Infinity,
+                  repeat: 2, /* three nudges, then it rests */
                   ease: "easeInOut",
                 }}
                 style={{ fontSize: "14px", display: "inline-block" }}
