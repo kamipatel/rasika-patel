@@ -44,7 +44,7 @@ import Seo from "./components/Seo";
 import { homeMeta } from "./lib/routeMeta";
 import Reveal from "./components/Reveal";
 import LiveTicket from "./components/LiveTicket";
-import RethinkHero from "./components/RethinkHero";
+import OrderHero from "./components/OrderHero";
 import MatchaCup from "./components/MatchaCup";
 import AboutLabel from "./components/AboutLabel";
 import SkillsOrder from "./components/SkillsOrder";
@@ -300,7 +300,7 @@ export default function Portfolio({ theme = "dark" }) {
       )}
 
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>
-        <RethinkHero isMobile={isMobile} onPearl={() => setHeroPearls((n) => Math.min(n + 1, 6))} />
+        <OrderHero onPearl={() => setHeroPearls((n) => Math.min(n + 1, 6))} />
         {!isMobile && <LiveTicket isMobile={isMobile} />}
 
         {/* About: the cup label */}
