@@ -35,7 +35,7 @@ const STATIC_BODIES = { "/": homeStaticBody, "/work/servicenow": servicenowStati
  * Only the homepage paints the hero portrait, so only its HTML preloads the
  * first frame. It then downloads alongside the JS instead of after React mounts.
  */
-const HOME_PRELOAD = '<link rel="preload" as="image" href="/hero-sip.webp" imagesrcset="/hero-sip-560.webp 560w, /hero-sip.webp 900w" imagesizes="360px" fetchpriority="high" />';
+const HOME_PRELOAD = '<link rel="preload" as="image" href="/hero-sip.webp" imagesrcset="/hero-sip-560.webp 560w, /hero-sip.webp 688w" imagesizes="360px" fetchpriority="high" />';
 
 /*
  * A static first frame for the homepage hero, painted inside #root before the
@@ -51,12 +51,12 @@ const HOME_FIRST_FRAME = `<style>
 .pf h1 span{display:block}
 .pf p{font-size:20px;line-height:1.4;max-width:30ch;margin:20px 0 0}
 .pf-r{position:relative;height:clamp(520px,66vh,640px);border:2px solid #17301F;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:8px 8px 0 #4A6B2F}
-.pf-r img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.pf-r img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
 .pf-c{min-height:420px}
 @media (max-width:1099px){.pf-w{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}.pf-c{display:none}}
-@media (max-width:760px){.pf-w{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:24px;min-height:0}.pf h1{font-size:clamp(48px,14vw,64px)}.pf-r{height:min(112vw,460px);max-width:360px;width:100%;justify-self:center}}
+@media (max-width:760px){.pf-w{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:24px;min-height:0}.pf h1{font-size:clamp(48px,14vw,64px)}.pf-r{height:min(120vw,480px);max-width:360px;width:100%;justify-self:center}}
 @media (prefers-reduced-motion:reduce){.pf h1{color:#17301F;-webkit-text-stroke:0}}
-</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I'm Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r"><img src="/hero-sip.webp" srcset="/hero-sip-560.webp 560w, /hero-sip.webp 900w" sizes="360px" alt="" width="900" height="1355"></div><div class="pf-c"></div></div></section>`;
+</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I'm Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r"><img src="/hero-sip.webp" srcset="/hero-sip-560.webp 560w, /hero-sip.webp 688w" sizes="360px" alt="" width="688" height="1024"></div><div class="pf-c"></div></div></section>`;
 
 /** Escape a value for use inside a double-quoted HTML attribute. */
 const attr = (value) =>

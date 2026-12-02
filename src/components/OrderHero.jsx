@@ -67,9 +67,9 @@ const CSS = `
 .oh-links a { color: var(--mx-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: 10px 0; }
 .oh-photo { position: relative; height: clamp(520px, 66vh, 640px); }
 .oh-arch { position: absolute; inset: 0; border: 2px solid var(--mx-ink); border-radius: 999px 999px 28px 28px; overflow: hidden; background: var(--mx-lime-soft); box-shadow: 8px 8px 0 var(--mx-leaf); }
-.oh-arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 600ms var(--mx-ease-out); }
+.oh-arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; transition: transform 600ms var(--mx-ease-out); }
 @media (hover: hover) and (pointer: fine) { .oh-photo:hover .oh-arch img { transform: scale(1.03); } }
-.oh-chip { position: absolute; right: -22px; bottom: 64px; display: flex; align-items: center; gap: 0.3em; background: var(--mx-ink); color: var(--mx-lime); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 var(--mx-leaf); white-space: nowrap; }
+.oh-chip { position: absolute; right: -22px; top: 96px; display: flex; align-items: center; gap: 0.3em; background: var(--mx-ink); color: var(--mx-lime); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 var(--mx-leaf); white-space: nowrap; }
 .oh-chip .text-rotate { display: inline-flex; overflow: hidden; }
 .oh-chip .text-rotate-word { gap: 0.25em; }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
@@ -110,8 +110,8 @@ const CSS = `
   .oh-wrap { grid-template-columns: minmax(0, 1fr); padding: 92px 20px 40px; gap: 24px; min-height: 0; }
   .oh-h1 { font-size: clamp(48px, 14vw, 64px); }
   .oh-card { order: 2; }
-  .oh-photo { order: 3; height: min(100vw, 400px); max-width: 340px; width: 100%; justify-self: center; }
-  .oh-chip { right: 50%; transform: translateX(50%); bottom: 18px; }
+  .oh-photo { order: 3; height: min(120vw, 480px); max-width: 340px; width: 100%; justify-self: center; }
+  .oh-chip { left: 50%; right: auto; transform: translateX(-50%); width: max-content; top: auto; bottom: -18px; }
 }
 `;
 
@@ -189,8 +189,8 @@ export default function OrderHero({ onPearl }) {
 
         <div className="oh-photo oh-enter" style={enter(0.12)}>
           <div className="oh-arch">
-            <img src="/hero-sip.webp" srcSet="/hero-sip-560.webp 560w, /hero-sip.webp 900w" sizes="(max-width: 760px) 360px, 360px"
-              alt="Rasika sipping an iced matcha against a lime wall" width="900" height="1355" fetchpriority="high" decoding="async" />
+            <img src="/hero-sip.webp" srcSet="/hero-sip-560.webp 560w, /hero-sip.webp 688w" sizes="(max-width: 760px) 360px, 360px"
+              alt="Rasika holding a big iced matcha toward the camera against a lime wall" width="688" height="1024" fetchpriority="high" decoding="async" />
           </div>
           <div className="oh-chip" aria-hidden="true">
             <span>Now serving</span>
