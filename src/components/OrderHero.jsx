@@ -8,19 +8,23 @@ import { HERO_MENU } from "../data/heroMenu";
  * Home hero, "build your order" (canvas option 7b).
  * The visitor picks the role they're hiring for and a size; the order card
  * pours the matching proof. "Order up" hands over the right case study and
- * drops a pearl into the pinned cup.
+ * drops a pearl into the pinned cup. The drawn cup is the main visual.
  *
  * Motion (Emil Kowalski's rules): one orchestrated moment, the headline
  * pour on first load. Everything else is short ease-out feedback: 160ms
  * presses, a 200ms proof swap, a spring-driven size thumb that can be
  * interrupted, a 520ms cup fill on transform only. The "Now serving" chip
- * rotates drink names (React Bits RotatingText) only until someone picks.
+ * under the cup names the drink for the role you picked; React Bits RotatingText slides
+ * the new name in, so the chip and the order card always agree.
  * Reduced motion: solid headline, no rotation, no transitions.
  * Keyboard: every control is a real button with aria-pressed; the order
  * card announces changes politely.
  */
 
 const INK = "#17301F";
+/* Rasika's full-body cutout (transparent webp), same height as the cup. Set once the photo is made. */
+const HERO_ME = "/hero-me.webp";
+const HERO_ME_SRCSET = "/hero-me-760.webp 425w, /hero-me.webp 627w";
 const EASE = [0.23, 1, 0.32, 1];
 
 /* The pour: outlined headline fills with matcha from the bottom. */
@@ -44,10 +48,10 @@ const CSS = `
 @keyframes oh-solid { to { color: ${INK}; -webkit-text-stroke-width: 0; } }
 @keyframes oh-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .oh { position: relative; z-index: 11; background: var(--mx-lime); color: var(--mx-ink); font-family: var(--body); overflow: hidden; }
-.oh-wrap { box-sizing: border-box; max-width: 1400px; margin: 0 auto; min-height: min(100dvh, 880px); padding: 104px clamp(24px, 4.5vw, 64px) 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px) minmax(320px, 380px); gap: clamp(28px, 3vw, 44px); align-items: center; }
+.oh-wrap { box-sizing: border-box; max-width: 1400px; margin: 0 auto; min-height: min(100dvh, 880px); padding: 104px clamp(24px, 4.5vw, 64px) 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 400px) minmax(300px, 340px); gap: clamp(28px, 3vw, 44px); align-items: center; }
 .oh-copy { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .oh-hi { margin: 0; font-size: 20px; font-weight: 600; }
-.oh-h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(56px, 6vw, 88px); line-height: 0.94; letter-spacing: -0.045em; }
+.oh-h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(52px, 5.2vw, 80px); line-height: 0.94; letter-spacing: -0.045em; }
 .oh-h1 small { display: block; font-family: var(--body); font-weight: 600; font-size: 20px; letter-spacing: 0; line-height: 1.3; margin-bottom: 14px; }
 .oh-line { position: relative; display: block; }
 .oh-ink { color: ${INK}; }
@@ -65,13 +69,21 @@ const CSS = `
 .oh-thumb { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--mx-ink); }
 .oh-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; font-weight: 600; }
 .oh-links a { color: var(--mx-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: 10px 0; }
-.oh-photo { position: relative; height: clamp(520px, 66vh, 640px); }
-.oh-arch { position: absolute; inset: 0; border: 2px solid var(--mx-ink); border-radius: 999px 999px 28px 28px; overflow: hidden; background: var(--mx-lime-soft); box-shadow: 8px 8px 0 var(--mx-leaf); }
-.oh-arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; transition: transform 600ms var(--mx-ease-out); }
-@media (hover: hover) and (pointer: fine) { .oh-photo:hover .oh-arch img { transform: scale(1.03); } }
-.oh-chip { position: absolute; right: -22px; top: 96px; display: flex; align-items: center; gap: 0.3em; background: var(--mx-ink); color: var(--mx-lime); border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 700; box-shadow: 4px 4px 0 var(--mx-leaf); white-space: nowrap; }
-.oh-chip .text-rotate { display: inline-flex; overflow: hidden; }
-.oh-chip .text-rotate-word { gap: 0.25em; }
+/* The drawn cup is the hero's main element (canvas option 7). Its matcha
+   rises to the role's level on transform only; the straw bends toward the
+   slot where Rasika's full-body photo goes (HERO_ME, same height as the cup). */
+.oh-scene { position: relative; height: clamp(440px, 58vh, 560px); display: flex; align-items: flex-end; justify-content: center; gap: 0; padding-bottom: 44px; box-sizing: border-box; }
+.oh-glass-wrap { position: relative; height: 100%; width: clamp(190px, 15vw, 236px); flex: none; }
+.oh-straw { position: absolute; left: 58%; top: -78px; width: 16px; height: 150px; border: 3px solid var(--mx-ink); border-radius: 9px; background: #E8EED0; transform: rotate(9deg); transform-origin: bottom center; z-index: 0; }
+.oh-glass { position: absolute; inset: 0; border: 4px solid var(--mx-ink); border-top-width: 0; border-radius: 6px 6px 52px 52px; overflow: hidden; background: rgba(251,253,244,.55); z-index: 1; }
+.oh-matcha { position: absolute; inset: 0; transform-origin: bottom; transition: transform 620ms var(--mx-ease-out), background-color 300ms ease; }
+.oh-milk { position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: rgba(251,253,244,.72); }
+.oh-ice { position: absolute; width: 34px; height: 30px; border: 2px solid rgba(23,48,31,.35); border-radius: 8px; background: rgba(251,253,244,.35); }
+.oh-drink { position: absolute; z-index: 2; left: 50%; bottom: -44px; transform: translateX(-50%); display: flex; gap: 0.25em; white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: 24px; }
+.oh-drink .text-rotate { display: inline-flex; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+/* Her generated straw dips into the cup, so the photo tucks over the cup's right side (mock C). */
+.oh-me { position: relative; z-index: 3; height: 100%; width: auto; flex: none; margin-left: calc(clamp(190px, 15vw, 236px) * -0.34); object-fit: contain; object-position: bottom; pointer-events: none; }
+.oh-scene.has-me { justify-content: flex-start; }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .oh-order { font-size: 14px; font-weight: 600; }
@@ -99,7 +111,7 @@ const CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
   .oh-enter { animation: none; }
-  .oh-pill, .oh-size button, .oh-fill, .oh-up, .oh-btn, .oh-arch img { transition: none; }
+  .oh-pill, .oh-size button, .oh-fill, .oh-matcha, .oh-up, .oh-btn { transition: none; }
   .oh-pill:active, .oh-up:active, .oh-btn:active { transform: none; }
 }
 @media (max-width: 1099px) {
@@ -110,8 +122,10 @@ const CSS = `
   .oh-wrap { grid-template-columns: minmax(0, 1fr); padding: 92px 20px 40px; gap: 24px; min-height: 0; }
   .oh-h1 { font-size: clamp(48px, 14vw, 64px); }
   .oh-card { order: 2; }
-  .oh-photo { order: 3; height: min(120vw, 480px); max-width: 340px; width: 100%; justify-self: center; }
-  .oh-chip { left: 50%; right: auto; transform: translateX(-50%); width: max-content; top: auto; bottom: -18px; }
+  .oh-scene { order: 3; height: min(96vw, 400px); margin-top: 60px; }
+  .oh-glass-wrap { width: min(42vw, 170px); }
+  .oh-me { margin-left: calc(min(42vw, 170px) * -0.34); }
+  .oh-scene.has-me { justify-content: center; }
 }
 `;
 
@@ -129,7 +143,6 @@ export default function OrderHero({ onPearl }) {
   const [roleId, setRoleId] = useState("marketing");
   const [size, setSize] = useState("full");
   const [ordered, setOrdered] = useState(false);
-  const [picked, setPicked] = useState(false);
   const rotRef = useRef(null);
 
   const idx = HERO_MENU.findIndex((m) => m.id === roleId);
@@ -141,7 +154,6 @@ export default function OrderHero({ onPearl }) {
   const pickRole = (id, i) => {
     setRoleId(id);
     setOrdered(false);
-    setPicked(true);
     rotRef.current?.jumpTo(i);
   };
   const orderUp = () => { setOrdered(true); onPearl?.(); };
@@ -187,23 +199,28 @@ export default function OrderHero({ onPearl }) {
           </div>
         </div>
 
-        <div className="oh-photo oh-enter" style={enter(0.12)}>
-          <div className="oh-arch">
-            <img src="/hero-sip.webp" srcSet="/hero-sip-560.webp 560w, /hero-sip.webp 688w" sizes="(max-width: 760px) 360px, 360px"
-              alt="Rasika holding a big iced matcha toward the camera against a lime wall" width="688" height="1024" fetchpriority="high" decoding="async" />
+        <div className={`oh-scene oh-enter${HERO_ME ? " has-me" : ""}`} style={enter(0.12)}>
+          <div className="oh-glass-wrap" aria-hidden="true">
+            {!HERO_ME && <div className="oh-straw" />}
+            <div className="oh-glass">
+              <div className="oh-matcha" style={{ background: cur.fill, transform: `scaleY(${level})` }} />
+              <div className="oh-milk" />
+              <span className="oh-ice" style={{ left: "18%", top: "22%" }} />
+              <span className="oh-ice" style={{ left: "52%", top: "30%", transform: "rotate(14deg)" }} />
+              <span className="oh-ice" style={{ left: "30%", top: "44%", transform: "rotate(-10deg)" }} />
+            </div>
+            <div className="oh-drink">
+              <RotatingText
+                ref={rotRef}
+                texts={HERO_MENU.map((m) => m.drink.replace(/^an? /, "").replace(/^./, (c) => c.toUpperCase()))}
+                auto={false}
+                splitBy="words"
+                effect="slide"
+                transition={{ type: "spring", damping: 30, stiffness: 400 }}
+              />
+            </div>
           </div>
-          <div className="oh-chip" aria-hidden="true">
-            <span>Now serving</span>
-            <RotatingText
-              ref={rotRef}
-              texts={HERO_MENU.map((m) => m.drink)}
-              auto={!reduced && !picked}
-              rotationInterval={2600}
-              splitBy="words"
-              effect="slide"
-              transition={{ type: "spring", damping: 30, stiffness: 400 }}
-            />
-          </div>
+          {HERO_ME && <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 230px, 320px" width="627" height="1120" alt="Rasika on her tiptoes, sipping the matcha through the straw" />}
         </div>
 
         <div className="oh-card oh-enter" style={enter(0.38)}>
