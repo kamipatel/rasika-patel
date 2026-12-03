@@ -43,12 +43,29 @@
         ]
       },
       {
+        "title": "Myth or fact series",
+        "images": [
+          "/projects/center-for-integrated-design/myth-fact-1.webp",
+          "/projects/center-for-integrated-design/myth-fact-2.webp",
+          "/projects/center-for-integrated-design/myth-fact-3.webp",
+          "/projects/center-for-integrated-design/myth-fact-4.webp",
+          "/projects/center-for-integrated-design/myth-fact-5.webp",
+          "/projects/center-for-integrated-design/myth-fact-6.webp"
+        ]
+      },
+      {
         "title": "Course promotion",
         "images": [
           "/projects/center-for-integrated-design/009.png",
           "/projects/center-for-integrated-design/010.png",
           "/projects/center-for-integrated-design/011.png",
           "/projects/center-for-integrated-design/012.png"
+        ]
+      },
+      {
+        "title": "Fall 2026 course poster",
+        "images": [
+          "/projects/center-for-integrated-design/fall-2026-course-poster.webp"
         ]
       },
       {
@@ -113,7 +130,16 @@
         "caption": ""
       }
     ],
-    "links": []
+    "links": [],
+    "sections": [
+      {
+        "title": "Sweatshirt designs",
+        "images": [
+          "/projects/sell-fellowship/sweatshirt-1.webp",
+          "/projects/sell-fellowship/sweatshirt-2.webp"
+        ]
+      }
+    ]
   },
   "texas-momentum": {
     "cover": null,
@@ -152,6 +178,34 @@
     "links": [],
     "sections": [
       {
+        "title": "SEA posters",
+        "images": [
+          "/projects/harkey/sea-poster-1.webp",
+          "/projects/harkey/sea-poster-2.webp",
+          "/projects/harkey/sea-poster-3.webp",
+          "/projects/harkey/sea-poster-4.webp",
+          "/projects/harkey/sea-poster-5.webp",
+          "/projects/harkey/sea-poster-6.webp"
+        ]
+      },
+      {
+        "title": "George Milton speaker poster",
+        "images": [
+          "/projects/harkey/george-milton-poster.webp"
+        ]
+      },
+      {
+        "title": "Intern hiring posts",
+        "images": [
+          "/projects/harkey/intern-hiring-flyer.webp",
+          "/projects/harkey/intern-hiring-1.webp",
+          "/projects/harkey/intern-hiring-2.webp",
+          "/projects/harkey/intern-hiring-3.webp",
+          "/projects/harkey/intern-hiring-4.webp",
+          "/projects/harkey/intern-hiring-5.webp"
+        ]
+      },
+      {
         "title": "Longhorn Market flyer",
         "images": [
           "/projects/harkey/longhorn-market-flyer.png"
@@ -162,14 +216,34 @@
         "images": [
           "/projects/harkey/longhorn-market-signpost-sticker.png",
           "/projects/harkey/longhorn-market-booth-sticker.png",
-          "/projects/harkey/longhorn-market-ornaments-sticker.png"
+          "/projects/harkey/longhorn-market-ornaments-sticker.png",
+          "/projects/harkey/longhorn-market-sticker-1.webp",
+          "/projects/harkey/longhorn-market-sticker-2.webp",
+          "/projects/harkey/longhorn-market-sticker-3.webp"
         ]
       },
       {
         "title": "Harkey stickers",
         "images": [
           "/projects/harkey/hello-founder-sticker.png",
-          "/projects/harkey/pennant-sticker.png"
+          "/projects/harkey/pennant-sticker.png",
+          "/projects/harkey/mug-sticker.webp",
+          "/projects/harkey/sticker-1.webp",
+          "/projects/harkey/sticker-2.webp",
+          "/projects/harkey/sticker-3.webp",
+          "/projects/harkey/sticker-4.webp",
+          "/projects/harkey/sticker-5.webp",
+          "/projects/harkey/sticker-6.webp",
+          "/projects/harkey/sticker-7.webp"
+        ]
+      },
+      {
+        "title": "Merch concepts",
+        "images": [
+          "/projects/harkey/tshirt-1.webp",
+          "/projects/harkey/tshirt-2.webp",
+          "/projects/harkey/tshirt-3.webp",
+          "/projects/harkey/sweatshirt.webp"
         ]
       }
     ]

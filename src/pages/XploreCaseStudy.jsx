@@ -15,7 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
-import { BeforeAfter, Flips, PickOne, ScreenExplorer, Steps, TapBars } from "../components/kit";
+import { BeforeAfter, Flips, PickOne, ScreenExplorer, Steps, TapBars, Zoom } from "../components/kit";
 import Seo from "../components/Seo";
 import { xploreMeta } from "../lib/routeMeta";
 import {
@@ -542,6 +542,30 @@ function VibeDemo({ vibe }) {
   );
 }
 
+const MATCHA_SLIDES = [
+  { src: "/projects/xplore-austin/carousel/matcha-1.webp", alt: "Cover slide: Ranking the best matcha spots in ATX" },
+  { src: "/projects/xplore-austin/carousel/matcha-2.webp", alt: "Number one pick slide: Matchara" },
+  { src: "/projects/xplore-austin/carousel/matcha-3.webp", alt: "Final rankings slide, one to seven" },
+  { src: "/projects/xplore-austin/carousel/matcha-4.webp", alt: "Closing slide: download Xplore Austin" },
+];
+
+/* Slides from the matcha ranking post. Tap one to open it full screen. */
+function CarouselStrip() {
+  const [zoom, setZoom] = useState(null);
+  return (
+    <>
+      <Zoom images={MATCHA_SLIDES} index={zoom} onClose={() => setZoom(null)} onIndex={setZoom} />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12 }}>
+        {MATCHA_SLIDES.map((m, i) => (
+          <button key={m.src} type="button" className="strip-zoom" aria-label={`Open slide ${i + 1}`} onClick={() => setZoom(i)} style={{ padding: 0, border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", background: "none", cursor: "zoom-in", lineHeight: 0 }}>
+            <img src={m.src} alt={m.alt} width="900" height="900" loading="lazy" decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function ChapterRail() {
   const [active, setActive] = useState(chapters[0].id);
   useEffect(() => {
@@ -803,6 +827,11 @@ export default function XploreCaseStudy() {
                 takeaway="18x the views."
               />
             </div>
+          </div>
+
+          <div className="xp-sub">
+            <h3 className="xp-h3" style={{ marginBottom: 16 }}>The matcha carousel I designed</h3>
+            <CarouselStrip />
           </div>
 
           <div className="xp-sub">
