@@ -229,11 +229,20 @@ export default function OrderHero({ onPearl }) {
           </div>
           {HERO_ME && (
             <div className="oh-me-wrap">
-              <svg className="oh-bend" viewBox="0 0 1024 1523" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M442 10 C397 -190 130 -160 60 40 L-185 740" fill="none" stroke="#5E8434" strokeWidth="32" strokeLinecap="round" />
-                <path d="M442 10 C397 -190 130 -160 60 40 L-185 740" fill="none" stroke="#759F41" strokeWidth="24" strokeLinecap="round" />
-              </svg>
+              
               <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 240px, 350px" width="753" height="1120" alt="Rasika in a cream blouse and olive slacks, sipping the matcha through a big straw" />
+              <svg className="oh-bend" viewBox="0 0 1024 1523" preserveAspectRatio="none" aria-hidden="true">
+                {/* Bendy straw drawn over the top of her photo straw (above her fingers): a short neck,
+                    a ribbed elbow, then the long leg down into the cup. */}
+                <path d="M456.3 73.4 L419 -92.4" fill="none" stroke="#5E8434" strokeWidth="28" strokeLinecap="butt" />
+                <path d="M419 -92.4 A46 46 0 0 0 338.8 -111.9 L-300 652" fill="none" stroke="#5E8434" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M456.3 73.4 L419 -92.4" fill="none" stroke="#759F41" strokeWidth="22" strokeLinecap="butt" />
+                <path d="M419 -92.4 A46 46 0 0 0 338.8 -111.9 L-300 652" fill="none" stroke="#759F41" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M424.7 -67.1 L419 -92.4 A46 46 0 0 0 338.8 -111.9 L322.1 -91.9" fill="none" stroke="#5E8434" strokeWidth="32" strokeLinecap="butt" />
+                <path d="M424.7 -67.1 L419 -92.4 A46 46 0 0 0 338.8 -111.9 L322.1 -91.9" fill="none" stroke="#86AE50" strokeWidth="27" strokeLinecap="butt" />
+                <path d="M424.7 -67.1 L419 -92.4 A46 46 0 0 0 338.8 -111.9 L322.1 -91.9" fill="none" stroke="#5E8434" strokeWidth="27" strokeLinecap="butt" strokeDasharray="3 6" />
+                <path d="M448.5 75.2 L416.9 -65.3 M315.9 -97 L-280.5 616.2" fill="none" stroke="#B5D284" strokeWidth="4" strokeLinecap="round" strokeOpacity=".75" />
+              </svg>
             </div>
           )}
         </div>
