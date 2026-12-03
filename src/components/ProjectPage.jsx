@@ -5,6 +5,7 @@ import { Globe, Instagram, Palette, Smartphone, FolderOpen, Github, ExternalLink
 import { projects } from "../data/projects";
 import { shots } from "../data/shots";
 import CaseSplit from "./CaseSplit";
+import { Zoom } from "./kit";
 import projectImages from "../data/project-images.json";
 import Seo from "./Seo";
 import { projectMeta } from "../lib/routeMeta";
@@ -140,7 +141,10 @@ function SectionHeading({ index, children }) {
 
 /** Horizontal image strip; HerdUp gets its phone-screen sizing. */
 function ImageStrip({ slug, images, title, isMobile }) {
+  const [zoom, setZoom] = useState(null);
   return (
+    <>
+    <Zoom images={images.map((src, i) => ({ src, alt: `${title} image ${i + 1}` }))} index={zoom} onClose={() => setZoom(null)} onIndex={setZoom} />
     <div
       style={{
         display: slug === "herdup" ? "flex" : "flex",
@@ -165,9 +169,16 @@ function ImageStrip({ slug, images, title, isMobile }) {
 
 
         return (
-          <div
+          <button
+            type="button"
             key={src}
+            className="strip-zoom"
+            aria-label={`Open ${title} image ${i + 1}`}
+            onClick={() => setZoom(i)}
             style={{
+              padding: 0,
+              background: "none",
+              cursor: "zoom-in",
               borderRadius: slug === "herdup" && !src.includes("001") ? "0px" : "16px",
               overflow: "hidden",
               border: slug === "herdup" ? "none" : "1px solid var(--border)",
@@ -186,10 +197,11 @@ function ImageStrip({ slug, images, title, isMobile }) {
                 display: "block",
               }}
             />
-          </div>
+          </button>
         );
       })}
     </div>
+    </>
   );
 }
 

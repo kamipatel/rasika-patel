@@ -3,11 +3,12 @@
  * real screens or samples with short arrowed notes, and one line.
  * Every fact restates caseFacts.js, projects.js or the case study pages.
  *   nums:  up to three { v, l } with short labels
- *   shots: { src, alt, w, h, note: { text, at: [x%, y%] target, pin: x% } }
- *          the note sits above the image; its arrow points at `at`.
+ *   shots: { label, src, alt, w, h, spots: [{ text, at: [x%, y%] }] }
+ *          tap a dot and the note above the image points at it.
  *   diagram: "servicenow" draws the before and after instead of screens
  */
 import { projects } from "./projects.js";
+import { flow } from "./servicenow.js";
 
 const p = (slug) => projects.find((x) => x.slug === slug);
 const SCREEN = { w: 750, h: 1624 };
@@ -34,6 +35,7 @@ export const HERO_CASES = {
       { v: "~10", l: "directors endorsed it" },
     ],
     diagram: "servicenow",
+    steps: flow.after.steps.map((x) => ({ label: x.label, by: flow.legend[x.by] })),
   },
   product: {
     ...XPLORE_BASE,
@@ -44,9 +46,19 @@ export const HERO_CASES = {
       { v: "2.5x", l: "as likely to return after a day-one open" },
     ],
     shots: [
-      { src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen with live deals and pop-ups this week", ...SCREEN, note: { text: "Live deals first", at: [32, 45], pin: 62 } },
-      { src: "/projects/xplore-austin/screens/app-list.jpg", alt: "Every Matcha in Austin, Ranked list in the app", ...SCREEN, note: { text: "Ranked, not reviewed", at: [26, 33], pin: 50 } },
-      { src: "/projects/xplore-austin/insights/insights-matcha.jpg", alt: "Instagram insights for the matcha ranking post", w: 788, h: 1453, note: { text: "100K+ views, $0 ads", at: [82, 53], pin: 50 } },
+      { label: "Home", src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen with live deals and pop-ups this week", ...SCREEN, spots: [
+        { text: "Live deals first", at: [30, 46] },
+        { text: "Guest-first sign in", at: [82, 12] },
+        { text: "Pop-ups this week", at: [30, 71] },
+      ] },
+      { label: "Ranked list", src: "/projects/xplore-austin/screens/app-list.jpg", alt: "Every Matcha in Austin, Ranked list in the app", ...SCREEN, spots: [
+        { text: "Ranked, not reviewed", at: [14, 33] },
+        { text: "Exactly what to order", at: [62, 42] },
+      ] },
+      { label: "Instagram", src: "/projects/xplore-austin/insights/insights-matcha.jpg", alt: "Instagram insights for the matcha ranking post", w: 788, h: 1453, spots: [
+        { text: "100K+ views, $0 ads", at: [84, 53] },
+        { text: "96.3% non-followers", at: [86, 65] },
+      ] },
     ],
   },
   comms: {
@@ -61,8 +73,15 @@ export const HERO_CASES = {
       { v: "~35%", l: "more CID registrations" },
     ],
     shots: [
-      { src: "/projects/harkey/longhorn-market-flyer.png", alt: "Longhorn Market flyer I designed for the Harkey Institute", w: 1200, h: 1553, note: { text: "Flyer I designed", at: [26, 43], pin: 55 } },
-      { src: "/projects/harkey/card.webp", alt: "Harkey sticker set: pennant, Hello I'm a Harkey funded founder, and street signs", w: 960, h: 600, note: { text: "Sticker set I made", at: [22, 45], pin: 40 } },
+      { label: "Flyer", src: "/projects/harkey/longhorn-market-flyer.png", alt: "Longhorn Market flyer I designed for the Harkey Institute", w: 1200, h: 1553, spots: [
+        { text: "Flyer I designed", at: [40, 28] },
+      ] },
+      { label: "Stickers", src: "/projects/harkey/card.webp", alt: "Harkey sticker set: pennant, Hello I'm a Harkey funded founder, and street signs", w: 960, h: 600, spots: [
+        { text: "Sticker set I made", at: [80, 28] },
+      ] },
+      { label: "Pennant", src: "/projects/harkey/pennant-sticker.png", alt: "Harkey pennant sticker", w: 1200, h: 1200, spots: [
+        { text: "Pennant sticker", at: [40, 40] },
+      ] },
     ],
   },
   innovation: {
@@ -77,9 +96,17 @@ export const HERO_CASES = {
       { v: "$9,000", l: "saved per drill test, Texas Convergent" },
     ],
     shots: [
-      { src: "/projects/foundry/kakenkream.jpg", alt: "Kake N Kream bakery storefront", w: 1200, h: 750, note: { text: "Cart + custom cake orders", at: [88, 8], pin: 62 } },
-      { src: "/projects/foundry/mithas.jpg", alt: "Mithas coffee syrups site", w: 1200, h: 750, note: { text: "Brand and site", at: [50, 34], pin: 38 } },
-      { src: "/projects/foundry/kake-dashboard-demo.jpg", alt: "Kake N Kream order dashboard, shown with demo data", w: 1390, h: 1400, note: { text: "Order dashboard (demo data)", at: [50, 30], pin: 50 } },
+      { label: "Kake N Kream", src: "/projects/foundry/kakenkream.jpg", alt: "Kake N Kream bakery storefront", w: 1200, h: 750, spots: [
+        { text: "Cart built in", at: [88, 8] },
+        { text: "Custom cake requests", at: [53, 8] },
+      ] },
+      { label: "Mithas", src: "/projects/foundry/mithas.jpg", alt: "Mithas coffee syrups site", w: 1200, h: 750, spots: [
+        { text: "Brand and site", at: [50, 34] },
+        { text: "Order by DM", at: [57, 74] },
+      ] },
+      { label: "Dashboard", src: "/projects/foundry/kake-dashboard-demo.jpg", alt: "Kake N Kream order dashboard, shown with demo data", w: 1390, h: 1400, spots: [
+        { text: "Order dashboard (demo data)", at: [50, 32] },
+      ] },
     ],
   },
   ai: {
@@ -90,8 +117,13 @@ export const HERO_CASES = {
       { v: "73 to 222", l: "campus events a month" },
     ],
     shots: [
-      { src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen", ...SCREEN, note: { text: "Built with Claude Code", at: [40, 20], pin: 35 } },
-      { src: "/projects/xplore-austin/screens/app-events.jpg", alt: "Xplore events list with add to calendar, notify and share", ...SCREEN, note: { text: "Events added on autopilot", at: [40, 30], pin: 65 } },
+      { label: "Home", src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen", ...SCREEN, spots: [
+        { text: "Built with Claude Code", at: [40, 20] },
+        { text: "Pop-ups found by AI", at: [30, 71] },
+      ] },
+      { label: "Events", src: "/projects/xplore-austin/screens/app-events.jpg", alt: "Xplore events list with add to calendar, notify and share", ...SCREEN, spots: [
+        { text: "Events added on autopilot", at: [40, 30] },
+      ] },
     ],
   },
 };

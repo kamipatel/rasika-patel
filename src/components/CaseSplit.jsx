@@ -1,6 +1,7 @@
 import { caseFacts } from "../data/caseFacts";
 import { shots } from "../data/shots";
 import Mockup from "./Mockup";
+import { BeforeAfter as Switch, PickOne, Steps } from "./kit";
 
 /*
  * Before and after, only where caseFacts gives a starting number. The bar
@@ -57,7 +58,7 @@ export default function CaseSplit({ slug }) {
       {hasStage && (
         <figure className="cs-stage">
           <Mockup slug={slug} height={420} decorative eager />
-          <figcaption className="cs-cap">{shot.images[0].alt}</figcaption>
+          {shot.images?.[0]?.alt && <figcaption className="cs-cap">{shot.images[0].alt}</figcaption>}
         </figure>
       )}
       <div className="cs-text">
@@ -71,11 +72,15 @@ export default function CaseSplit({ slug }) {
         {hasDecisions && (
           <div className="cs-block">
             <h2 className="cs-h">Decisions</h2>
-            <ol className="cs-list" role="list">
-              {facts.decisions.map((d, i) => (
-                <li key={d}><span className="cs-num" aria-hidden="true">{i + 1}</span><span>{d}</span></li>
-              ))}
-            </ol>
+            {facts.decisions.length > 1 ? (
+              <Steps
+                label="Decisions"
+                dotLabel={() => ""}
+                items={facts.decisions.map((d, i) => ({ title: `${i + 1} of ${facts.decisions.length}`, text: d }))}
+              />
+            ) : (
+              <p className="cs-problem">{facts.decisions[0]}</p>
+            )}
           </div>
         )}
         {(hasImpact || facts.beforeAfter) && (
@@ -89,18 +94,24 @@ export default function CaseSplit({ slug }) {
               </ul>
             )}
             {facts.impactNote && <p className="cs-note">{facts.impactNote}</p>}
-            <BeforeAfter items={facts.beforeAfter} />
+            {facts.beforeAfter?.map((it) => (
+              <div key={it.label} className="cs-switch">
+                <Switch
+                  title={it.label}
+                  initial={1}
+                  options={[
+                    { label: "Before", display: it.before, value: it.beforeN ?? 0, note: it.note },
+                    { label: "After", display: it.after, value: it.afterN ?? 1, note: it.note },
+                  ]}
+                />
+              </div>
+            ))}
           </div>
         )}
         {facts.structure?.length > 0 && (
           <div className="cs-block">
             <h2 className="cs-h">Case summary</h2>
-            <dl className="cs-struct">
-
-              {facts.structure.map((row) => (
-                <div key={row.label}><dt>{row.label}</dt><dd>{row.text}</dd></div>
-              ))}
-            </dl>
+            <PickOne label="Case summary" items={facts.structure.map((r) => ({ title: r.label, text: r.text }))} />
           </div>
         )}
       </div>
