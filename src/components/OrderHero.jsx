@@ -164,7 +164,7 @@ export default function OrderHero({ onPearl }) {
       <div className="oh-wrap">
         <div className="oh-copy">
           <h1 className="oh-h1">
-            <small className="oh-enter" style={enter(0)}>Hi, I'm Rasika Patel.</small>
+            <small className="oh-enter" style={enter(0)}>Hi, I’m Rasika Patel.</small>
             <PourLine text="What can I" at={0.1} />
             <PourLine text="make you?" at={0.28} />
           </h1>

@@ -59,7 +59,7 @@ const HOME_FIRST_FRAME = `<style>
 @media (max-width:1099px){.pf-w{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}.pf-c{display:none}}
 @media (max-width:760px){.pf-w{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:24px;min-height:0}.pf h1{font-size:clamp(48px,14vw,64px)}.pf-r{height:min(96vw,400px);margin-top:60px;justify-content:center}.pf-g{width:min(42vw,170px)}.pf-r img{margin-left:calc(min(42vw,170px)*-.34)}}
 @media (prefers-reduced-motion:reduce){.pf h1{color:#17301F;-webkit-text-stroke:0}}
-</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I'm Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r" aria-hidden="true"><div class="pf-g"><i></i><b></b></div><img src="/hero-me.webp" srcset="/hero-me-760.webp 425w, /hero-me.webp 627w" sizes="(max-width: 760px) 230px, 320px" alt="" width="627" height="1120"></div><div class="pf-c"></div></div></section>`;
+</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I’m Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r" aria-hidden="true"><div class="pf-g"><i></i><b></b></div><img src="/hero-me.webp" srcset="/hero-me-760.webp 425w, /hero-me.webp 627w" sizes="(max-width: 760px) 230px, 320px" alt="" width="627" height="1120"></div><div class="pf-c"></div></div></section>`;
 
 /** Escape a value for use inside a double-quoted HTML attribute. */
 const attr = (value) =>
