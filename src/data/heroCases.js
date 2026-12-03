@@ -1,28 +1,23 @@
 /*
- * The case each hero role opens in the "Full cup" preview.
- * Built only from facts already on the site: caseFacts.js, projects.js and
- * the case study pages. Nothing new is claimed here.
- *   media:   a real screen or asset from that project, or null
- *   results: up to three verified numbers from that case
- *   also:    verified proof from other projects that fits the same role
+ * The case each hero role opens in the "Full cup" preview: a few numbers,
+ * real screens or samples with short arrowed notes, and one line.
+ * Every fact restates caseFacts.js, projects.js or the case study pages.
+ *   nums:  up to three { v, l } with short labels
+ *   shots: { src, alt, w, h, note: { text, at: [x%, y%] target, pin: x% } }
+ *          the note sits above the image; its arrow points at `at`.
+ *   diagram: "servicenow" draws the before and after instead of screens
  */
-import { caseFacts } from "./caseFacts.js";
 import { projects } from "./projects.js";
 
 const p = (slug) => projects.find((x) => x.slug === slug);
-const xp = caseFacts["xplore-austin"];
-const sn = caseFacts.servicenow;
+const SCREEN = { w: 750, h: 1624 };
 
-const XPLORE = {
+const XPLORE_BASE = {
   slug: "xplore-austin",
   title: "Xplore Austin",
   role: p("xplore-austin").role,
   when: p("xplore-austin").timeline,
   to: "/work/xplore",
-  media: { src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen: what's on near campus today, with live deals and pop-ups this week", phone: true },
-  problemLabel: "The problem",
-  problem: xp.problem,
-  results: xp.impact.slice(0, 3),
 };
 
 export const HERO_CASES = {
@@ -32,23 +27,27 @@ export const HERO_CASES = {
     role: p("servicenow").role,
     when: p("servicenow").timeline,
     to: "/work/servicenow",
-    media: null,
-    problemLabel: "The problem",
-    problem: sn.problem,
-    did: sn.decisions.slice(0, 3),
-    results: [
-      { value: "15+", label: "stakeholder interviews, in two rounds" },
-      { value: "8-step", label: "self-serve onboarding flow" },
-      { value: "~10", label: "directors endorsed the model" },
+    gist: "Turned a dormant expert directory into a membership you earn.",
+    nums: [
+      { v: "15+", l: "stakeholder interviews" },
+      { v: "8-step", l: "self-serve onboarding" },
+      { v: "~10", l: "directors endorsed it" },
     ],
-    also: [
-      { value: "100K+ views", label: "on one Xplore post, with $0 in ads" },
-      { value: "Sales up 121%", label: "after I rebranded The Cultured Carrot" },
-    ],
+    diagram: "servicenow",
   },
   product: {
-    ...XPLORE,
-    did: xp.decisions,
+    ...XPLORE_BASE,
+    gist: "The UT app I designed, built and grew solo.",
+    nums: [
+      { v: "700+", l: "App Store downloads" },
+      { v: "100K+", l: "views on one post" },
+      { v: "2.5x", l: "as likely to return after a day-one open" },
+    ],
+    shots: [
+      { src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen with live deals and pop-ups this week", ...SCREEN, note: { text: "Live deals first", at: [32, 45], pin: 62 } },
+      { src: "/projects/xplore-austin/screens/app-list.jpg", alt: "Every Matcha in Austin, Ranked list in the app", ...SCREEN, note: { text: "Ranked, not reviewed", at: [26, 33], pin: 50 } },
+      { src: "/projects/xplore-austin/insights/insights-matcha.jpg", alt: "Instagram insights for the matcha ranking post", w: 788, h: 1453, note: { text: "100K+ views, $0 ads", at: [82, 53], pin: 50 } },
+    ],
   },
   comms: {
     slug: "harkey",
@@ -56,14 +55,14 @@ export const HERO_CASES = {
     role: p("harkey").role,
     when: p("harkey").timeline,
     to: "/projects/harkey",
-    media: { src: "/projects/harkey/longhorn-market-flyer.png", alt: "Longhorn Market flyer I designed for the Harkey Institute" },
-    problemLabel: "The job",
-    problem: p("harkey").desc,
-    did: caseFacts.harkey.decisions,
-    results: [],
-    also: [
-      { value: "150K+ views", label: "on Texas Momentum content, all organic" },
-      { value: "Registration up ~35%", label: "for CID events, with my Figma and Canva assets" },
+    gist: "I run social and the content calendar for McCombs' entrepreneurship institute.",
+    nums: [
+      { v: "150K+", l: "organic views, Texas Momentum" },
+      { v: "~35%", l: "more CID registrations" },
+    ],
+    shots: [
+      { src: "/projects/harkey/longhorn-market-flyer.png", alt: "Longhorn Market flyer I designed for the Harkey Institute", w: 1200, h: 1553, note: { text: "Flyer I designed", at: [26, 43], pin: 55 } },
+      { src: "/projects/harkey/card.webp", alt: "Harkey sticker set: pennant, Hello I'm a Harkey funded founder, and street signs", w: 960, h: 600, note: { text: "Sticker set I made", at: [22, 45], pin: 40 } },
     ],
   },
   innovation: {
@@ -72,22 +71,27 @@ export const HERO_CASES = {
     role: p("foundry").role,
     when: null,
     to: "/projects/foundry",
-    media: { src: "/projects/foundry/kakenkream.jpg", alt: "Kake N Kream bakery storefront I designed and built" },
-    problemLabel: "The job",
-    problem: p("foundry").desc,
-    did: caseFacts.foundry.decisions,
-    results: caseFacts.foundry.impact,
-    also: [
-      { value: "$9,000 saved", label: "per drill test, from one clearer UX flow at Texas Convergent" },
-      { value: "SELL Fellowship", label: "I mentor fellows through build and launch" },
+    gist: "I design and build websites for small businesses, branding included.",
+    nums: [
+      { v: "2", l: "client sites live" },
+      { v: "$9,000", l: "saved per drill test, Texas Convergent" },
+    ],
+    shots: [
+      { src: "/projects/foundry/kakenkream.jpg", alt: "Kake N Kream bakery storefront", w: 1200, h: 750, note: { text: "Cart + custom cake orders", at: [88, 8], pin: 62 } },
+      { src: "/projects/foundry/mithas.jpg", alt: "Mithas coffee syrups site", w: 1200, h: 750, note: { text: "Brand and site", at: [50, 34], pin: 38 } },
+      { src: "/projects/foundry/kake-dashboard-demo.jpg", alt: "Kake N Kream order dashboard, shown with demo data", w: 1390, h: 1400, note: { text: "Order dashboard (demo data)", at: [50, 30], pin: 50 } },
     ],
   },
   ai: {
-    ...XPLORE,
-    did: [
-      "Built the app end to end with Claude Code: product, design, code and growth.",
-      xp.decisions[0],
-      "At Harkey, I built Claude workflows that read our Meta analytics and show what's working.",
+    ...XPLORE_BASE,
+    gist: "Built Xplore end to end with Claude Code. At Harkey, Claude reads our Meta analytics.",
+    nums: [
+      { v: "700+", l: "App Store downloads" },
+      { v: "73 to 222", l: "campus events a month" },
+    ],
+    shots: [
+      { src: "/projects/xplore-austin/screens/app-home.jpg", alt: "Xplore home screen", ...SCREEN, note: { text: "Built with Claude Code", at: [40, 20], pin: 35 } },
+      { src: "/projects/xplore-austin/screens/app-events.jpg", alt: "Xplore events list with add to calendar, notify and share", ...SCREEN, note: { text: "Events added on autopilot", at: [40, 30], pin: 65 } },
     ],
   },
 };
