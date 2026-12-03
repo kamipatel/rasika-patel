@@ -1,6 +1,4 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useSpring, useReducedMotion } from "framer-motion";
 import Mockup from "./Mockup";
 import Testimonials from "./Testimonials";
 import { shots } from "../data/shots";
@@ -40,18 +38,22 @@ const CSS = `
 .wm-feat > li:first-child .wm-body { justify-content: center; padding: 28px 30px; }
 .wm-feat > li:first-child .wm-title { font-size: clamp(36px, 4.4vw, 56px); }
 .wm-feat > li:first-child .wm-cta { margin-top: 10px; }
-.wm-card { position: relative; display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--mx-ink); background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 28px; overflow: hidden; box-shadow: 6px 6px 0 var(--mx-leaf); transform-style: preserve-3d; will-change: transform; }
+.wm-card { position: relative; display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--mx-ink); background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 28px; overflow: hidden; box-shadow: 6px 6px 0 var(--mx-leaf); transition: transform var(--mx-t-press) var(--mx-ease-out), box-shadow var(--mx-t-press) var(--mx-ease-out); -webkit-tap-highlight-color: transparent; }
+.wc-cover > * { transition: transform 600ms var(--mx-ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .wm-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--mx-leaf); }
+  .wc-card:hover .wc-cover > * { transform: scale(1.025); }
+  .wm-card:hover .wm-cta b, .wc-card:hover .wc-title { background-size: 100% 2px; }
+}
+.wm-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--mx-leaf); }
 .wm-card:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 4px; }
 .wm-card .mk { border-bottom: 2px solid var(--mx-ink); }
-.wm-glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.35), transparent 60%); opacity: 0; transition: opacity 200ms ease; z-index: 3; }
-.wm-card:hover .wm-glare { opacity: 1; }
 .wm-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .wm-kicker { font-family: var(--body); font-size: 15px; line-height: 1.4; opacity: .8; }
 .wm-title { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.2vw, 40px); line-height: 1; letter-spacing: -0.03em; margin: 0; }
 .wm-result { font-family: var(--body); font-size: 18px; line-height: 1.4; margin: 0; }
-.wm-cta { margin-top: auto; padding-top: 8px; font-family: var(--mono); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
-.wm-cta span { transition: transform 200ms var(--mx-ease-out); }
-.wm-card:hover .wm-cta span { transform: translateX(5px); }
+.wm-cta { margin-top: auto; padding-top: 8px; font-family: var(--body); font-size: 16px; }
+.wm-cta b, .wc-title { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 300ms var(--mx-ease-out); }
 .wm-more { margin-top: 56px; }
 .wm-more h3 { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.02em; margin: 0 0 8px; color: var(--mx-ink); }
 .wc-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
@@ -68,7 +70,7 @@ const CSS = `
 .wc-wide .wc-cover { aspect-ratio: auto; height: 0; padding-bottom: calc((100% - 24px) * 5 / 16 - 2px); position: relative; }
 .wc-wide .wc-cover > * { position: absolute; inset: 0; }
 .wc-body { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
-.wc-title { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+.wc-title { align-self: flex-start; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
 .wc-role { font-family: var(--body); font-size: 15px; line-height: 1.35; opacity: .8; }
 .wc-line { font-family: var(--body); font-size: 16px; line-height: 1.4; margin: 4px 0 0; }
 .wc-when { margin-top: auto; padding-top: 8px; font-family: var(--body); font-size: 14px; opacity: .7; }
@@ -85,7 +87,7 @@ const CSS = `
   .wc-wide .wc-cover { aspect-ratio: 16 / 10; height: auto; padding-bottom: 0; }
   .wc-wide .wc-cover > * { position: static; }
 }
-@media (prefers-reduced-motion: reduce) { .wc-card { transition: none; } .wc-card:hover, .wc-card:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wc-card, .wm-card, .wc-cover > * { transition: none; } .wc-card:hover, .wc-card:active, .wm-card:hover, .wm-card:active, .wc-card:hover .wc-cover > * { transform: none; } }
 @media (max-width: 860px) {
   .wm-feat { grid-template-columns: minmax(0, 1fr); }
   .wm-feat > li:first-child { grid-column: auto; }
@@ -94,37 +96,18 @@ const CSS = `
 }
 `;
 
-function FeatureCard({ project, item, reduced, eager }) {
-  const ref = useRef(null);
-  const rx = useSpring(0, { stiffness: 220, damping: 22 });
-  const ry = useSpring(0, { stiffness: 220, damping: 22 });
-  const onMove = (e) => {
-    if (reduced || !ref.current || e.pointerType !== "mouse") return;
-    const r = ref.current.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    rx.set((0.5 - py) * 7);
-    ry.set((px - 0.5) * 9);
-    ref.current.style.setProperty("--gx", `${px * 100}%`);
-    ref.current.style.setProperty("--gy", `${py * 100}%`);
-  };
-  const reset = () => { rx.set(0); ry.set(0); };
+function FeatureCard({ project, item, eager }) {
   const big = project.slug === "xplore-austin";
   return (
-    <motion.div style={{ height: "100%", perspective: 1200 }}>
-      <motion.div style={{ height: "100%", rotateX: rx, rotateY: ry }}>
-        <Link ref={ref} to={project.href ?? `/projects/${project.slug}`} className="wm-card" onPointerMove={onMove} onPointerLeave={reset}>
-          <span className="wm-glare" aria-hidden="true" />
-          <Mockup slug={project.slug} height={big ? 360 : 230} decorative eager={eager} />
-          <span className="wm-body">
-            <span className="wm-kicker">{item.kicker}<br />{project.timeline}</span>
-            <h3 className="wm-title">{project.title}</h3>
-            <p className="wm-result">{item.result}</p>
-            <span className="wm-cta">{item.cta} <span aria-hidden="true">→</span></span>
-          </span>
-        </Link>
-      </motion.div>
-    </motion.div>
+    <Link to={project.href ?? `/projects/${project.slug}`} className="wm-card">
+      <Mockup slug={project.slug} height={big ? 360 : 230} decorative eager={eager} />
+      <span className="wm-body">
+        <span className="wm-kicker">{item.kicker}<br />{project.timeline}</span>
+        <h3 className="wm-title">{project.title}</h3>
+        <p className="wm-result">{item.result}</p>
+        <span className="wm-cta"><b>{item.cta}</b></span>
+      </span>
+    </Link>
   );
 }
 
@@ -157,7 +140,6 @@ function SmallCard({ project, wide }) {
 }
 
 export default function WorkMenu({ projects }) {
-  const reduced = !!useReducedMotion();
 
   const bySlug = (s) => projects.find((p) => p.slug === s);
   const featured = FEATURED.map((f) => ({ item: f, project: bySlug(f.slug) })).filter((f) => f.project);
@@ -168,7 +150,7 @@ export default function WorkMenu({ projects }) {
       <style>{CSS}</style>
       <ul className="wm-feat" role="list">
         {featured.map(({ item, project }, i) => (
-          <li key={project.slug}><FeatureCard project={project} item={item} reduced={reduced} eager={i === 0} /></li>
+          <li key={project.slug}><FeatureCard project={project} item={item} eager={i === 0} /></li>
         ))}
       </ul>
 
