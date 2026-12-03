@@ -35,7 +35,7 @@ const STATIC_BODIES = { "/": homeStaticBody, "/work/servicenow": servicenowStati
  * Only the homepage paints the hero portrait, so only its HTML preloads the
  * first frame. It then downloads alongside the JS instead of after React mounts.
  */
-const HOME_PRELOAD = '<link rel="preload" as="image" href="/hero-me.webp" imagesrcset="/hero-me-760.webp 518w, /hero-me.webp 764w" imagesizes="(max-width: 760px) 240px, 350px" fetchpriority="high" />';
+const HOME_PRELOAD = '<link rel="preload" as="image" href="/hero-me.webp" imagesrcset="/hero-me-760.webp 521w, /hero-me.webp 767w" imagesizes="(max-width: 760px) 240px, 350px" fetchpriority="high" />';
 
 /*
  * A static first frame for the homepage hero, painted inside #root before the
@@ -51,15 +51,15 @@ const HOME_FIRST_FRAME = `<style>
 .pf h1 span{display:block}
 .pf p{font-size:20px;line-height:1.4;max-width:30ch;margin:20px 0 0}
 .pf-r{position:relative;height:clamp(440px,58vh,560px);padding-bottom:44px;box-sizing:border-box;display:flex;justify-content:flex-start;align-items:flex-end}
-.pf-r img{position:relative;z-index:0;height:100%;width:auto;margin-left:calc((clamp(440px,58vh,560px) - 44px)*-.178)}
+.pf-r img{position:relative;z-index:0;height:100%;width:auto;margin-left:calc((clamp(440px,58vh,560px) - 44px)*-.185)}
 .pf-g{position:relative;z-index:1;height:100%;width:clamp(190px,15vw,236px);border:4px solid #17301F;border-top-width:0;border-radius:6px 6px 52px 52px;overflow:hidden;background:rgba(251,253,244,.55)}
 .pf-g i{position:absolute;inset:0;background:#4A6B2F;transform-origin:bottom;transform:scaleY(.82)}
 .pf-g b{position:absolute;left:0;right:0;bottom:0;height:34%;background:rgba(251,253,244,.72)}
 .pf-c{min-height:420px}
 @media (max-width:1099px){.pf-w{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}.pf-c{display:none}}
-@media (max-width:760px){.pf-w{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:24px;min-height:0}.pf h1{font-size:clamp(48px,14vw,64px)}.pf-r{height:min(96vw,400px);margin-top:60px;justify-content:center}.pf-g{width:min(42vw,170px)}.pf-r img{margin-left:calc((min(96vw,400px) - 44px)*-.178)}}
+@media (max-width:760px){.pf-w{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:24px;min-height:0}.pf h1{font-size:clamp(48px,14vw,64px)}.pf-r{height:min(96vw,400px);margin-top:60px;justify-content:center}.pf-g{width:min(42vw,170px)}.pf-r img{margin-left:calc((min(96vw,400px) - 44px)*-.185)}}
 @media (prefers-reduced-motion:reduce){.pf h1{color:#17301F;-webkit-text-stroke:0}}
-</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I’m Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r" aria-hidden="true"><div class="pf-g"><i></i><b></b></div><img src="/hero-me.webp" srcset="/hero-me-760.webp 518w, /hero-me.webp 764w" sizes="(max-width: 760px) 240px, 350px" alt="" width="764" height="1120"></div><div class="pf-c"></div></div></section>`;
+</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I’m Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r" aria-hidden="true"><div class="pf-g"><i></i><b></b></div><img src="/hero-me.webp" srcset="/hero-me-760.webp 521w, /hero-me.webp 767w" sizes="(max-width: 760px) 240px, 350px" alt="" width="767" height="1120"></div><div class="pf-c"></div></div></section>`;
 
 /** Escape a value for use inside a double-quoted HTML attribute. */
 const attr = (value) =>
