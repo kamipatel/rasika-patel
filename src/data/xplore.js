@@ -282,3 +282,27 @@ export const lessons = {
   ],
   next: "Next: hand daily operations to interns before I study abroad, land the first paying business, and connect Instagram so posting runs itself.",
 };
+
+/* Tappable notes for the screen explorer. Each note restates a feature above. */
+export const screenSpots = {
+  Home: [
+    { x: 82, y: 9, text: "Guest-first. Sign in only to save or review." },
+    { x: 30, y: 46, text: "Live deals sit at the top." },
+    { x: 30, y: 71, text: "Pop-ups this week, right below." },
+  ],
+  Events: [
+    { x: 30, y: 11, text: "List or calendar view." },
+    { x: 86, y: 28, text: "Add to calendar, notify, or share." },
+    { x: 20, y: 46, text: "Every campus event in one feed." },
+  ],
+  "Ranked lists": [
+    { x: 14, y: 33, text: "My taste, in order." },
+    { x: 62, y: 42, text: "Exactly what to order." },
+    { x: 14, y: 77, text: "Never for sale." },
+  ],
+  Map: [
+    { x: 22, y: 16, text: "Filter to what's open now." },
+    { x: 16, y: 33, text: "Happy hours near campus." },
+    { x: 40, y: 85, text: "What's live right now, in one line." },
+  ],
+};

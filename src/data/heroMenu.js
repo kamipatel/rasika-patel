@@ -13,8 +13,8 @@ export const HERO_MENU = [
     quick: [{ big: "100K+ views", small: "on one post, with $0 in ads." }],
     full: [
       { big: "100K+ views", small: "on one matcha ranking post, with $0 in ads." },
-      { big: "ServiceNow", small: "Marketing intern, summer 2026. I rebuilt the Speakers Bureau." },
       { big: "Sales up 121%", small: "after I rebranded a farmers market stall." },
+      { big: "~10 directors", small: "endorsed the Speakers Bureau model I designed at ServiceNow." },
     ],
   },
   {

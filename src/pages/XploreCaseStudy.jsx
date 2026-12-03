@@ -15,6 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 import Reveal from "../components/Reveal";
+import { BeforeAfter, Flips, PickOne, ScreenExplorer, Steps, TapBars } from "../components/kit";
 import Seo from "../components/Seo";
 import { xploreMeta } from "../lib/routeMeta";
 import {
@@ -28,6 +29,7 @@ import {
   growth,
   hero,
   lessons,
+  screenSpots,
   problem,
   product,
   proof,
@@ -517,6 +519,29 @@ function InsightCard({ item }) {
 }
 
 /* Left rail that tracks the chapter in view (wide screens only). */
+/* The vibe search, as something you can run. Illustration, not a screenshot. */
+function VibeDemo({ vibe }) {
+  const [ran, setRan] = useState(false);
+  return (
+    <div className="xp-card">
+      <h3 className="xp-h3">Try a vibe search</h3>
+      <div className="xp-search" role="img" aria-label={`Example search: ${vibe.query}`}>
+        <Search size={18} aria-hidden="true" style={{ color: "var(--hl-ai)", flexShrink: 0 }} />
+        <span>{vibe.query}</span>
+      </div>
+      <button type="button" className="xp-btn xp-btn-primary clickable" style={{ marginTop: 16, border: 0, cursor: "pointer" }} aria-expanded={ran} onClick={() => setRan((r) => !r)}>
+        {ran ? "Reset" : "Run it"}
+      </button>
+      <div className="xp-filters" aria-live="polite" style={{ minHeight: 44, marginTop: 16 }}>
+        {ran && vibe.filters.map((f, i) => (
+          <motion.span key={f} className="xp-filter" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06, duration: 0.2 }}>{f}</motion.span>
+        ))}
+      </div>
+      <p className="xp-label" style={{ marginTop: 12 }}>{vibe.meta}</p>
+    </div>
+  );
+}
+
 function ChapterRail() {
   const [active, setActive] = useState(chapters[0].id);
   useEffect(() => {
@@ -648,45 +673,18 @@ export default function XploreCaseStudy() {
                 </div>
               ))}
             </div>
-            <p className="xp-sources">{SOURCES_NOTE}</p>
           </div>
         </header>
 
-        {/* ── 30-second summary + path ── */}
-        <section aria-label="Summary" style={{ paddingBottom: "clamp(72px, 10vw, 112px)" }}>
+        {/* ── How it got here: a timeline you step through ── */}
+        <section aria-label="Timeline" style={{ paddingBottom: "clamp(72px, 10vw, 112px)" }}>
           <div className="xp-wrap">
-            <span className="xp-label">The 30-second version</span>
-            <div className="xp-tldr">
-              {tldr.map((t) => (
-                <a
-                  key={t.title}
-                  href={`#${t.target}`}
-                  className="xp-card xp-tldr-card clickable"
-                  style={{ "--tone": TONE[t.tone] }}
-                >
-                  <h2 className="xp-h3">{t.title}</h2>
-                  <ul className="xp-body">
-                    {t.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  <span className="xp-more">
-                    See how <ArrowDown size={14} aria-hidden="true" />
-                  </span>
-                </a>
-              ))}
-            </div>
-
-            <div style={{ marginTop: "clamp(56px, 7vw, 80px)" }}>
-              <span className="xp-label">How it got here</span>
-              <ol className="xp-timeline" style={{ listStyle: "none" }}>
-                {timeline.map((t) => (
-                  <li key={t.date} className="xp-tl-item">
-                    <span className="xp-label">{t.date}</span>
-                    <p>{t.text}</p>
-                  </li>
-                ))}
-              </ol>
+            <span className="xp-label">How it got here</span>
+            <div style={{ marginTop: 20 }}>
+              <Steps
+                label="Xplore timeline"
+                items={timeline.map((t) => ({ title: t.date, text: t.text }))}
+              />
             </div>
           </div>
         </section>
@@ -700,7 +698,6 @@ export default function XploreCaseStudy() {
               <footer className="xp-label">From my pitch competition application</footer>
             </blockquote>
           </Reveal>
-          <p className="xp-lead">{problem.body}</p>
         </Chapter>
 
         {/* ── 02 Product ── */}
@@ -711,139 +708,80 @@ export default function XploreCaseStudy() {
             <p>{product.principle}</p>
           </div>
 
-          <div className="xp-screens">
-            {product.screens.map((s) => (
-              <figure key={s.src}>
-                <Phone src={s.src} alt={s.alt} />
-                <figcaption className="xp-label">{s.label}</figcaption>
-              </figure>
-            ))}
+          <div className="xp-sub">
+            <ScreenExplorer
+              label="App screens"
+              screens={product.screens.map((s) => ({ ...s, spots: screenSpots[s.label] }))}
+            />
+            <p className="xp-sources">{product.screensCaption}</p>
           </div>
-          <p className="xp-sources" style={{ textAlign: "center", maxWidth: "none" }}>{product.screensCaption}</p>
 
-          <div className="xp-features">
-            {product.features.map((f) => {
-              const Icon = FEATURE_ICONS[f.icon];
-              return (
-                <div key={f.title} className="xp-card xp-feature" style={f.ai ? { "--tone": "var(--hl-ai)" } : undefined}>
-                  <span className="xp-feature-icon" aria-hidden="true">
-                    <Icon size={20} />
-                  </span>
-                  <div>
-                    <h3>
-                      {f.title}
-                      {f.ai && <span className="xp-badge">AI</span>}
-                    </h3>
-                    <p className="xp-body">{f.text}</p>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="xp-sub">
+            <h3 className="xp-h3" style={{ marginBottom: 16 }}>What's inside</h3>
+            <PickOne
+              label="Features"
+              items={product.features}
+              renderButton={(f) => {
+                const Icon = FEATURE_ICONS[f.icon];
+                return (<><Icon size={16} aria-hidden="true" />{f.title}{f.ai && <span className="xp-badge">AI</span>}</>);
+              }}
+            />
           </div>
         </Chapter>
 
         {/* ── 03 Built with AI ── */}
         <Chapter id="ai" className="xp-ai">
           <h2 id="ai-title" className="xp-h2">{ai.headline}</h2>
-          <p className="xp-lead">{ai.intro}</p>
 
           <div className="xp-sub">
-            <h3 className="xp-h3">How a feature ships</h3>
-            <ol className="xp-steps" style={{ listStyle: "none", padding: 0 }}>
-              {ai.shipSteps.map((s, i) => (
-                <li key={s.title} className="xp-card xp-step">
-                  <span className="xp-step-num" aria-hidden="true">{i + 1}</span>
-                  <h4>{s.title}</h4>
-                  <p className="xp-body">{s.text}</p>
-                </li>
-              ))}
-            </ol>
-            <StatRow items={ai.shipStats} tone="var(--hl-ai)" />
+            <h3 className="xp-h3" style={{ marginBottom: 20 }}>How a feature ships</h3>
+            <Steps label="How a feature ships" items={ai.shipSteps} />
+            <div style={{ marginTop: 20 }}>
+              <StatRow items={ai.shipStats} tone="var(--hl-ai)" />
+            </div>
           </div>
 
           <div className="xp-split xp-sub">
+            <VibeDemo vibe={ai.vibe} />
             <div className="xp-card">
-              <h3 className="xp-h3">{ai.vibe.title}</h3>
-              <div className="xp-search" role="img" aria-label={`Example search: ${ai.vibe.query}`}>
-                <Search size={18} aria-hidden="true" style={{ color: "var(--hl-ai)", flexShrink: 0 }} />
-                <span>
-                  {ai.vibe.query}
-                  <span className="xp-caret" aria-hidden="true" />
-                </span>
-              </div>
-              <div className="xp-arrow" aria-hidden="true">
-                <ArrowDown size={16} />
-                <span className="xp-label">Filters</span>
-              </div>
-              <div className="xp-filters">
-                {ai.vibe.filters.map((f) => (
-                  <span key={f} className="xp-filter">{f}</span>
-                ))}
-              </div>
-              <p className="xp-body" style={{ marginTop: 20, color: "var(--text-light)" }}>{ai.vibe.note}</p>
-              <p className="xp-label" style={{ marginTop: 12 }}>{ai.vibe.meta}</p>
-            </div>
-
-            <div className="xp-card">
-              <h3 className="xp-h3">AI on a schedule (Nov 2026 snapshot)</h3>
-              <ul className="xp-tasks">
-                {ai.scheduled.map((t) => (
-                  <li key={t.day}>
-                    <span className="xp-day">{t.day}</span>
-                    <span className="xp-body">{t.text}</span>
-                  </li>
-                ))}
-              </ul>
+              <h3 className="xp-h3" style={{ marginBottom: 16 }}>AI on a schedule</h3>
+              <PickOne
+                label="Scheduled AI tasks"
+                items={ai.scheduled.map((t) => ({ title: t.day, text: t.text }))}
+              />
               <div className="xp-tools">
                 {ai.tools.map((t) => (
                   <span key={t} className="xp-chip">{t}</span>
                 ))}
               </div>
-              <p className="xp-label" style={{ marginTop: 14, lineHeight: 1.5, textTransform: "none", letterSpacing: "0.02em" }}>
-                {ai.toolsNote}
-              </p>
             </div>
           </div>
 
           <div className="xp-card xp-sub">
-            <div className="xp-pipeline">
-              <div>
-                <h3 className="xp-h3">{ai.pipeline.title}</h3>
-                <ol className="xp-flow">
-                  {ai.pipeline.steps.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ol>
-              </div>
-              <div>
-                <HorizontalBars title={ai.pipeline.chart.title} bars={ai.pipeline.chart.bars} tone="var(--hl-ai)" />
-                <p className="xp-takeaway">{ai.pipeline.chart.takeaway}</p>
-              </div>
-            </div>
+            <BeforeAfter
+              title={ai.pipeline.chart.title}
+              initial={1}
+              options={ai.pipeline.chart.bars.map((b) => ({ label: b.label, display: String(b.value), value: b.value, note: b.note }))}
+              takeaway={ai.pipeline.chart.takeaway}
+            />
           </div>
         </Chapter>
 
         {/* ── 04 Decisions ── */}
         <Chapter id="decisions">
           <h2 id="decisions-title" className="xp-h2">{decisions.headline}</h2>
-          <div className="xp-decisions">
-            {decisions.cards.map((d) => (
-              <div key={d.metric} className="xp-card xp-decision">
-                <div className="xp-num">{d.metric}</div>
-                <p className="xp-body">{d.saw}</p>
-                <div className="xp-decision-did">
-                  <span className="xp-label" style={{ color: "var(--hl-product)" }}>So I</span>
-                  <p className="xp-body">{d.did}</p>
-                </div>
-              </div>
-            ))}
+          <div style={{ marginTop: 40 }}>
+            <Flips
+              tone="var(--hl-product)"
+              hint="What I did"
+              items={decisions.cards.map((d) => ({ big: d.metric, sub: d.saw, backLabel: "So I", back: d.did }))}
+            />
           </div>
           <div className="xp-cut">
             <span className="xp-label">Also cut</span>
             <s>DMs</s>
             <s>Friend feed</s>
             <s>Leaderboards</s>
-            <span className="xp-body">Almost no one used them.</span>
           </div>
         </Chapter>
 
@@ -858,30 +796,12 @@ export default function XploreCaseStudy() {
               <FollowerLine data={growth.followers} />
             </div>
             <div className="xp-card">
-              <h3 className="xp-h3">What worked</h3>
-              <ul className="xp-learn">
-                {growth.learnings.map((l, i) => (
-                  <li key={l}>
-                    <span>0{i + 1}</span>
-                    {l}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="xp-card xp-sub">
-            <div className="xp-pipeline">
-              <div>
-                <h3 className="xp-h3">The format test</h3>
-                <p className="xp-body" style={{ marginTop: 12 }}>
-                  I posted a matcha ranking twice. The August version put the whole list on slide one, so people got the answer without swiping, and it's the format I've used since.
-                </p>
-              </div>
-              <div>
-                <HorizontalBars title={growth.formatTest.title} bars={growth.formatTest.bars} tone="var(--accent)" />
-                <p className="xp-takeaway">{growth.formatTest.takeaway}</p>
-              </div>
+              <BeforeAfter
+                title="Same topic, two formats: views per post"
+                initial={1}
+                options={growth.formatTest.bars.map((b) => ({ label: b.label, display: b.value.toLocaleString(), value: b.value, note: b.note }))}
+                takeaway="18x the views."
+              />
             </div>
           </div>
 
@@ -904,49 +824,29 @@ export default function XploreCaseStudy() {
         {/* ── 06 Traction ── */}
         <Chapter id="traction">
           <h2 id="traction-title" className="xp-h2">{traction.headline}</h2>
-          <p className="xp-lead">{traction.body}</p>
           <div className="xp-card" style={{ marginTop: 40 }}>
-            <VerticalBars
+            <TapBars
               title={traction.chart.title}
-              bars={traction.chart.bars}
-              highlight="Sept"
-              tone="var(--accent)"
+              initial="Sept"
+              bars={traction.chart.bars.map((b) => ({ ...b, note: traction.chart.annotations.find((a) => a.at === b.label)?.text }))}
             />
-            <div className="xp-notes">
-              {traction.chart.annotations.map((a) => (
-                <span key={a.at}>
-                  <b>{a.at}</b>
-                  {a.text}
-                </span>
-              ))}
-            </div>
           </div>
         </Chapter>
 
         {/* ── 07 Business ── */}
         <Chapter id="business">
           <h2 id="business-title" className="xp-h2">{business.headline}</h2>
-          <div className="xp-three">
-            {business.cards.map((c) => (
-              <div key={c.value} className="xp-card xp-biz">
-                <div className="xp-num">{c.value}</div>
-                <p className="xp-body">{c.text}</p>
-              </div>
-            ))}
+          <div style={{ marginTop: 40 }}>
+            <Flips items={business.cards.map((c) => ({ big: c.value, back: c.text }))} hint="Meaning" />
           </div>
         </Chapter>
 
         {/* ── 08 Lessons ── */}
         <Chapter id="lessons">
           <h2 id="lessons-title" className="xp-h2">{lessons.headline}</h2>
-          <ol className="xp-three" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {lessons.items.map((l) => (
-              <li key={l.title} className="xp-card xp-lesson">
-                <h3 className="xp-h3">{l.title}</h3>
-                <p className="xp-body">{l.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div style={{ marginTop: 40 }}>
+            <Flips items={lessons.items.map((l) => ({ title: l.title, back: l.text }))} hint="Why" />
+          </div>
           <p className="xp-next">
             <strong>What's next: </strong>
             {lessons.next.replace(/^Next: /, "")}

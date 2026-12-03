@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { Zap } from "lucide-react";
 import Reveal from "../components/Reveal";
+import { Flips, PickOne } from "../components/kit";
 import Seo from "../components/Seo";
 import { servicenowMeta } from "../lib/routeMeta";
 import { BASE_CSS } from "../components/servicenow/styles";
@@ -75,16 +76,7 @@ function Hero() {
 function InsightGrid({ reduced }) {
   return (
     <div className="sn-visual">
-      <div className="sn-insights">
-        {discovery.insights.map((item, i) => (
-          <Reveal key={item.title} delay={i * 0.05} reduced={reduced} style={{ display: "grid" }}>
-            <div className="sn-card sn-insight">
-              <h3 className="sn-h3">{item.title}</h3>
-              <p className="sn-body">{item.detail}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <Flips hint="Why" items={discovery.insights.map((i) => ({ title: i.title, back: i.detail }))} />
       <Reveal delay={0.1} reduced={reduced}>
         <p className="sn-callout">
           <Zap size={18} aria-hidden="true" />
@@ -95,17 +87,10 @@ function InsightGrid({ reduced }) {
   );
 }
 
-function RootCauses({ reduced }) {
+function RootCauses() {
   return (
-    <div className="sn-visual sn-causes">
-      {breaking.columns.map((c, i) => (
-        <Reveal key={c.name} delay={0.08 + i * 0.05} reduced={reduced}>
-          <div className="sn-cause">
-            <h3 className="sn-cause-name">{c.name}</h3>
-            <p className="sn-body">{c.detail}</p>
-          </div>
-        </Reveal>
-      ))}
+    <div className="sn-visual">
+      <PickOne label="Root causes" items={breaking.columns.map((c) => ({ title: c.name, text: c.detail }))} />
     </div>
   );
 }
@@ -116,30 +101,54 @@ function Reframe({ reduced }) {
       <Reveal delay={0.05} reduced={reduced}>
         <p className="sn-statement">{reframe.statement}</p>
       </Reveal>
-      <div className="sn-points">
-        {reframe.points.map((p, i) => (
-          <Reveal key={p} delay={0.1 + i * 0.05} reduced={reduced}>
-            <p className="sn-body">{p}</p>
-          </Reveal>
-        ))}
+      <div className="sn-visual">
+        <PickOne
+          label="What the new model adds"
+          items={reframe.points.map((p) => ({ title: p.split(" ")[0], text: p }))}
+        />
       </div>
-      <PullQuote reduced={reduced}>{reframe.pull}</PullQuote>
     </Section>
   );
 }
 
-function Lessons({ reduced }) {
+function Lessons() {
   return (
-    <div className="sn-visual sn-lessons">
-      {lessons.items.map((item, i) => (
-        <Reveal key={item.title} delay={i * 0.06} reduced={reduced} style={{ display: "grid" }}>
-          <div className="sn-card sn-lesson">
-            <h3 className="sn-h3">{item.title}</h3>
-            {item.detail && <p className="sn-body">{item.detail}</p>}
-          </div>
-        </Reveal>
-      ))}
+    <div className="sn-visual">
+      <Flips hint="Why" items={lessons.items.map((l) => ({ title: l.title, back: l.detail || breaking.lead }))} />
     </div>
+  );
+}
+
+/* The full build, one visual at a time. */
+function BuildTabs({ reduced }) {
+  const TABS = [
+    { id: "paths", label: "Two ways in", node: <TwoPaths data={paths} reduced={reduced} /> },
+    { id: "flow", label: "New flow", node: <FlowCompare data={flow} reduced={reduced} /> },
+    { id: "application", label: "Application", node: <ApplicationMockup data={application} reduced={reduced} /> },
+    { id: "onboarding", label: "Onboarding", node: <><OnboardingMockup data={onboarding} reduced={reduced} /><CertificationGate gate={onboarding.gate} reduced={reduced} /></> },
+    { id: "acceptance", label: "Emails", node: <><EmailCompare before={acceptance.before} after={acceptance.after} reduced={reduced} /><ManagerNote manager={acceptance.manager} reduced={reduced} /></> },
+    { id: "trust", label: "Ratings", node: <RatingsMockup data={trust} reduced={reduced} /> },
+    { id: "data", label: "Data work", node: <ExpertiseNote data={dataWork} reduced={reduced} /> },
+    { id: "timeline", label: "Timeline", node: <Timeline phases={timeline.phases} reduced={reduced} /> },
+    { id: "handoff", label: "Handoff", node: <DocTiles docs={handoff.docs} reduced={reduced} /> },
+  ];
+  const [tab, setTab] = useState("flow");
+  const cur = TABS.find((t) => t.id === tab);
+  return (
+    <section id="build" aria-labelledby="build-title" className="sn-section">
+      <div className="sn-wrap">
+        <Eyebrow>The build</Eyebrow>
+        <h2 id="build-title" className="sn-h2">Tap through what I made.</h2>
+        <div className="kit sn-visual">
+          <div className="kit-pick-row" role="group" aria-label="Parts of the build">
+            {TABS.map((t) => (
+              <button key={t.id} type="button" className="kit-pick-btn" aria-pressed={t.id === tab} onClick={() => setTab(t.id)}>{t.label}</button>
+            ))}
+          </div>
+        </div>
+        <div key={tab} aria-live="polite">{cur.node}</div>
+      </div>
+    </section>
   );
 }
 
@@ -179,27 +188,27 @@ export default function ServiceNowCaseStudy() {
         <section aria-labelledby="sn-tldr-title" className="sn-tldr">
           <div className="sn-wrap">
             <h2 id="sn-tldr-title" className="sn-tldr-title">In 30 seconds</h2>
-            <dl className="sn-tldr-grid">
-              <div><dt>The problem</dt><dd>Coordinators needed internal experts for C-suite briefings. 90 to 95% of ~450 speaker profiles were dormant, so they worked around the platform.</dd></div>
-              <div><dt>What I did</dt><dd>15+ interviews, 4 root causes. I moved the Speakers Bureau from open nomination to an application, with an 8-step onboarding flow and 5 lifecycle emails.</dd></div>
-              <div><dt>What happened</dt><dd>I presented it to about 10 directors in July. They endorsed it and handed it to the internal tech team to build.</dd></div>
-            </dl>
+            <Flips
+              hint="More"
+              items={[
+                { big: "~450", sub: "speaker profiles, 90 to 95% dormant", backLabel: "The problem", back: "Coordinators worked around the platform to find experts for C-suite briefings." },
+                { big: "15+", sub: "interviews, 4 root causes", backLabel: "What I did", back: "Moved the Bureau from open nomination to an application, with an 8-step onboarding flow and 5 lifecycle emails." },
+                { big: "~10", sub: "directors endorsed it", backLabel: "What happened", back: "I presented in July. They handed it to the internal tech team to build." },
+              ]}
+            />
           </div>
         </section>
 
         <Section id="context" label={context.label} heading={context.heading} reduced={reduced}>
-          <Lead reduced={reduced}>{context.body}</Lead>
           <ChannelsDiagram data={context.channels} reduced={reduced} />
         </Section>
 
         <Section id="discovery" label={discovery.label} heading={discovery.heading} reduced={reduced}>
-          <Lead reduced={reduced}>{discovery.body}</Lead>
           <PullQuote reduced={reduced}>{discovery.pull}</PullQuote>
           <InsightGrid reduced={reduced} />
         </Section>
 
         <Section id="breaking" label={breaking.label} heading={breaking.heading} reduced={reduced}>
-          <Lead reduced={reduced}>{breaking.lead}</Lead>
           <RootCauses reduced={reduced} />
         </Section>
 
@@ -209,51 +218,7 @@ export default function ServiceNowCaseStudy() {
           <ImpactStats delivered={impact.delivered} projected={impact.projected} reduced={reduced} />
         </Section>
 
-        <details className="sn-more">
-          <summary className="sn-wrap"><span>See the full build</span> <small>Application, onboarding, emails, data work, timeline and handoff</small></summary>
-        <Section id="paths" label={paths.label} heading={paths.heading} reduced={reduced}>
-          <TwoPaths data={paths} reduced={reduced} />
-        </Section>
-
-        <Section id="flow" label={flow.label} heading={flow.heading} reduced={reduced}>
-          <FlowCompare data={flow} reduced={reduced} />
-        </Section>
-
-        <Section id="application" label={application.label} heading={application.heading} reduced={reduced}>
-          <ApplicationMockup data={application} reduced={reduced} />
-        </Section>
-
-        <Section id="onboarding" label={onboarding.label} heading={onboarding.heading} reduced={reduced}>
-          <OnboardingMockup data={onboarding} reduced={reduced} />
-          <CertificationGate gate={onboarding.gate} reduced={reduced} />
-        </Section>
-
-        <Section id="acceptance" label={acceptance.label} heading={acceptance.heading} reduced={reduced}>
-          <EmailCompare before={acceptance.before} after={acceptance.after} reduced={reduced} />
-          {acceptance.closing.map((p) => <Lead key={p} reduced={reduced}>{p}</Lead>)}
-          <ManagerNote manager={acceptance.manager} reduced={reduced} />
-          <Lead reduced={reduced}>{acceptance.templates}</Lead>
-        </Section>
-
-        <Section id="trust" label={trust.label} heading={trust.heading} reduced={reduced}>
-          <RatingsMockup data={trust} reduced={reduced} />
-        </Section>
-
-        <Section id="data" label={dataWork.label} heading={dataWork.heading} reduced={reduced}>
-          <ExpertiseNote data={dataWork} reduced={reduced} />
-        </Section>
-
-        <Section id="timeline" label={timeline.label} reduced={reduced}>
-          <Timeline phases={timeline.phases} reduced={reduced} />
-          <Lead reduced={reduced}>{timeline.body}</Lead>
-        </Section>
-
-        <Section id="handoff" label={handoff.label} heading={handoff.heading} reduced={reduced}>
-          {handoff.body.map((p) => <Lead key={p} reduced={reduced}>{p}</Lead>)}
-          <DocTiles docs={handoff.docs} reduced={reduced} />
-        </Section>
-
-        </details>
+        <BuildTabs reduced={reduced} />
 
         <Section id="lessons" label={lessons.label} reduced={reduced}>
           <Lessons reduced={reduced} />
