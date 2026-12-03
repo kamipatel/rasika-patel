@@ -63,6 +63,12 @@
         ]
       },
       {
+        "title": "Fall 2026 course poster",
+        "images": [
+          "/projects/center-for-integrated-design/fall-2026-course-poster.webp"
+        ]
+      },
+      {
         "title": "Spring 2026 course poster",
         "images": [
           "/projects/center-for-integrated-design/008.png"
@@ -191,10 +197,12 @@
       {
         "title": "Intern hiring posts",
         "images": [
+          "/projects/harkey/intern-hiring-flyer.webp",
           "/projects/harkey/intern-hiring-1.webp",
           "/projects/harkey/intern-hiring-2.webp",
           "/projects/harkey/intern-hiring-3.webp",
-          "/projects/harkey/intern-hiring-4.webp"
+          "/projects/harkey/intern-hiring-4.webp",
+          "/projects/harkey/intern-hiring-5.webp"
         ]
       },
       {
@@ -219,7 +227,14 @@
         "images": [
           "/projects/harkey/hello-founder-sticker.png",
           "/projects/harkey/pennant-sticker.png",
-          "/projects/harkey/mug-sticker.webp"
+          "/projects/harkey/mug-sticker.webp",
+          "/projects/harkey/sticker-1.webp",
+          "/projects/harkey/sticker-2.webp",
+          "/projects/harkey/sticker-3.webp",
+          "/projects/harkey/sticker-4.webp",
+          "/projects/harkey/sticker-5.webp",
+          "/projects/harkey/sticker-6.webp",
+          "/projects/harkey/sticker-7.webp"
         ]
       },
       {
