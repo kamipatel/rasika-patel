@@ -24,7 +24,7 @@ import { HERO_MENU } from "../data/heroMenu";
 const INK = "#17301F";
 /* Rasika's full-body cutout (transparent webp), same height as the cup. Set once the photo is made. */
 const HERO_ME = "/hero-me.webp";
-const HERO_ME_SRCSET = "/hero-me-760.webp 521w, /hero-me.webp 767w";
+const HERO_ME_SRCSET = "/hero-me-760.webp 511w, /hero-me.webp 753w";
 const EASE = [0.23, 1, 0.32, 1];
 
 /* The pour: outlined headline fills with matcha from the bottom. */
@@ -85,7 +85,7 @@ const CSS = `
    the glass, so her big straw slips behind the glass into the drink.
    The photo is 2:3, so 26% of its width = H * 2/3 * 0.26. */
 .oh-scene { --oh-h: calc(clamp(440px, 58vh, 560px) - 44px); }
-.oh-me-wrap { position: relative; z-index: 0; height: 100%; aspect-ratio: 1024 / 1495; flex: none; margin-left: calc(var(--oh-h) * -0.185); pointer-events: none; }
+.oh-me-wrap { position: relative; z-index: 0; height: 100%; aspect-ratio: 1024 / 1523; flex: none; margin-left: calc(var(--oh-h) * -0.188); pointer-events: none; }
 .oh-me { display: block; width: 100%; height: 100%; }
 /* The photo's straw runs off the top of the frame; this drawn bend carries it
    over the rim and down into the cup. Units are the photo's pixels. */
@@ -229,11 +229,11 @@ export default function OrderHero({ onPearl }) {
           </div>
           {HERO_ME && (
             <div className="oh-me-wrap">
-              <svg className="oh-bend" viewBox="0 0 1024 1495" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M442 8 L424 -70 Q404 -160 300 -160 L80 -160 Q0 -160 0 -80 L0 760" fill="none" stroke="#759F41" strokeWidth="30" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M434 0 L417 -70 Q398 -150 300 -150 L80 -150 Q10 -150 10 -80 L10 760" fill="none" stroke="#A3C46E" strokeWidth="7" strokeLinecap="round" strokeOpacity=".7" />
+              <svg className="oh-bend" viewBox="0 0 1024 1523" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M442 10 C397 -190 130 -160 60 40 L-185 740" fill="none" stroke="#5E8434" strokeWidth="32" strokeLinecap="round" />
+                <path d="M442 10 C397 -190 130 -160 60 40 L-185 740" fill="none" stroke="#759F41" strokeWidth="24" strokeLinecap="round" />
               </svg>
-              <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 240px, 350px" width="767" height="1120" alt="Rasika in a cream blouse and olive slacks, sipping the matcha through a big straw" />
+              <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 240px, 350px" width="753" height="1120" alt="Rasika in a cream blouse and olive slacks, sipping the matcha through a big straw" />
             </div>
           )}
         </div>
