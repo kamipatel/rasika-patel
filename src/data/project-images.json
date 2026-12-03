@@ -167,6 +167,29 @@
         "images": [
           "/projects/texas-momentum/recruitment-timeline.png"
         ]
+      },
+      {
+        "title": "Recruitment and founder posts",
+        "images": [
+          "/projects/texas-momentum/recruitment-post-1.webp",
+          "/projects/texas-momentum/recruitment-post-2.webp",
+          "/projects/texas-momentum/recruitment-post-3.webp",
+          "/projects/texas-momentum/recruitment-post-4.webp"
+        ]
+      },
+      {
+        "title": "Meet the executive team",
+        "images": [
+          "/projects/texas-momentum/exec-team-1.webp",
+          "/projects/texas-momentum/exec-team-2.webp",
+          "/projects/texas-momentum/exec-team-3.webp"
+        ]
+      },
+      {
+        "title": "Flyer",
+        "images": [
+          "/projects/texas-momentum/flyer.webp"
+        ]
       }
     ]
   },
@@ -195,6 +218,37 @@
         ]
       },
       {
+        "title": "Partnership deck (draft)",
+        "images": [
+          "/projects/harkey/partnership-deck-1.webp",
+          "/projects/harkey/partnership-deck-2.webp",
+          "/projects/harkey/partnership-deck-3.webp",
+          "/projects/harkey/partnership-deck-4.webp",
+          "/projects/harkey/partnership-deck-5.webp",
+          "/projects/harkey/partnership-deck-6.webp",
+          "/projects/harkey/partnership-deck-7.webp",
+          "/projects/harkey/partnership-deck-8.webp",
+          "/projects/harkey/partnership-deck-9.webp",
+          "/projects/harkey/partnership-deck-10.webp",
+          "/projects/harkey/partnership-deck-11.webp",
+          "/projects/harkey/partnership-deck-12.webp",
+          "/projects/harkey/partnership-deck-13.webp",
+          "/projects/harkey/partnership-deck-14.webp",
+          "/projects/harkey/partnership-deck-15.webp",
+          "/projects/harkey/partnership-deck-16.webp"
+        ]
+      },
+      {
+        "title": "Program handouts",
+        "images": [
+          "/projects/harkey/handout-1.webp",
+          "/projects/harkey/handout-2.webp",
+          "/projects/harkey/handout-3.webp",
+          "/projects/harkey/handout-4.webp",
+          "/projects/harkey/handout-5.webp"
+        ]
+      },
+      {
         "title": "Intern hiring posts",
         "images": [
           "/projects/harkey/intern-hiring-flyer.webp",
@@ -220,6 +274,12 @@
           "/projects/harkey/longhorn-market-sticker-1.webp",
           "/projects/harkey/longhorn-market-sticker-2.webp",
           "/projects/harkey/longhorn-market-sticker-3.webp"
+        ]
+      },
+      {
+        "title": "Longhorn Market photo strip",
+        "images": [
+          "/projects/harkey/photo-strip.webp"
         ]
       },
       {

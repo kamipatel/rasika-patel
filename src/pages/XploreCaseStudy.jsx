@@ -549,16 +549,43 @@ const MATCHA_SLIDES = [
   { src: "/projects/xplore-austin/carousel/matcha-4.webp", alt: "Closing slide: download Xplore Austin" },
 ];
 
-/* Slides from the matcha ranking post. Tap one to open it full screen. */
-function CarouselStrip() {
+const PERSONALITY_SLIDES = [
+  { src: "/projects/xplore-austin/carousel/personality-1.webp", alt: "Cover slide: Which UT student are you, restaurant edition" },
+  { src: "/projects/xplore-austin/carousel/personality-2.webp", alt: "Personality slide: Zalat" },
+  { src: "/projects/xplore-austin/carousel/personality-3.webp", alt: "Personality slide: Medici" },
+  { src: "/projects/xplore-austin/carousel/personality-4.webp", alt: "Personality slide: Shake Smart" },
+  { src: "/projects/xplore-austin/carousel/personality-5.webp", alt: "Personality slide: Breton" },
+  { src: "/projects/xplore-austin/carousel/personality-6.webp", alt: "Personality slide: Chai & Cha" },
+  { src: "/projects/xplore-austin/carousel/personality-7.webp", alt: "Personality slide: Raising Cane's" },
+  { src: "/projects/xplore-austin/carousel/personality-8.webp", alt: "Personality slide: Pinch" },
+  { src: "/projects/xplore-austin/carousel/personality-9.webp", alt: "Closing slide: which one are you, tag your friends" },
+];
+const POPUP_SLIDES = [
+  { src: "/projects/xplore-austin/carousel/popups-1.webp", alt: "Cover slide: upcoming pop-ups near campus, April edition" },
+  { src: "/projects/xplore-austin/carousel/popups-2.webp", alt: "Week of April 1 pop-up calendar" },
+  { src: "/projects/xplore-austin/carousel/popups-3.webp", alt: "Full April pop-ups list with dates and locations" },
+];
+const MARKET_SLIDES = [
+  { src: "/projects/xplore-austin/carousel/longhorn-market-1.webp", alt: "Longhorn Market is this Sunday, with a game plan", h: 1125 },
+  { src: "/projects/xplore-austin/carousel/longhorn-market-2.webp", alt: "Student founders to find at Longhorn Market", h: 1125 },
+  { src: "/projects/xplore-austin/carousel/game-day-story.webp", alt: "Game day near campus story, Texas vs Arkansas schedule", h: 1600 },
+];
+const LOGO_SLIDES = [
+  { src: "/projects/xplore-austin/carousel/logo-1.webp", alt: "Xplore Austin wordmark with longhorn X", w: 600, h: 600 },
+  { src: "/projects/xplore-austin/carousel/logo-2.webp", alt: "Longhorn X mark, light on orange", w: 600, h: 600 },
+  { src: "/projects/xplore-austin/carousel/logo-3.webp", alt: "Longhorn X mark, orange on white", w: 600, h: 600 },
+];
+
+/* Slides from an Instagram post. Tap one to open it full screen. */
+function CarouselStrip({ slides = MATCHA_SLIDES }) {
   const [zoom, setZoom] = useState(null);
   return (
     <>
-      <Zoom images={MATCHA_SLIDES} index={zoom} onClose={() => setZoom(null)} onIndex={setZoom} />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12 }}>
-        {MATCHA_SLIDES.map((m, i) => (
+      <Zoom images={slides} index={zoom} onClose={() => setZoom(null)} onIndex={setZoom} />
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 12, alignItems: "start" }}>
+        {slides.map((m, i) => (
           <button key={m.src} type="button" className="strip-zoom" aria-label={`Open slide ${i + 1}`} onClick={() => setZoom(i)} style={{ padding: 0, border: "1px solid var(--border)", borderRadius: 14, overflow: "hidden", background: "none", cursor: "zoom-in", lineHeight: 0 }}>
-            <img src={m.src} alt={m.alt} width="900" height="900" loading="lazy" decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />
+            <img src={m.src} alt={m.alt} width={m.w || 900} height={m.h || 900} loading="lazy" decoding="async" style={{ width: "100%", height: "auto", display: "block" }} />
           </button>
         ))}
       </div>
@@ -832,6 +859,26 @@ export default function XploreCaseStudy() {
           <div className="xp-sub">
             <h3 className="xp-h3" style={{ marginBottom: 16 }}>The matcha carousel I designed</h3>
             <CarouselStrip />
+          </div>
+
+          <div className="xp-sub">
+            <h3 className="xp-h3" style={{ marginBottom: 16 }}>Which UT student are you?</h3>
+            <CarouselStrip slides={PERSONALITY_SLIDES} />
+          </div>
+
+          <div className="xp-sub">
+            <h3 className="xp-h3" style={{ marginBottom: 16 }}>April pop-ups</h3>
+            <CarouselStrip slides={POPUP_SLIDES} />
+          </div>
+
+          <div className="xp-sub">
+            <h3 className="xp-h3" style={{ marginBottom: 16 }}>Longhorn Market and game day</h3>
+            <CarouselStrip slides={MARKET_SLIDES} />
+          </div>
+
+          <div className="xp-sub">
+            <h3 className="xp-h3" style={{ marginBottom: 16 }}>Logo marks</h3>
+            <CarouselStrip slides={LOGO_SLIDES} />
           </div>
 
           <div className="xp-sub">
