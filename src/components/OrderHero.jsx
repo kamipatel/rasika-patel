@@ -24,7 +24,7 @@ import { HERO_MENU } from "../data/heroMenu";
 const INK = "#17301F";
 /* Rasika's full-body cutout (transparent webp), same height as the cup. Set once the photo is made. */
 const HERO_ME = "/hero-me.webp";
-const HERO_ME_SRCSET = "/hero-me-760.webp 507w, /hero-me.webp 747w";
+const HERO_ME_SRCSET = "/hero-me-760.webp 518w, /hero-me.webp 764w";
 const EASE = [0.23, 1, 0.32, 1];
 
 /* The pour: outlined headline fills with matcha from the bottom. */
@@ -85,7 +85,7 @@ const CSS = `
    the glass, so her big straw slips behind the glass into the drink.
    The photo is 2:3, so 26% of its width = H * 2/3 * 0.26. */
 .oh-scene { --oh-h: calc(clamp(440px, 58vh, 560px) - 44px); }
-.oh-me { position: relative; z-index: 0; height: 100%; width: auto; flex: none; margin-left: calc(var(--oh-h) * -0.1733); object-fit: contain; object-position: bottom; pointer-events: none; }
+.oh-me { position: relative; z-index: 0; height: 100%; width: auto; flex: none; margin-left: calc(var(--oh-h) * -0.178); object-fit: contain; object-position: bottom; pointer-events: none; }
 .oh-scene.has-me { justify-content: flex-start; }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -223,7 +223,7 @@ export default function OrderHero({ onPearl }) {
               />
             </div>
           </div>
-          {HERO_ME && <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 240px, 350px" width="747" height="1120" alt="Rasika kicking one heel up, sipping the matcha through a big straw" />}
+          {HERO_ME && <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 240px, 350px" width="764" height="1120" alt="Rasika in a cream blouse and olive slacks, sipping the matcha through a big straw" />}
         </div>
 
         <div className="oh-card oh-enter" style={enter(0.38)}>
