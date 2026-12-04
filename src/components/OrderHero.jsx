@@ -83,21 +83,26 @@ const CSS = `
 .oh-ice { position: absolute; width: 34px; height: 30px; border: 2px solid rgba(23,48,31,.35); border-radius: 8px; background: rgba(251,253,244,.35); }
 .oh-drink { position: absolute; z-index: 2; left: 50%; bottom: -44px; transform: translateX(-50%); display: flex; gap: 0.25em; white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: 24px; }
 .oh-drink .text-rotate { display: inline-flex; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
-/* She leans in behind the counter and sips from the drawn cup. Her photo had
+/* She leans in and sips from the drawn cup. Her photo had
    a real glass in front of her; that glass is cut out of the image and the
    drawn cup stands in exactly the same spot, so it covers the cut. All
    positions are percentages of the photo (1542 x 2240). */
-.oh-shot { position: relative; height: 100%; aspect-ratio: 1542 / 2240; flex: none; }
-.oh-counter { position: absolute; left: -7%; right: -7%; top: 92%; bottom: 0; background: var(--mx-foam); border: 3px solid var(--mx-ink); border-radius: 10px; z-index: 1; }
-/* a pickup window frames her, so the photo's cropped right edge reads as the window's edge */
-.oh-window { position: absolute; left: 0; right: 0; top: -3.5%; bottom: 8%; border-radius: 26px 26px 0 0; background: var(--mx-lime-soft); z-index: 0; }
-.oh-window.rim { background: none; border: 3px solid var(--mx-ink); border-bottom: 0; z-index: 1; pointer-events: none; }
-.oh-me { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; pointer-events: none; clip-path: inset(0 2px 8% 2px); }
+.oh-shot { position: relative; height: 100%; aspect-ratio: 1542 / 2240; flex: none; --oh-shadow: rgba(23,48,31,0.34); }
+html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
+.oh-me { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+/* soft contact shadows, so she and the cup rest on one surface */
+.oh-ground { position: absolute; pointer-events: none; border-radius: 50%; background: radial-gradient(ellipse at center, var(--oh-shadow) 0%, transparent 68%); }
+.oh-ground.me { left: 30%; right: -6%; top: 85.5%; height: 13%; z-index: 0; }
+.oh-ground.cup { left: -9%; width: 71%; top: 93.5%; height: 13%; z-index: 1; }
 .oh-shot .oh-glass-wrap { position: absolute; left: 0; top: 43.7%; width: 53.05%; height: auto; bottom: 0; z-index: 2; }
 /* opaque here: the same color the see-through glass makes over the hero, so nothing behind it shows */
 .oh-shot .oh-glass { background: color-mix(in srgb, var(--mx-foam) 55%, var(--mx-lime)); border-radius: 6px 6px 40px 40px; }
 .oh-shot .oh-drink { left: 26.5%; }
-.oh-scene.has-me { justify-content: center; height: clamp(480px, 66vh, 640px); }
+.oh-scene.has-me { --oh-sh: clamp(480px, 66vh, 640px); --oh-gap: clamp(28px, 3vw, 44px); justify-content: flex-end; align-self: end; height: var(--oh-sh); }
+/* her photo is cropped at the right shoulder: it slides under the stats card, which covers the cut */
+.oh-scene.has-me .oh-shot { margin-right: calc(-1 * var(--oh-gap) - 16px); }
+.oh-wrap:has(.has-me) > .oh-card { position: relative; z-index: 3; align-self: end; margin-bottom: calc(44px + (var(--oh-sh, 560px) - 44px) * 0.08 - 22px); }
+.oh-wrap:has(.has-me) { --oh-sh: clamp(480px, 66vh, 640px); }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .oh-order { font-size: 14px; font-weight: 600; }
@@ -144,6 +149,10 @@ const CSS = `
 @media (max-width: 1099px) {
   .oh-wrap { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); }
   .oh-card { grid-column: 1 / -1; }
+  /* the card sits below here, so the cropped edge runs off the right side of the screen instead */
+  .oh-wrap:has(.has-me) > .oh-card { align-self: auto; margin-bottom: 0; }
+  .oh-scene.has-me { align-self: center; }
+  .oh-scene.has-me .oh-shot { margin-right: calc(-1 * clamp(24px, 4.5vw, 64px)); }
 }
 @media (max-width: 760px) {
   .oh-wrap { grid-template-columns: minmax(0, 1fr); padding: 92px 20px 40px; gap: 24px; min-height: 0; }
@@ -151,10 +160,10 @@ const CSS = `
   .oh-card { order: 2; }
   .oh-scene { order: 3; height: min(96vw, 400px); margin-top: 60px; }
   .oh-scene.has-me { height: min(112vw, 470px); margin-top: 28px; }
+  .oh-scene.has-me .oh-shot { margin-right: -20px; }
   .oh-scene:not(.has-me) .oh-glass-wrap { width: min(42vw, 170px); }
   .oh-scene { --oh-h: calc(min(96vw, 400px) - 44px); }
-  .oh-scene.has-me { justify-content: center; height: clamp(480px, 66vh, 640px); }
-}
+  }
 `;
 
 function PourLine({ text, at }) {
@@ -259,10 +268,9 @@ export default function OrderHero({ onPearl }) {
             if (!HERO_ME) return <div style={{ position: "relative", height: "100%" }}>{cup}{drink}</div>;
             return (
               <div className="oh-shot">
-                <div className="oh-window" aria-hidden="true" />
+                <span className="oh-ground me" aria-hidden="true" />
                 <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 250px, 360px" width="900" height="1307" alt="Rasika in a black blazer, leaning in and sipping the matcha through a straw, looking at the camera" />
-                <div className="oh-window rim" aria-hidden="true" />
-                <div className="oh-counter" aria-hidden="true" />
+                <span className="oh-ground cup" aria-hidden="true" />
                 {cup}
                 {drink}
               </div>
