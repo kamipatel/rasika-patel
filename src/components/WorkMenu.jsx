@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Mockup from "./Mockup";
 import Testimonials from "./Testimonials";
 import { shots } from "../data/shots";
+import CylinderCarousel from "./CylinderCarousel";
 
 /*
  * "The menu": three deep dives get big tilting cards, everything else gets a
@@ -55,6 +56,7 @@ const CSS = `
 .wm-cta { margin-top: auto; padding-top: 8px; font-family: var(--body); font-size: 16px; }
 .wm-cta b, .wc-title { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 300ms var(--mx-ease-out); }
 .wm-more { margin-top: 56px; }
+.wm-cyl { width: 100vw; margin-left: calc(50% - 50vw); }
 .wm-more h3 { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.02em; margin: 0 0 8px; color: var(--mx-ink); }
 .wc-grid { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .wc-grid > li.wc-wide { grid-column: span 2; }
@@ -139,7 +141,7 @@ function SmallCard({ project, wide }) {
   );
 }
 
-export default function WorkMenu({ projects }) {
+export default function WorkMenu({ projects, still = false }) {
 
   const bySlug = (s) => projects.find((p) => p.slug === s);
   const featured = FEATURED.map((f) => ({ item: f, project: bySlug(f.slug) })).filter((f) => f.project);
@@ -156,14 +158,22 @@ export default function WorkMenu({ projects }) {
 
       <div className="wm-more">
         <h3>More on the menu</h3>
-        <ul className="wc-grid" role="list">
-          {rest.map((p, i) => (
-            <li key={p.slug} className={i === 0 ? "wc-wide" : undefined}>
-              <SmallCard project={p} wide={i === 0} />
-            </li>
-          ))}
-        </ul>
+        {still ? (
+          /* reduced motion and slow phones: the same cards as a flat grid */
+          <ul className="wc-grid" role="list">
+            {rest.map((p, i) => (
+              <li key={p.slug} className={i === 0 ? "wc-wide" : undefined}>
+                <SmallCard project={p} wide={i === 0} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
+      {!still && (
+        <div className="wm-cyl">
+          <CylinderCarousel items={rest} label="More on the menu" renderItem={(p) => <SmallCard project={p} />} />
+        </div>
+      )}
       <Testimonials />
     </div>
   );

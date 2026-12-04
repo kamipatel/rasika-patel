@@ -45,7 +45,8 @@ import { homeMeta } from "./lib/routeMeta";
 import Reveal from "./components/Reveal";
 import LiveTicket from "./components/LiveTicket";
 import OrderHero from "./components/OrderHero";
-import MatchaCup from "./components/MatchaCup";
+import PourScroll from "./components/PourScroll";
+import useLowPower from "./lib/useLowPower";
 import AboutLabel from "./components/AboutLabel";
 import SkillsOrder from "./components/SkillsOrder";
 import PickupWindow from "./components/PickupWindow";
@@ -263,13 +264,14 @@ function AboutLink({ to, children }) {
 
 /* ─── main ─── */
 export default function Portfolio({ theme = "dark" }) {
-  const [pearls, setPearls] = useState(0);
-  const [heroPearls, setHeroPearls] = useState(0);
+  const [, setPearls] = useState(0);
+  const [, setHeroPearls] = useState(0);
   const [formStatus, setFormStatus] = useState("idle");
 
   const prefersReduced = useReducedMotion();
   const reduced = !!prefersReduced;
   const isMobile = useMediaQuery("(max-width: 768px)");
+  const lowPower = useLowPower();
 
   const featuredProjects = useMemo(() => projects.filter((p) => p.featured && !p.hideFromGrid), []);
 
@@ -286,8 +288,8 @@ export default function Portfolio({ theme = "dark" }) {
       {/* Scroll progress bar */}
       {!reduced && <ScrollProgressBar />}
 
-      {/* the one cup the whole page pours */}
-      <MatchaCup reduced={reduced} isMobile={isMobile} pearls={pearls + heroPearls} />
+      {/* pour scroll: the page fills with matcha as you scroll */}
+      <PourScroll still={reduced || lowPower} />
 
       {/* grain overlay: hidden on mobile, reduced in light mode */}
       {!isMobile && (
@@ -338,7 +340,7 @@ export default function Portfolio({ theme = "dark" }) {
               </h2>
             </Reveal>
           </div>
-          <WorkMenu projects={featuredProjects} />
+          <WorkMenu projects={featuredProjects} still={reduced || lowPower} />
         </section></div>
 
         {/* Skills: the customizer */}

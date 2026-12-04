@@ -441,7 +441,7 @@ html.lenis, html.lenis body { height: auto; }
 .workrail-strip a, .workrail-strip button { -webkit-user-select: none; user-select: none; }
 
 /* keep content clear of the pinned cup on desktop */
-@media (min-width: 769px) { .cup-pad { padding-right: calc(clamp(24px, 6vw, 80px) + 220px) !important; } }
+/* .cup-pad used to keep a lane for the pinned cup; the pour scroll needs none. */
 
 /* ── mockup frames: real screenshots shown the way the work is seen ── */
 .mk { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: var(--mk-h, 290px); background: #DCE6AE; overflow: hidden; }
@@ -565,3 +565,18 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Keep floating decorations off the Work rail on small screens so cards stay readable and swipeable. */
 @media (max-width: 768px) { body.in-work .float-deco:not(:focus-within):not([data-open="true"]) { display: none; } }
+
+/* Liquid Glass nav: a floating capsule. The glass itself is LiquidGlass.jsx. */
+.lgn-wrap { display: none; justify-content: center; padding-top: 12px; pointer-events: none; }
+@media (min-width: 768px) { .lgn-wrap { display: flex; } }
+.lg-nav { pointer-events: auto; position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 6px 8px 6px 10px; border-radius: 999px; box-shadow: 0 14px 34px -14px rgba(23,48,31,0.5), 0 2px 6px -2px rgba(23,48,31,0.25); }
+.lgn-logo { position: relative; z-index: 1; padding: 8px 16px 8px 12px; border-radius: 999px; font-family: var(--display); font-weight: 900; font-size: 20px; letter-spacing: -0.02em; color: #17301F; text-decoration: none; }
+.lgn-link { position: relative; z-index: 1; padding: 12px 22px; border-radius: 999px; font-family: var(--body); font-size: 16px; font-weight: 700; color: rgba(23,48,31,0.82); text-decoration: none; cursor: pointer; transition: color 200ms var(--mx-ease-out); -webkit-tap-highlight-color: transparent; }
+.lgn-link:hover, .lgn-link.is-active { color: #17301F; }
+.lgn-label { position: relative; z-index: 1; }
+.lgn-lamp { position: absolute; inset: 0; z-index: 0; border-radius: 999px; background: rgba(203,217,129,0.78); box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(23,48,31,0.14); }
+.lgn-burger { position: relative; padding: 16px; border: 0; border-radius: 999px; background: transparent; color: #17301F; box-shadow: 0 10px 30px -12px rgba(23,48,31,0.5); transition: transform 160ms var(--mx-ease-out); }
+.lgn-burger:active { transform: scale(0.95); }
+.lgn-logo:focus-visible, .lgn-link:focus-visible, .lgn-burger:focus-visible { outline: 3px solid #17301F; outline-offset: 2px; }
+@media (max-width: 920px) { .lgn-link { padding: 12px 15px; } }
+@media (prefers-reduced-motion: reduce) { .lgn-link, .lgn-burger { transition: none; } }
