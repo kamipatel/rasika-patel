@@ -24,7 +24,7 @@ const CSS = `
 .pour { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; contain: strict; }
 .pour-body { position: absolute; left: 0; right: 0; top: 0; height: 100%; transform: translate3d(0, 100%, 0); will-change: transform; background: linear-gradient(to bottom, var(--pour-a), var(--pour-b)); }
 .pour-waves { position: absolute; left: 0; right: 0; bottom: 100%; height: ${WAVE_H}px; transform-origin: 50% 100%; will-change: transform; }
-.pour-wave { position: absolute; left: 0; bottom: -1px; width: 200%; height: 100%; background-repeat: repeat-x; background-size: 600px 100%; will-change: transform; }
+.pour-wave { position: absolute; left: 0; bottom: -1px; width: calc(100% + 600px); height: 100%; background-repeat: repeat-x; background-size: 600px 100%; will-change: transform; }
 .pour-wave.back { animation: pour-drift 13s linear infinite reverse; opacity: .7; }
 .pour-wave.front { animation: pour-drift 8s linear infinite; }
 @keyframes pour-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-600px, 0, 0); } }
