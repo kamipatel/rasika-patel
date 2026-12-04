@@ -1,45 +1,54 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Pour scroll: in the first stretch of scrolling, solid matcha rises from the
- * bottom of the screen, waves on top, and leaves the page in dark mode behind
- * it. Everything after that is just the dark page.
+ * Pour scroll: in the first stretch of scrolling a matcha surface rises up the
+ * screen. Everything below the surface is the dark page, everything above it
+ * is still light, and nothing is ever covered: text changes color as the
+ * liquid reaches it.
  *
- * Three scroll-linked phases, fully reversible on the way back up:
- *   1. RISE  the liquid climbs until it covers the screen
- *   2. flip  under full cover, <html> gets the `poured` class (dark tokens)
- *   3. CLEAR the liquid fades out over the dark page
- * Only transform and opacity change per frame.
+ * How both themes show at once: the hero is the only light section on screen
+ * during the rise (About, right under it, is dark already). A dark copy of the
+ * hero is laid exactly over the real one and cut off at the surface line, so
+ * the real, light hero shows above the line and the dark copy below. The copy
+ * is inert and ignores the pointer, so clicks still land on the real hero.
+ * Once the surface passes the top, <html> gets `poured` (dark tokens for the
+ * whole page) and the copy is dropped. Scrolling back up reverses it.
  *
- * `still` (reduced motion, data saver, slow phones): no liquid at all. The
- * page simply switches to dark once you are past the same point.
+ * Per frame only transforms change.
+ *
+ * `still` (reduced motion, data saver, slow phones): no surface and no copy.
+ * The page switches to dark once you are past the same point.
  */
 
-const WAVE_H = 64;
-const RISE = 0.5;   // screens of scrolling for the liquid to reach the top
-const CLEAR = 0.22; // screens of scrolling for it to fade out afterwards
+const WAVE_H = 44;
+const RISE = 0.5; // screens of scrolling for the surface to reach the top
 
 const wave = (fill, crest) => {
-  const d = "M0 30 C 75 6, 150 6, 300 30 S 525 54, 600 30 V64 H0 Z";
-  const line = "M0 30 C 75 6, 150 6, 300 30 S 525 54, 600 30";
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 64' preserveAspectRatio='none'><path d='${d}' fill='${fill}'/>${crest ? `<path d='${line}' fill='none' stroke='${crest}' stroke-width='3'/>` : ""}</svg>`;
+  const d = "M0 22 C 75 4, 150 4, 300 22 S 525 40, 600 22 V44 H0 Z";
+  const line = "M0 22 C 75 4, 150 4, 300 22 S 525 40, 600 22";
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 44' preserveAspectRatio='none'><path d='${d}' fill='${fill}'/>${crest ? `<path d='${line}' fill='none' stroke='${crest}' stroke-width='3'/>` : ""}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 };
 
 const CSS = `
-.pour { position: fixed; inset: 0; z-index: 45; pointer-events: none; overflow: hidden; contain: strict; will-change: opacity; }
-.pour-body { position: absolute; left: 0; right: 0; top: 0; height: calc(100% + ${WAVE_H * 2}px); transform: translate3d(0, 110vh, 0); will-change: transform; background: linear-gradient(to bottom, #6F9440 0, #4A6B2F 22vh, #2A4424 48vh, var(--mx-night) 78vh); }
-.pour-waves { position: absolute; left: 0; right: 0; bottom: 100%; height: ${WAVE_H}px; transform-origin: 50% 100%; will-change: transform; }
-.pour-wave { position: absolute; left: 0; bottom: -1px; width: calc(100% + 600px); height: 100%; background-repeat: repeat-x; background-size: 600px 100%; will-change: transform; }
-.pour-wave.back { animation: pour-drift 13s linear infinite reverse; bottom: 6px; }
+.pour { position: fixed; left: 0; right: 0; top: 0; height: 0; z-index: 45; pointer-events: none; will-change: transform; }
+.pour-waves { position: absolute; left: 0; right: 0; bottom: 0; height: ${WAVE_H}px; overflow: hidden; transform-origin: 50% 100%; will-change: transform; }
+.pour-wave { position: absolute; left: 0; bottom: 0; width: calc(100% + 600px); height: 100%; background-repeat: repeat-x; background-size: 600px 100%; will-change: transform; }
+.pour-wave.back { animation: pour-drift 13s linear infinite reverse; }
 .pour-wave.front { animation: pour-drift 8s linear infinite; }
+/* the lit top of the liquid: fades out so what is under it stays readable */
+.pour-glow { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(to bottom, rgba(125,165,70,0.5), rgba(125,165,70,0.14) 45%, rgba(125,165,70,0)); }
 @keyframes pour-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-600px, 0, 0); } }
+.pour-clone { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; will-change: transform; }
+.pour-clone-in { position: absolute; inset: 0; will-change: transform; }
+.pour-clone-in > * { width: 100%; height: 100%; }
+/* the copy must sit in its finished state, never replay an entrance */
+.pour-clone *, .pour-clone *::before, .pour-clone *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .pour-wave { animation: none; } }
 `;
 
 export default function PourScroll({ still = false }) {
   const rootRef = useRef(null);
-  const bodyRef = useRef(null);
   const wavesRef = useRef(null);
 
   useEffect(() => {
@@ -54,9 +63,42 @@ export default function PourScroll({ still = false }) {
     }
 
     const root = rootRef.current;
-    const body = bodyRef.current;
     const waves = wavesRef.current;
-    if (!root || !body || !waves) return undefined;
+    const hero = document.getElementById("hero");
+    if (!root || !waves || !hero) return undefined;
+
+    // the dark copy of the hero
+    const clone = document.createElement("div");
+    clone.className = "pour-clone pour-dark";
+    clone.setAttribute("aria-hidden", "true");
+    clone.inert = true;
+    const inner = document.createElement("div");
+    inner.className = "pour-clone-in";
+    clone.appendChild(inner);
+    let mounted = false;
+    let stale = true;
+
+    const refresh = () => {
+      stale = false;
+      const copy = hero.cloneNode(true);
+      copy.querySelectorAll(".pour-clone").forEach((n) => n.remove());
+      copy.removeAttribute("id");
+      copy.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+      copy.style.position = "absolute";
+      copy.style.inset = "0";
+      inner.replaceChildren(copy);
+    };
+
+    // keep the copy in step when the hero changes (role picked, numbers swapped)
+    let refreshTimer = 0;
+    const mo = new MutationObserver((list) => {
+      if (list.every((m) => clone.contains(m.target) || m.target === hero && [...m.addedNodes, ...m.removedNodes].includes(clone))) return;
+      stale = true;
+      if (!mounted) return;
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => { if (mounted) refresh(); }, 90);
+    });
+    mo.observe(hero, { subtree: true, childList: true, attributes: true, characterData: true });
 
     let raf = 0;
     let slosh = 0;
@@ -71,17 +113,28 @@ export default function PourScroll({ still = false }) {
       lastT = t;
       slosh += (Math.min(1, speed / 3) - slosh) * Math.min(1, dt / 180);
 
-      const p = progress();
-      const rise = Math.min(1, p / RISE);
-      const clear = Math.min(1, Math.max(0, (p - RISE) / CLEAR));
+      const rise = Math.min(1, progress() / RISE);
       const vh = window.innerHeight;
-      // 0: just below the screen. 1: surface and waves are past the top edge.
-      const top = vh - rise * (vh + WAVE_H * 2);
-      body.style.transform = `translate3d(0, ${top.toFixed(1)}px, 0)`;
-      waves.style.transform = `scale3d(1, ${(1 + slosh * 0.8).toFixed(3)}, 1)`;
-      root.style.opacity = (1 - clear).toFixed(3);
-      root.style.visibility = clear >= 1 || rise <= 0 ? "hidden" : "visible";
+      // the surface line, in screen pixels: bottom edge at 0, past the top at 1
+      const line = vh - rise * (vh + WAVE_H + 8);
+      const active = rise > 0 && rise < 1;
+
+      root.style.transform = `translate3d(0, ${line.toFixed(1)}px, 0)`;
+      root.style.visibility = active ? "visible" : "hidden";
+      waves.style.transform = `translate3d(0, -100%, 0) scale3d(1, ${(1 + slosh * 0.7).toFixed(3)}, 1)`;
       html.classList.toggle("poured", rise >= 1);
+
+      if (active) {
+        if (!mounted) { hero.appendChild(clone); mounted = true; }
+        if (stale) refresh();
+        // cut the copy off at the surface line (hero coordinates)
+        const cut = Math.max(0, line - hero.getBoundingClientRect().top);
+        clone.style.transform = `translate3d(0, ${cut.toFixed(1)}px, 0)`;
+        inner.style.transform = `translate3d(0, ${(-cut).toFixed(1)}px, 0)`;
+      } else if (mounted) {
+        clone.remove();
+        mounted = false;
+      }
 
       raf = slosh < 0.01 ? 0 : requestAnimationFrame(frame);
     };
@@ -97,6 +150,9 @@ export default function PourScroll({ still = false }) {
       window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
       cancelAnimationFrame(raf);
+      clearTimeout(refreshTimer);
+      mo.disconnect();
+      clone.remove();
       html.classList.remove("poured");
     };
   }, [still]);
@@ -106,12 +162,11 @@ export default function PourScroll({ still = false }) {
   return (
     <div className="pour" ref={rootRef} aria-hidden="true" style={{ visibility: "hidden" }}>
       <style>{CSS}</style>
-      <div className="pour-body" ref={bodyRef}>
-        <div className="pour-waves" ref={wavesRef}>
-          <div className="pour-wave back" style={{ backgroundImage: wave("#9DBF63") }} />
-          <div className="pour-wave front" style={{ backgroundImage: wave("#6F9440", "#EEF2DE") }} />
-        </div>
+      <div className="pour-waves" ref={wavesRef} style={{ transform: "translate3d(0, -100%, 0)" }}>
+        <div className="pour-wave back" style={{ backgroundImage: wave("rgba(157,191,99,0.4)") }} />
+        <div className="pour-wave front" style={{ backgroundImage: wave("rgba(111,148,64,0.6)", "#EEF2DE") }} />
       </div>
+      <div className="pour-glow" />
     </div>
   );
 }
