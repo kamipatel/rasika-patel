@@ -103,7 +103,7 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 .oh-scene.has-me .oh-shot { margin-right: calc(-1 * var(--oh-gap) - 16px); }
 .oh-wrap:has(.has-me) > .oh-card { position: relative; z-index: 3; align-self: end; margin-bottom: calc(44px + (var(--oh-sh, 560px) - 44px) * 0.08 - 22px); }
 /* copy stays compact, the photo sits close to it, and the stats card takes the rest of the row */
-.oh-wrap:has(.has-me) { --oh-sh: clamp(480px, 66vh, 640px); grid-template-columns: minmax(300px, clamp(360px, 26vw, 450px)) minmax(300px, 360px) minmax(340px, 1fr); }
+.oh-wrap:has(.has-me) { --oh-sh: clamp(480px, 66vh, 640px); grid-template-columns: minmax(300px, clamp(360px, 26vw, 450px)) minmax(250px, 296px) minmax(340px, 1fr); }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .oh-order { font-size: 14px; font-weight: 600; }
