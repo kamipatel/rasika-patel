@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /*
  * Pour scroll: in the first stretch of scrolling a matcha surface rises up the
- * screen. The matcha is one flat color (two wave shapes, same green). Everything below the surface is the dark page, everything above it
+ * screen. The liquid is the dark page color itself, waves included. Everything below the surface is the dark page, everything above it
  * is still light, and nothing is ever covered: text changes color as the
  * liquid reaches it.
  *
@@ -21,7 +21,7 @@ import { useEffect, useRef } from "react";
  */
 
 const WAVE_H = 44;
-const MATCHA = "#4A6B2F"; // one flat matcha green, the same as the cup in the hero
+const MATCHA = "#14201A"; // the liquid is the dark page itself: same color as every dark section
 const RISE = 0.5; // screens of scrolling for the surface to reach the top
 
 const wave = (fill, crest) => {
@@ -99,6 +99,18 @@ export default function PourScroll({ still = false }) {
     });
     mo.observe(hero, { subtree: true, childList: true, attributes: true, characterData: true });
 
+    // flip the theme with every transition off, so nothing fades through light
+    let switchRaf = 0;
+    const setPoured = (on) => {
+      if (html.classList.contains("poured") === on) return;
+      html.classList.add("pour-switch");
+      html.classList.toggle("poured", on);
+      cancelAnimationFrame(switchRaf);
+      switchRaf = requestAnimationFrame(() => {
+        switchRaf = requestAnimationFrame(() => html.classList.remove("pour-switch"));
+      });
+    };
+
     let raf = 0;
     let slosh = 0;
     let lastY = window.scrollY;
@@ -121,7 +133,7 @@ export default function PourScroll({ still = false }) {
       root.style.transform = `translate3d(0, ${line.toFixed(1)}px, 0)`;
       root.style.visibility = active ? "visible" : "hidden";
       waves.style.transform = `scale3d(1, ${(1 + slosh * 0.7).toFixed(3)}, 1)`;
-      html.classList.toggle("poured", rise >= 1);
+      setPoured(rise >= 1);
 
       if (active) {
         if (!mounted) { hero.appendChild(clone); mounted = true; }
@@ -152,7 +164,8 @@ export default function PourScroll({ still = false }) {
       clearTimeout(refreshTimer);
       mo.disconnect();
       clone.remove();
-      html.classList.remove("poured");
+      cancelAnimationFrame(switchRaf);
+      html.classList.remove("poured", "pour-switch");
     };
   }, [still]);
 
