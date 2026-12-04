@@ -102,7 +102,8 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 /* her photo is cropped at the right shoulder: it slides under the stats card, which covers the cut */
 .oh-scene.has-me .oh-shot { margin-right: calc(-1 * var(--oh-gap) - 16px); }
 .oh-wrap:has(.has-me) > .oh-card { position: relative; z-index: 3; align-self: end; margin-bottom: calc(44px + (var(--oh-sh, 560px) - 44px) * 0.08 - 22px); }
-.oh-wrap:has(.has-me) { --oh-sh: clamp(480px, 66vh, 640px); }
+/* copy stays compact, the photo sits close to it, and the stats card takes the rest of the row */
+.oh-wrap:has(.has-me) { --oh-sh: clamp(480px, 66vh, 640px); grid-template-columns: minmax(300px, clamp(360px, 26vw, 450px)) minmax(300px, 360px) minmax(340px, 1fr); }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .oh-order { font-size: 14px; font-weight: 600; }
@@ -149,6 +150,7 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 @media (max-width: 1099px) {
   .oh-wrap { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); }
   .oh-card { grid-column: 1 / -1; }
+  .oh-wrap:has(.has-me) { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); }
   /* the card sits below here, so the cropped edge runs off the right side of the screen instead */
   .oh-wrap:has(.has-me) > .oh-card { align-self: auto; margin-bottom: 0; }
   .oh-scene.has-me { align-self: center; }
@@ -156,6 +158,7 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 }
 @media (max-width: 760px) {
   .oh-wrap { grid-template-columns: minmax(0, 1fr); padding: 92px 20px 40px; gap: 24px; min-height: 0; }
+  .oh-wrap:has(.has-me) { grid-template-columns: minmax(0, 1fr); }
   .oh-h1 { font-size: clamp(48px, 14vw, 64px); }
   .oh-card { order: 2; }
   .oh-scene { order: 3; height: min(96vw, 400px); margin-top: 60px; }
