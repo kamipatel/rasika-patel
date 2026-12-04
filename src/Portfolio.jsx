@@ -310,7 +310,8 @@ export default function Portfolio({ theme = "dark" }) {
         <section id="about" className="cup-pad" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
-              I build the product, not just the campaign.
+              I build the product,{" "}
+              <span style={{ color: "var(--text-dim)" }}>not just the campaign.</span>
             </h2>
           </Reveal>
           <AboutLabel />
