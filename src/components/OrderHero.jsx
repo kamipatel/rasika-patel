@@ -25,8 +25,8 @@ import CasePreview from "./CasePreview";
 
 const INK = "#17301F";
 /* Rasika's full-body cutout (transparent webp), same height as the cup. Set once the photo is made. */
-const HERO_ME = "/hero-me.webp";
-const HERO_ME_SRCSET = "/hero-me-760.webp 511w, /hero-me.webp 753w";
+const HERO_ME = "/hero-sip.webp";
+const HERO_ME_SRCSET = "/hero-sip-560.webp 560w, /hero-sip.webp 900w";
 const EASE = [0.23, 1, 0.32, 1];
 
 /* The pour: outlined headline fills with matcha from the bottom. */
@@ -83,16 +83,21 @@ const CSS = `
 .oh-ice { position: absolute; width: 34px; height: 30px; border: 2px solid rgba(23,48,31,.35); border-radius: 8px; background: rgba(251,253,244,.35); }
 .oh-drink { position: absolute; z-index: 2; left: 50%; bottom: -44px; transform: translateX(-50%); display: flex; gap: 0.25em; white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: 24px; }
 .oh-drink .text-rotate { display: inline-flex; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
-/* She stands just behind the cup's right side (mock C): the photo sits under
-   the glass, so her big straw slips behind the glass into the drink.
-   The photo is 2:3, so 26% of its width = H * 2/3 * 0.26. */
-.oh-scene { --oh-h: calc(clamp(440px, 58vh, 560px) - 44px); }
-.oh-me-wrap { position: relative; z-index: 0; height: 100%; aspect-ratio: 1024 / 1523; flex: none; margin-left: calc(var(--oh-h) * -0.188); pointer-events: none; }
-.oh-me { display: block; width: 100%; height: 100%; }
-/* The photo's straw runs off the top of the frame; this drawn bend carries it
-   over the rim and down into the cup. Units are the photo's pixels. */
-.oh-bend { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.oh-scene.has-me { justify-content: flex-start; }
+/* She leans in behind the counter and sips from the drawn cup. Her photo had
+   a real glass in front of her; that glass is cut out of the image and the
+   drawn cup stands in exactly the same spot, so it covers the cut. All
+   positions are percentages of the photo (1542 x 2240). */
+.oh-shot { position: relative; height: 100%; aspect-ratio: 1542 / 2240; flex: none; }
+.oh-counter { position: absolute; left: -7%; right: -7%; top: 92%; bottom: 0; background: var(--mx-foam); border: 3px solid var(--mx-ink); border-radius: 10px; z-index: 1; }
+/* a pickup window frames her, so the photo's cropped right edge reads as the window's edge */
+.oh-window { position: absolute; left: 0; right: 0; top: -3.5%; bottom: 8%; border-radius: 26px 26px 0 0; background: var(--mx-lime-soft); z-index: 0; }
+.oh-window.rim { background: none; border: 3px solid var(--mx-ink); border-bottom: 0; z-index: 1; pointer-events: none; }
+.oh-me { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 1; pointer-events: none; clip-path: inset(0 2px 8% 2px); }
+.oh-shot .oh-glass-wrap { position: absolute; left: 0; top: 43.7%; width: 53.05%; height: auto; bottom: 0; z-index: 2; }
+/* opaque here: the same color the see-through glass makes over the hero, so nothing behind it shows */
+.oh-shot .oh-glass { background: color-mix(in srgb, var(--mx-foam) 55%, var(--mx-lime)); border-radius: 6px 6px 40px 40px; }
+.oh-shot .oh-drink { left: 26.5%; }
+.oh-scene.has-me { justify-content: center; height: clamp(480px, 66vh, 640px); }
 .oh-card { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--mx-leaf); padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
 .oh-card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .oh-order { font-size: 14px; font-weight: 600; }
@@ -145,9 +150,10 @@ const CSS = `
   .oh-h1 { font-size: clamp(48px, 14vw, 64px); }
   .oh-card { order: 2; }
   .oh-scene { order: 3; height: min(96vw, 400px); margin-top: 60px; }
-  .oh-glass-wrap { width: min(42vw, 170px); }
+  .oh-scene.has-me { height: min(112vw, 470px); margin-top: 28px; }
+  .oh-scene:not(.has-me) .oh-glass-wrap { width: min(42vw, 170px); }
   .oh-scene { --oh-h: calc(min(96vw, 400px) - 44px); }
-  .oh-scene.has-me { justify-content: center; }
+  .oh-scene.has-me { justify-content: center; height: clamp(480px, 66vh, 640px); }
 }
 `;
 
@@ -225,44 +231,43 @@ export default function OrderHero({ onPearl }) {
         </div>
 
         <div className={`oh-scene oh-enter${HERO_ME ? " has-me" : ""}`} style={enter(0.12)}>
-          <div className="oh-glass-wrap" aria-hidden="true">
-            {!HERO_ME && <div className="oh-straw" />}
-            <div className="oh-glass">
-              <div className="oh-matcha" style={{ background: cur.fill, transform: `scaleY(${level})` }} />
-              <div className="oh-milk" />
-              <span className="oh-ice" style={{ left: "18%", top: "22%" }} />
-              <span className="oh-ice" style={{ left: "52%", top: "30%", transform: "rotate(14deg)" }} />
-              <span className="oh-ice" style={{ left: "30%", top: "44%", transform: "rotate(-10deg)" }} />
-            </div>
-            <div className="oh-drink">
-              <RotatingText
-                ref={rotRef}
-                texts={HERO_MENU.map((m) => m.drink.replace(/^an? /, "").replace(/^./, (c) => c.toUpperCase()))}
-                auto={false}
-                splitBy="words"
-                effect="slide"
-                transition={{ type: "spring", damping: 30, stiffness: 400 }}
-              />
-            </div>
-          </div>
-          {HERO_ME && (
-            <div className="oh-me-wrap">
-              
-              <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 240px, 350px" width="753" height="1120" alt="Rasika in a cream blouse and olive slacks, sipping the matcha through a big straw" />
-              <svg className="oh-bend" viewBox="0 0 1024 1523" preserveAspectRatio="none" aria-hidden="true">
-                {/* Bendy straw drawn over the top of her photo straw (above her fingers): a short neck,
-                    a ribbed elbow, then the long leg down into the cup. */}
-                <path d="M456.3 73.4 L419 -92.4" fill="none" stroke="#5E8434" strokeWidth="28" strokeLinecap="butt" />
-                <path d="M419 -92.4 A46 46 0 0 0 338.8 -111.9 L-300 652" fill="none" stroke="#5E8434" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M456.3 73.4 L419 -92.4" fill="none" stroke="#759F41" strokeWidth="22" strokeLinecap="butt" />
-                <path d="M419 -92.4 A46 46 0 0 0 338.8 -111.9 L-300 652" fill="none" stroke="#759F41" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M424.7 -67.1 L419 -92.4 A46 46 0 0 0 338.8 -111.9 L322.1 -91.9" fill="none" stroke="#5E8434" strokeWidth="32" strokeLinecap="butt" />
-                <path d="M424.7 -67.1 L419 -92.4 A46 46 0 0 0 338.8 -111.9 L322.1 -91.9" fill="none" stroke="#86AE50" strokeWidth="27" strokeLinecap="butt" />
-                <path d="M424.7 -67.1 L419 -92.4 A46 46 0 0 0 338.8 -111.9 L322.1 -91.9" fill="none" stroke="#5E8434" strokeWidth="27" strokeLinecap="butt" strokeDasharray="3 6" />
-                <path d="M448.5 75.2 L416.9 -65.3 M315.9 -97 L-280.5 616.2" fill="none" stroke="#B5D284" strokeWidth="4" strokeLinecap="round" strokeOpacity=".75" />
-              </svg>
-            </div>
-          )}
+          {(() => {
+            const cup = (
+              <div className="oh-glass-wrap" aria-hidden="true">
+                {!HERO_ME && <div className="oh-straw" />}
+                <div className="oh-glass">
+                  <div className="oh-matcha" style={{ background: cur.fill, transform: `scaleY(${level})` }} />
+                  <div className="oh-milk" />
+                  <span className="oh-ice" style={{ left: "18%", top: "22%" }} />
+                  <span className="oh-ice" style={{ left: "52%", top: "30%", transform: "rotate(14deg)" }} />
+                  <span className="oh-ice" style={{ left: "30%", top: "44%", transform: "rotate(-10deg)" }} />
+                </div>
+              </div>
+            );
+            const drink = (
+              <div className="oh-drink" aria-hidden="true">
+                <RotatingText
+                  ref={rotRef}
+                  texts={HERO_MENU.map((m) => m.drink.replace(/^an? /, "").replace(/^./, (c) => c.toUpperCase()))}
+                  auto={false}
+                  splitBy="words"
+                  effect="slide"
+                  transition={{ type: "spring", damping: 30, stiffness: 400 }}
+                />
+              </div>
+            );
+            if (!HERO_ME) return <div style={{ position: "relative", height: "100%" }}>{cup}{drink}</div>;
+            return (
+              <div className="oh-shot">
+                <div className="oh-window" aria-hidden="true" />
+                <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 250px, 360px" width="900" height="1307" alt="Rasika in a black blazer, leaning in and sipping the matcha through a straw, looking at the camera" />
+                <div className="oh-window rim" aria-hidden="true" />
+                <div className="oh-counter" aria-hidden="true" />
+                {cup}
+                {drink}
+              </div>
+            );
+          })()}
         </div>
 
         <div className="oh-card oh-enter" style={enter(0.38)}>
