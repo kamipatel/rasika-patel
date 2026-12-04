@@ -1,10 +1,16 @@
 import { useState, useRef, useLayoutEffect } from "react";
 import { Link } from "react-router-dom";
+import Mockup from "./Mockup";
 
 const TABS = [
   {
     id: "marketing",
     label: "Marketing",
+    proof: [
+      { to: "/projects/harkey", img: "/projects/harkey/card.webp", big: "Now", label: "Social for the Harkey Institute" },
+      { to: "/work/servicenow", mock: "servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model" },
+      { to: "/projects/texas-momentum", img: "/projects/texas-momentum/card.webp", big: "150K+", label: "organic views for Texas Momentum" },
+    ],
     body: (
       <>
         I run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, my Texas Momentum content hit 150K+ organic views.
@@ -14,6 +20,11 @@ const TABS = [
   {
     id: "product",
     label: "Product",
+    proof: [
+      { to: "/work/xplore", img: "/projects/xplore-austin/screens/app-home.jpg", top: true, big: "700+", label: "downloads on the App Store" },
+      { to: "/work/xplore", img: "/projects/xplore-austin/screens/app-list.jpg", top: true, big: "100K+", label: "views on one post" },
+      { to: "/work/xplore", img: "/projects/xplore-austin/screens/app-map.jpg", top: true, big: "$0", label: "spent on ads" },
+    ],
     body: (
       <>
         I took <Link to="/work/xplore" className="about-link">Xplore Austin</Link> from a SELL Fellowship idea to the App Store, solo, with Claude Code. I let the numbers in PostHog make the calls.
@@ -23,6 +34,11 @@ const TABS = [
   {
     id: "off",
     label: "Off the clock",
+    proof: [
+      { to: "/work/xplore", img: "/projects/xplore-austin/carousel/matcha-1.webp", big: "Matcha", label: "I ranked the best spots in Austin" },
+      { to: "/work/xplore", img: "/projects/xplore-austin/carousel/matcha-2.webp", big: "#1", label: "Matchara, my top pick" },
+      { to: "/work/xplore", img: "/projects/xplore-austin/carousel/popups-1.webp", big: "Pop-ups", label: "what's on near campus" },
+    ],
     body: (
       <>
         When I'm not in Figma, I'm making playlists, trying food around Austin, or hunting for the best matcha in the city. Always happy to share my recs.
@@ -47,13 +63,31 @@ const CSS = `
 .about-chip:active { transform: scale(0.97); }
 .about-chip:focus-visible, .about-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .about-body { font-family: var(--body); font-size: clamp(18px, 2vw, 21px); line-height: 1.6; max-width: 58ch; color: var(--text-light); margin: 0; animation: aboutIn 200ms cubic-bezier(0.23,1,0.32,1); }
+.about-proof { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; animation: aboutIn 240ms cubic-bezier(0.23,1,0.32,1); }
+.about-tile { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--text-light); background: var(--foam); border: 1.5px solid var(--text-light); border-radius: 20px; overflow: hidden; box-shadow: 4px 4px 0 var(--accent); transition: transform 160ms cubic-bezier(0.23,1,0.32,1), box-shadow 160ms cubic-bezier(0.23,1,0.32,1); -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { .about-tile:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--accent); } }
+.about-tile:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
+.about-tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.about-shot { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--mx-lime-soft); border-bottom: 1.5px solid var(--text-light); }
+.about-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-shot img.top { object-position: 50% 0; }
+.about-shot .mk { height: 100%; }
+.about-shot .mk-search, .about-shot .mk-fan { transform: scale(.8); }
+.about-cap { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 14px; }
+.about-big { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.3vw, 30px); line-height: 1; letter-spacing: -0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.about-lab { font-family: var(--body); font-size: 15px; line-height: 1.35; color: var(--text-mid); }
 .about-link { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 @keyframes aboutIn { from { opacity: 0; filter: blur(2px); transform: translateY(4px); } to { opacity: 1; filter: blur(0); transform: none; } }
 @media (max-width: 820px) {
   .about-wrap { gap: 28px; } .about-label, .about-copy { grid-column: 1 / -1; } .about-label { padding: 20px; }
+  .about-proof { grid-template-columns: minmax(0, 1fr); }
+  .about-tile { flex-direction: row; align-items: stretch; }
+  .about-shot { position: relative; flex: none; width: 38%; aspect-ratio: auto; min-height: 96px; border-bottom: 0; border-right: 1.5px solid var(--text-light); }
+  .about-shot img { position: absolute; inset: 0; }
+  .about-cap { justify-content: center; }
   .about-chips { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .about-chip { scroll-snap-align: start; flex: none; }
 }
-@media (prefers-reduced-motion: reduce) { .about-body { animation: aboutFade 120ms linear; } .about-chip, .about-ind { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .about-body, .about-proof { animation: aboutFade 120ms linear; } .about-chip, .about-ind, .about-tile { transition: none; } .about-tile:hover, .about-tile:active { transform: none; } }
 @keyframes aboutFade { from { opacity: 0; } to { opacity: 1; } }
 `;
 
@@ -87,6 +121,23 @@ export default function AboutLabel() {
           ))}
         </div>
         <p className="about-body" key={tab} aria-live="polite">{current.body}</p>
+        <ul className="about-proof" key={`proof-${tab}`} role="list">
+          {current.proof.map((p) => (
+            <li key={p.label}>
+              <Link to={p.to} className="about-tile">
+                <span className="about-shot">
+                  {p.img
+                    ? <img src={p.img} alt="" className={p.top ? "top" : undefined} loading="lazy" decoding="async" />
+                    : <Mockup slug={p.mock} decorative />}
+                </span>
+                <span className="about-cap">
+                  <span className="about-big">{p.big}</span>
+                  <span className="about-lab">{p.label}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
