@@ -41,3 +41,44 @@
   --mx-notch: 22px;           /* ticket notch diameter */
   --mx-curve-h: 44px;         /* height of the curved section edges */
 }
+
+/*
+ * Dark mode, switched on by the pour scroll (html.poured). The same tokens,
+ * darker: every section background is the same night green (#14201A), ink
+ * becomes cream, hard shadows go lime.
+ */
+html.poured, .pour-dark {
+  --mx-ink: #EEF2DE;
+  --mx-lime: #14201A;
+  --mx-lime-soft: #26392C;
+  --mx-oat: #14201A;
+  --mx-foam: #1E2F25;
+  --mx-milk: #14201A;
+  --mx-leaf: #7FA34A;
+  --mx-leaf-deep: #B7D46F;
+  color-scheme: dark;
+}
+html.poured [data-theme="light"], .pour-dark [data-theme="light"] {
+  --bg: #14201A;
+  --foam: #1D2E24;
+  --card: rgba(238,242,222, 0.04);
+  --border: rgba(238,242,222, 0.08);
+  --accent: #B7D46F;
+  --accent-dim: rgba(183,212,111, 0.35);
+  --accent-bg: rgba(183,212,111, 0.1);
+  --accent-glow: rgba(183,212,111, 0.25);
+  --secondary: #8FB36B;
+  --hl-ai: #C9E4A0;
+  --hl-product: #E6D9AE;
+  --text-light: rgba(238,242,222, 0.92);
+  --text-mid: rgba(238,242,222, 0.7);
+  --text-dim: rgba(238,242,222, 0.58);
+  --text-faint: rgba(238,242,222, 0.06);
+  --surface-hover: rgba(238,242,222, 0.05);
+}
+/* the few places that hardcode a light surface or dark text */
+html.poured .oh-case, .pour-dark .oh-case { background: var(--mx-lime-soft); }
+html.poured .pk-send { color: #17301F; }
+/* While the pour flips the theme nothing may fade: a 300ms color fade here
+   shows up as a flash of the old light page. */
+html.pour-switch *, html.pour-switch *::before, html.pour-switch *::after { transition: none !important; }

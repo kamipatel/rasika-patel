@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import LiquidGlass from "./LiquidGlass";
+import useLowPower from "@/lib/useLowPower";
 
 /** Hash links scroll within the home page; everything else is a router route. */
 const isRouteLink = (url) => !url.includes("#");
@@ -13,6 +15,7 @@ const MotionLink = motion(Link);
 export function NavBar({ items, className, activeTab, onTabChange }) {
   const [isMobile, setIsMobile] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const lowPower = useLowPower();
 
   useEffect(() => {
     const handleResize = () => {
@@ -34,14 +37,15 @@ export function NavBar({ items, className, activeTab, onTabChange }) {
           className
         )}
       >
-        {/* Desktop / Tablet Nav */}
-        <div className="hidden md:flex items-center relative w-full bg-[#FBFDF4]/95 border-b border-[#17301F]/15 backdrop-blur-2xl py-4 px-12">
+        {/* Desktop / Tablet Nav: a floating Liquid Glass capsule */}
+        <div className="lgn-wrap">
+        <nav aria-label="Main" className="lg-nav">
+          <LiquidGlass still={lowPower} />
           {/* Logo */}
-          <Link to="/#hero" className="absolute left-12 top-1/2 -translate-y-1/2 z-10 text-[var(--accent)] font-black text-xl tracking-tight px-3 py-2">
-            RP<span className="text-[var(--text-mid)]">.</span>
+          <Link to="/#hero" className="lgn-logo">
+            RP<span className="opacity-60">.</span>
           </Link>
           {/* Nav links */}
-          <div className="w-full flex items-center justify-center gap-6">
           {items.map((item) => {
             const isActive = activeTab === item.name;
             const Tag = isRouteLink(item.url) ? Link : "a";
@@ -53,37 +57,33 @@ export function NavBar({ items, className, activeTab, onTabChange }) {
                 key={item.name}
                 {...linkProps}
                 onClick={() => onTabChange?.(item.name)}
-                className={cn(
-                  "relative cursor-pointer text-[16px] font-bold px-7 py-3.5 rounded-full transition-colors duration-200",
-                  "text-[var(--text-mid)] hover:text-[var(--text-light)]",
-                  isActive && "text-[var(--accent)]"
-                )}
+                aria-current={isActive ? "page" : undefined}
+                className={cn("lgn-link", isActive && "is-active")}
               >
-                <span className="relative z-10">{item.name}</span>
+                <span className="lgn-label">{item.name}</span>
                 {isActive && (
                   <motion.div
                     layoutId="lamp"
-                    className="absolute inset-0 w-full bg-[var(--accent)]/10 rounded-full z-0"
+                    className="lgn-lamp"
                     initial={false}
                     transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                  >
-                    <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-8 h-1 bg-[var(--accent)] rounded-t-full shadow-[0_0_15px_var(--accent)]" />
-                  </motion.div>
+                  />
                 )}
               </Tag>
             );
           })}
-          </div>
+        </nav>
         </div>
 
         {/* Mobile Hamburger Trigger */}
         <div className="md:hidden flex justify-end">
           <button
             onClick={toggleMenu}
-            className="p-4 rounded-full bg-[#FBFDF4] border border-[#17301F]/25 backdrop-blur-xl text-[var(--accent)] shadow-2xl active:scale-95 transition-transform"
+            className="lgn-burger"
             aria-label="Toggle Menu"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            <LiquidGlass still={lowPower} strength={28} />
+            <span className="lgn-label" style={{ display: "block" }}>{isOpen ? <X size={24} /> : <Menu size={24} />}</span>
           </button>
         </div>
       </div>
