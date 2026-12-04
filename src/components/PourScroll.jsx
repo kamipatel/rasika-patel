@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /*
  * Pour scroll: in the first stretch of scrolling a matcha surface rises up the
- * screen. Everything below the surface is the dark page, everything above it
+ * screen. The matcha is one flat color (two wave shapes, same green). Everything below the surface is the dark page, everything above it
  * is still light, and nothing is ever covered: text changes color as the
  * liquid reaches it.
  *
@@ -21,6 +21,7 @@ import { useEffect, useRef } from "react";
  */
 
 const WAVE_H = 44;
+const MATCHA = "#4A6B2F"; // one flat matcha green, the same as the cup in the hero
 const RISE = 0.5; // screens of scrolling for the surface to reach the top
 
 const wave = (fill, crest) => {
@@ -36,8 +37,6 @@ const CSS = `
 .pour-wave { position: absolute; left: 0; bottom: 0; width: calc(100% + 600px); height: 100%; background-repeat: repeat-x; background-size: 600px 100%; will-change: transform; }
 .pour-wave.back { animation: pour-drift 13s linear infinite reverse; }
 .pour-wave.front { animation: pour-drift 8s linear infinite; }
-/* the lit top of the liquid: fades out so what is under it stays readable */
-.pour-glow { position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(to bottom, rgba(125,165,70,0.5), rgba(125,165,70,0.14) 45%, rgba(125,165,70,0)); }
 @keyframes pour-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-600px, 0, 0); } }
 .pour-clone { position: absolute; inset: 0; z-index: 30; overflow: hidden; pointer-events: none; will-change: transform; }
 .pour-clone-in { position: absolute; inset: 0; will-change: transform; }
@@ -163,10 +162,9 @@ export default function PourScroll({ still = false }) {
     <div className="pour" ref={rootRef} aria-hidden="true" style={{ visibility: "hidden" }}>
       <style>{CSS}</style>
       <div className="pour-waves" ref={wavesRef}>
-        <div className="pour-wave back" style={{ backgroundImage: wave("rgba(157,191,99,0.4)") }} />
-        <div className="pour-wave front" style={{ backgroundImage: wave("rgba(111,148,64,0.6)", "#EEF2DE") }} />
+        <div className="pour-wave back" style={{ backgroundImage: wave(MATCHA) }} />
+        <div className="pour-wave front" style={{ backgroundImage: wave(MATCHA) }} />
       </div>
-      <div className="pour-glow" />
     </div>
   );
 }
