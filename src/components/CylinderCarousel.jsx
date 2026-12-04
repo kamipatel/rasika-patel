@@ -2,17 +2,17 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /*
- * Cards on the inside of a big cylinder. The middle card faces you and the
- * ones at the edges swing round, like a curved wall. Drag it, swipe it, use a
+ * Cards on the outside of a big cylinder. The middle card faces you and the
+ * ones at the edges bend back and away, like a drum. Drag it, swipe it, use a
  * trackpad sideways, the arrow keys or the two buttons. Tab moves card to
  * card and the wall turns to follow focus. Until you touch it, it also turns
  * a little as the page scrolls past.
  *
  * Only one transform changes per frame (the ring), so it stays on the
- * compositor. Set CURVE to -1 for the opposite bend (a drum seen from outside).
+ * compositor. CURVE is -1 (edges bend away). Set it to 1 for the opposite bend.
  */
 
-const CURVE = 1;
+const CURVE = -1;
 const GAP = 28;
 
 const CSS = `
