@@ -121,7 +121,7 @@ export default function PourScroll({ still = false }) {
 
       root.style.transform = `translate3d(0, ${line.toFixed(1)}px, 0)`;
       root.style.visibility = active ? "visible" : "hidden";
-      waves.style.transform = `translate3d(0, -100%, 0) scale3d(1, ${(1 + slosh * 0.7).toFixed(3)}, 1)`;
+      waves.style.transform = `scale3d(1, ${(1 + slosh * 0.7).toFixed(3)}, 1)`;
       html.classList.toggle("poured", rise >= 1);
 
       if (active) {
@@ -162,7 +162,7 @@ export default function PourScroll({ still = false }) {
   return (
     <div className="pour" ref={rootRef} aria-hidden="true" style={{ visibility: "hidden" }}>
       <style>{CSS}</style>
-      <div className="pour-waves" ref={wavesRef} style={{ transform: "translate3d(0, -100%, 0)" }}>
+      <div className="pour-waves" ref={wavesRef}>
         <div className="pour-wave back" style={{ backgroundImage: wave("rgba(157,191,99,0.4)") }} />
         <div className="pour-wave front" style={{ backgroundImage: wave("rgba(111,148,64,0.6)", "#EEF2DE") }} />
       </div>
