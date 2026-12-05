@@ -413,7 +413,7 @@ export default function ResumePage() {
         </div>
 
         {/* ─── Skills ─── */}
-        <SectionHead title="Tools" reduced={reduced} />
+        <div id="tools" style={{ scrollMarginTop: 96 }}><SectionHead title="Tools" reduced={reduced} /></div>
         <div style={{ marginTop: "24px", borderTop: "1px solid var(--border)" }}>
           {skillGroups.map((group) => (
             <div

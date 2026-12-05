@@ -352,7 +352,7 @@ export default function Portfolio({ theme = "dark" }) {
               Build your order.
             </h2>
           </Reveal>
-          <SkillsOrder onPearls={setPearls} />
+          <SkillsOrder />
         </section></div>
 
         {/* Contact: the pickup window */}

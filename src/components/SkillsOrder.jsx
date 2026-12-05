@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { skillProof } from "../data/skills";
 import { projects } from "../data/projects";
@@ -56,17 +56,11 @@ const join = (slugs) => slugs.map((slug, i) => (
   </span>
 ));
 
-export default function SkillsOrder({ onPearls }) {
-  const [picked, setPicked] = useState(() => new Set());
-  const [last, setLast] = useState(null);
-  const toggle = (name) => {
-    setPicked((prev) => { const n = new Set(prev); n.has(name) ? n.delete(name) : n.add(name); return n; });
-    setLast(name);
-  };
-  const n = picked.size;
-  // every tap drops a pearl into the one cup pinned beside the page
-  useEffect(() => { onPearls?.(n); }, [n, onPearls]);
-  const where = last ? skillProof[last] : null;
+export default function SkillsOrder() {
+  // one skill at a time: tapping another swaps it, tapping the same one clears it
+  const [picked, setPicked] = useState(null);
+  const toggle = (name) => setPicked((prev) => (prev === name ? null : name));
+  const where = picked ? skillProof[picked] : null;
   return (
     <div>
       <style>{CSS}</style>
@@ -77,7 +71,7 @@ export default function SkillsOrder({ onPearls }) {
             <div className="so-group">{g.label}</div>
             <div className="so-pills">
               {g.items.map((it) => (
-                <button key={it} type="button" className="so-pill" aria-pressed={picked.has(it)} onClick={() => toggle(it)}>
+                <button key={it} type="button" className="so-pill" aria-pressed={picked === it} onClick={() => toggle(it)}>
                   {it}{skillProof[it] && <><span className="so-dot" aria-hidden="true" /><span className="sr-only"> (used in real work)</span></>}
                 </button>
               ))}
@@ -85,15 +79,18 @@ export default function SkillsOrder({ onPearls }) {
           </div>
         ))}
         <div aria-live="polite">
-          {last && (
-            <div className="so-slip" key={last}>
+          {picked && (
+            <div className="so-slip" key={picked}>
               <div className="so-slip-top">
-                <span>{n} {n === 1 ? "item" : "items"} in your order · {n} {n === 1 ? "pearl" : "pearls"} in the cup</span>
-                <button type="button" className="so-clear" onClick={() => { setPicked(new Set()); setLast(null); }}>Clear</button>
+                <span>Your order</span>
+                <button type="button" className="so-clear" onClick={() => setPicked(null)}>Clear</button>
               </div>
-              <div className="so-slip-item">1 x {last}</div>
+              <div className="so-slip-item">1 x {picked}</div>
+              {/* every skill leads somewhere: its projects, or the resume where it is listed */}
               <p className="so-slip-where" style={{ margin: "8px 0 0" }}>
-                {where ? <>Used at {join(where)}.</> : <>Not on a project page yet. Ask me about it.</>}
+                {where
+                  ? <>Used at {join(where)}.</>
+                  : <>On my resume, under <Link to="/resume#tools">Tools</Link>.</>}
               </p>
             </div>
           )}
