@@ -158,7 +158,7 @@ export default function ResumePage() {
             marginBottom: "14px",
           }}
         >
-          AI expert, Claude focus · Austin, TX
+          Marketing junior at UT Austin · Austin, TX
         </div>
 
         <p

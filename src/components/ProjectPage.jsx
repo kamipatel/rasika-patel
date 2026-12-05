@@ -1,3 +1,4 @@
+import { caseFacts } from "../data/caseFacts";
 import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -420,6 +421,45 @@ function TexasConvergentParts({ isMobile }) {
   );
 }
 
+/* A titled image group. Long groups show the first four and open on request,
+   so a page with many designs stays easy to scan. */
+const SECTION_PEEK = 4;
+function GallerySection({ section, idx }) {
+  const [open, setOpen] = useState(false);
+  const long = section.images.length > SECTION_PEEK + 1;
+  const shown = long && !open ? section.images.slice(0, SECTION_PEEK) : section.images;
+  const cards = section.title === "Business Cards";
+  return (
+    <div style={{ marginBottom: "48px" }}>
+      <SectionHeading index={idx}>{section.title}</SectionHeading>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: cards ? "repeat(2, 1fr)" : "repeat(auto-fill, minmax(min(100%, 250px), 1fr))",
+          gap: "16px",
+          maxWidth: cards ? "600px" : "none",
+        }}
+      >
+        {shown.map((src, i) => (
+          <div key={src} style={{ borderRadius: "16px", overflow: "hidden", border: "1px solid var(--border)", background: "var(--card-bg)" }}>
+            <img src={src} alt={`${section.title} image ${i + 1}`} loading="lazy" style={{ width: "100%", height: "auto", display: "block" }} />
+          </div>
+        ))}
+      </div>
+      {long && (
+        <button
+          type="button"
+          className="clickable gs-more"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? "Show fewer" : `Show all ${section.images.length}`}
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function ProjectPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -550,7 +590,7 @@ export default function ProjectPage() {
         <CaseSplit slug={project.slug} />
 
         {/* Impact stat */}
-        {project.impact && (
+        {project.impact && !caseFacts[project.slug]?.impact?.length && (
           <div
             style={{
               background: "var(--card)",
@@ -985,42 +1025,7 @@ export default function ProjectPage() {
         {projectImages[slug]?.sections?.length > 0 && (
           <div style={{ marginTop: "80px" }}>
             {projectImages[slug].sections.map((section, idx) => (
-              <div key={section.title} style={{ marginBottom: "48px" }}>
-                <SectionHeading index={idx}>{section.title}</SectionHeading>
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: section.title === "Business Cards"
-                      ? "repeat(2, 1fr)"
-                      : "repeat(auto-fill, minmax(min(100%, 250px), 1fr))",
-                    gap: "16px",
-                    maxWidth: section.title === "Business Cards" ? "600px" : "none",
-                  }}
-                >
-                  {section.images.map((src, i) => (
-                    <div
-
-                      key={src}
-                      style={{
-                        borderRadius: "16px",
-                        overflow: "hidden",
-                        border: "1px solid var(--border)",
-                        background: "var(--card-bg)",
-                      }}
-                    >
-                      <img
-                        src={src}
-                        alt={`${section.title} image ${i + 1}`}
-                        style={{
-                          width: "100%",
-                          height: "auto",
-                          display: "block",
-                        }}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <GallerySection key={section.title} section={section} idx={idx} />
             ))}
           </div>
         )}

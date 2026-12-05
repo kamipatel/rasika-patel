@@ -10,9 +10,9 @@ export const HERO_MENU = [
   {
     id: "marketing", label: "Marketing", drink: "a marketing latte", fill: "#4A6B2F", level: 0.82,
     cta: { label: "Read the ServiceNow case study", to: "/work/servicenow" },
-    quick: [{ big: "100K+ views", small: "on one post, with $0 in ads." }],
+    quick: [{ big: "300K+ organic views", small: "on Xplore's Instagram, with $0 in ads." }],
     full: [
-      { big: "100K+ views", small: "on one matcha ranking post, with $0 in ads." },
+      { big: "300K+ organic views", small: "on Xplore's Instagram with $0 in ads. One post hit 100K+." },
       { big: "Sales up 121%", small: "after I rebranded a farmers market stall." },
       { big: "~10 directors", small: "endorsed the Speakers Bureau model I designed at ServiceNow." },
     ],

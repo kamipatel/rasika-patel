@@ -9,7 +9,7 @@ export const SITE_URL = "https://rasika-patel.vercel.app";
  * existing tags are unchanged.
  */
 export const SITE_DEFAULTS = {
-  title: "Rasika Patel | Portfolio",
+  title: "Rasika Patel | Marketing and product, UT Austin",
   description:
     "Marketing, product, communications, innovation, and AI. BBA Marketing at UT Austin's McCombs School of Business.",
   metaDescription:
