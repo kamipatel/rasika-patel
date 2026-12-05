@@ -580,3 +580,9 @@ html.lenis, html.lenis body { height: auto; }
 .lgn-logo:focus-visible, .lgn-link:focus-visible, .lgn-burger:focus-visible { outline: 3px solid #17301F; outline-offset: 2px; }
 @media (max-width: 920px) { .lgn-link { padding: 12px 15px; } }
 @media (prefers-reduced-motion: reduce) { .lgn-link, .lgn-burger { transition: none; } }
+
+/* project page: open a long image group */
+.gs-more { margin-top: 16px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text-light); font: 600 14px var(--body); cursor: pointer; transition: transform 160ms var(--mx-ease-out), background-color 200ms var(--mx-ease-out); }
+.gs-more:active { transform: scale(0.97); }
+.gs-more:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gs-more { transition: none; } .gs-more:active { transform: none; } }

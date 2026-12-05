@@ -28,6 +28,13 @@ const CSS = `
 .cy-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--mx-leaf); }
 .cy-btn:disabled { opacity: .35; cursor: default; }
 .cy-btn:focus-visible, .cy-stage:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 3px; }
+.cy-index { list-style: none; margin: 0 auto 4px; padding: 0 var(--mx-gutter, 20px); max-width: var(--mx-max, 1200px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px; }
+.cy-chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--mx-ink); background: transparent; color: var(--mx-ink); font: 600 15px var(--body); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 160ms var(--mx-ease-out), color 160ms var(--mx-ease-out), transform 160ms var(--mx-ease-out); }
+.cy-chip[aria-current="true"] { background: var(--mx-ink); color: var(--mx-lime); }
+.cy-chip:active { transform: scale(0.97); }
+.cy-chip:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .cy-chip:not([aria-current]):hover { background: var(--mx-lime-soft); } }
+@media (prefers-reduced-motion: reduce) { .cy-chip { transition: none; } .cy-chip:active { transform: none; } }
 .cy-hint { text-align: center; margin: 10px 0 0; font-family: var(--body); font-size: 14px; color: var(--mx-ink); opacity: .7; }
 `;
 
@@ -210,6 +217,16 @@ export default function CylinderCarousel({ items, renderItem, label = "More work
   return (
     <div className="cy" role="group" aria-roledescription="carousel" aria-label={label}>
       <style>{CSS}</style>
+      {/* every project by name, so the whole set reads at a glance */}
+      <ul className="cy-index" role="list">
+        {items.map((item, i) => (
+          <li key={item.slug ?? i}>
+            <button type="button" className="cy-chip" aria-current={index === i ? "true" : undefined} onClick={() => goTo(i)}>
+              {item.title}
+            </button>
+          </li>
+        ))}
+      </ul>
       <div
         ref={stageRef}
         className="cy-stage"

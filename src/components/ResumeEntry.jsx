@@ -174,7 +174,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
               paddingBottom: "2px",
             }}
           >
-            Read the case study
+            {entry.href ? "Read the case study" : "See the work"}
           </Link>
         )}
       </div>

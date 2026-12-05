@@ -15,6 +15,8 @@ export const skillProof = {
   Figma: ["center-for-integrated-design", "texas-convergent"],
   Canva: ["center-for-integrated-design", "xplore-austin"],
   React: ["foundry"],
+  JavaScript: ["foundry"],
+  "HTML/CSS": ["foundry"],
   Vercel: ["foundry", "xplore-austin"],
   Supabase: ["xplore-austin"],
   PostHog: ["xplore-austin"],
