@@ -47,7 +47,7 @@ const CSS = `
   55%  { clip-path: ${wave(52, Math.PI)}; }
   100% { clip-path: ${wave(-20, Math.PI * 2, 0)}; }
 }
-@keyframes oh-solid { to { color: ${INK}; -webkit-text-stroke-width: 0; } }
+@keyframes oh-solid { to { color: var(--mx-ink); -webkit-text-stroke-width: 0; } }
 @keyframes oh-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .oh { position: relative; z-index: 11; background: var(--mx-lime); color: var(--mx-ink); font-family: var(--body); overflow: hidden; }
 .oh-wrap { box-sizing: border-box; max-width: 1400px; margin: 0 auto; min-height: min(100dvh, 880px); padding: 104px clamp(24px, 4.5vw, 64px) 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 400px) minmax(300px, 340px); gap: clamp(28px, 3vw, 44px); align-items: center; }
@@ -56,7 +56,7 @@ const CSS = `
 .oh-h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(52px, 5.2vw, 80px); line-height: 0.94; letter-spacing: -0.045em; }
 .oh-h1 small { display: block; font-family: var(--body); font-weight: 600; font-size: 20px; letter-spacing: 0; line-height: 1.3; margin-bottom: 14px; }
 .oh-line { position: relative; display: block; }
-.oh-ink { color: ${INK}; }
+.oh-ink { color: var(--mx-ink); }
 .oh-pour { display: none; }
 .oh-sub { margin: 0; font-size: 20px; line-height: 1.4; max-width: 30ch; }
 .oh-label { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
@@ -138,8 +138,8 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 .oh-pill:focus-visible, .oh-size button:focus-visible, .oh-up:focus-visible, .oh-up2:focus-visible, .oh-btn:focus-visible, .oh-links a:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 3px; }
 .oh-enter { animation: oh-in 0.45s var(--mx-ease-out) both; }
 @media (prefers-reduced-motion: no-preference) {
-  .oh-ink { color: transparent; -webkit-text-stroke: 1.5px ${INK}; animation: oh-solid 0s linear var(--solid-at) forwards; }
-  .oh-pour { display: block; position: absolute; inset: 0; color: ${INK}; clip-path: ${wave(118, 0)}; animation: oh-pour 1.15s cubic-bezier(0.77, 0, 0.175, 1) var(--pour-at) forwards; }
+  .oh-ink { color: transparent; -webkit-text-stroke: 1.5px var(--mx-ink); animation: oh-solid 0s linear var(--solid-at) forwards; }
+  .oh-pour { display: block; position: absolute; inset: 0; color: var(--mx-ink); clip-path: ${wave(118, 0)}; animation: oh-pour 1.15s cubic-bezier(0.77, 0, 0.175, 1) var(--pour-at) forwards; }
 }
 @media (prefers-reduced-motion: reduce) {
   .oh-enter { animation: none; }

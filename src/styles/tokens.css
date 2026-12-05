@@ -79,6 +79,9 @@ html.poured [data-theme="light"], .pour-dark [data-theme="light"] {
 /* the few places that hardcode a light surface or dark text */
 html.poured .oh-case, .pour-dark .oh-case { background: var(--mx-lime-soft); }
 html.poured .pk-send { color: #17301F; }
+html.poured .so-slip { background: rgba(238,242,222,0.06); }
+html.poured .so-pill[aria-pressed="true"] { color: #17301F; }
+html.poured .so-pill[aria-pressed="true"] .so-dot { background: #17301F; }
 /* While the pour flips the theme nothing may fade: a 300ms color fade here
    shows up as a flash of the old light page. */
 html.pour-switch *, html.pour-switch *::before, html.pour-switch *::after { transition: none !important; }
