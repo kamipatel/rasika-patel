@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { skillProof } from "../data/skills";
+import { skillProof, skillHow, skillClass } from "../data/skills";
 import { projects } from "../data/projects";
 
 /* Home order: marketing and PM tools first, trimmed for screeners. The full
@@ -89,8 +89,10 @@ export default function SkillsOrder() {
               {/* every skill leads somewhere: its projects, or the resume where it is listed */}
               <p className="so-slip-where" style={{ margin: "8px 0 0" }}>
                 {where
-                  ? <>Used at {join(where)}.</>
-                  : <>On my resume, under <Link to="/resume#tools">Tools</Link>.</>}
+                  ? <>Used at {join(where)}{skillHow[picked] ? ` for ${skillHow[picked]}` : ""}.</>
+                  : skillClass[picked]
+                    ? <>{skillClass[picked]} It's on my <Link to="/resume#tools">resume</Link>.</>
+                    : <>On my resume, under <Link to="/resume#tools">Tools</Link>.</>}
               </p>
             </div>
           )}
