@@ -34,19 +34,19 @@ export const skillProof = {
   "Next.js": ["xplore-austin"],
 };
 
-/* What the tool did there, in her words (Dec 4, 2026). */
+/* A short tag for what the tool did there, in her words (Dec 4, 2026). */
 export const skillHow = {
-  SQL: "the backend, on Supabase",
-  Qualtrics: "surveys",
-  ChatGPT: "image generation",
-  Gemini: "image generation",
-  Perplexity: "deep research",
-  "Next.js": "app development",
+  SQL: "Backend",
+  Qualtrics: "Surveys",
+  ChatGPT: "Image generation",
+  Gemini: "Image generation",
+  Perplexity: "Deep research",
+  "Next.js": "App build",
 };
 
 /* Learned in class, not shipped in a project. Shown without the dot. */
 export const skillClass = {
-  Excel: "Used in my MIS class at UT.",
-  Python: "4 semesters of CS classes taught in Python.",
-  Java: "4 semesters of CS classes taught in Java, in high school.",
+  Excel: { title: "MIS class", tag: "UT Austin" },
+  Python: { title: "CS classes", tag: "4 semesters" },
+  Java: { title: "CS classes", tag: "4 semesters, high school" },
 };
