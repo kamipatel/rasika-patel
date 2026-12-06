@@ -14,8 +14,11 @@
  *   "search"   a drawn search card (consulting work, nothing to screenshot) that
  *              only repeats facts already on the site
  *
- * card: a 16:10 cover made for the small "More on the menu" cards, composed
- * only from the project's own images in /public (scripts kept out of the repo).
+ * card / cover: one cover system for every work card. Three real pieces from
+ * the project, fanned on one flat colour taken from that work, with the
+ * site's ink outline and hard offset shadow. Composed only from the project's
+ * own images in /public (script kept out of the repo). `cover` is the same
+ * thing for the big featured cards.
  *
  * tools: only tools the site's own data names for that project (tags, resume
  * bullets, the Xplore case study). Projects without one show their focus tags.
@@ -30,6 +33,7 @@ export const shots = {
       { src: `${P}/xplore-austin/screens/app-list.jpg`, alt: "Xplore app screen: Every Matcha in Austin, Ranked" },
       { src: `${P}/xplore-austin/screens/app-home.jpg`, alt: "Xplore home screen: what's on near campus today" },
     ],
+    cover: { src: `${P}/xplore-austin/cover.webp`, w: 1280, h: 800 },
     tools: ["Claude Code", "Supabase", "Vercel", "PostHog"],
     result: "700+ App Store downloads",
   },
@@ -44,7 +48,7 @@ export const shots = {
   harkey: {
     kind: "poster",
     images: [{ src: `${P}/harkey/longhorn-market-flyer.png`, alt: "Longhorn Market flyer I designed for the Harkey Institute" }],
-    card: { src: `${P}/harkey/card.webp`, wide: `${P}/harkey/card-wide.webp`, alt: "Stickers I designed for the Harkey Institute" },
+    card: { src: `${P}/harkey/cover.webp`, wide: `${P}/harkey/cover-wide.webp`, alt: "Stickers I designed for the Harkey Institute" },
     tools: ["Claude", "Airtable"],
   },
   foundry: {
@@ -53,29 +57,30 @@ export const shots = {
       { src: `${P}/foundry/mithas.jpg`, alt: "Mithas coffee syrups website", url: "mithas-coffee-syrups.vercel.app" },
       { src: `${P}/foundry/kakenkream.jpg`, alt: "Kake N Kream bakery website", url: "kakenkream.com" },
     ],
+    cover: { src: `${P}/foundry/cover.webp`, w: 1320, h: 600 },
     tools: ["React", "Vercel"],
   },
   "texas-momentum": {
     kind: "poster",
     images: [{ src: `${P}/texas-momentum/recruitment-timeline.png`, alt: "Texas Momentum recruitment timeline post" }],
-    card: { src: `${P}/texas-momentum/card.webp`, alt: "Two Texas Momentum recruiting flyers" },
+    card: { src: `${P}/texas-momentum/cover.webp`, alt: "Two Texas Momentum recruiting flyers" },
   },
   "sell-fellowship": {
     kind: "poster",
     images: [{ src: `${P}/sell-fellowship/001.png`, alt: "SELL Fellowship coffee chat social graphic" }],
-    card: { src: `${P}/sell-fellowship/card.webp`, alt: "SELL Fellowship group photo from a post I made" },
+    card: { src: `${P}/sell-fellowship/cover.webp`, alt: "SELL Fellowship group photo from a post I made" },
   },
   "center-for-integrated-design": {
     kind: "poster",
     square: true,
     images: [{ src: `${P}/center-for-integrated-design/004.png`, alt: "Why CID? social graphic for the Center for Integrated Design" }],
-    card: { src: `${P}/center-for-integrated-design/card.webp`, alt: "Two CID social graphics" },
+    card: { src: `${P}/center-for-integrated-design/cover.webp`, alt: "Two CID social graphics" },
     tools: ["Figma", "Canva"],
   },
   "texas-convergent": {
     kind: "dark",
     images: [{ src: `${P}/herdup/004.png`, alt: "HerdUp app screens: discover orgs, browse by category" }],
-    card: { src: `${P}/herdup/card.webp`, alt: "Three HerdUp app screens" },
+    card: { src: `${P}/herdup/cover.webp`, alt: "Three HerdUp app screens" },
     tools: ["Figma"],
   },
   ama: {
@@ -85,6 +90,6 @@ export const shots = {
   "cultured-carrot": {
     kind: "poster",
     images: [{ src: `${P}/cultured-carrot/001.png`, alt: "The Cultured Carrot product poster" }],
-    card: { src: `${P}/cultured-carrot/card.webp`, alt: "The Cultured Carrot dressings" },
+    card: { src: `${P}/cultured-carrot/cover.webp`, alt: "The Cultured Carrot dressings" },
   },
 };

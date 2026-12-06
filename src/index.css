@@ -586,3 +586,16 @@ html.lenis, html.lenis body { height: auto; }
 .gs-more:active { transform: scale(0.97); }
 .gs-more:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .gs-more { transition: none; } .gs-more:active { transform: none; } }
+
+/* work card covers: one system. Photo covers are composed images; the two
+   drawn ones (ServiceNow, AMA) get the same flat colour and hard shadow, with
+   light-surface colours pinned so dark mode cannot flip them. */
+.mk--cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mk--fan, .mk--search { --mx-ink: #17301F; --mx-foam: #FBFDF4; --mx-lime: #FBFDF4; }
+.mk--fan { background: #8ED2BF; --mx-leaf: #17301F; }
+.mk--fan .mk-fan { padding: 10px 14px; }
+.mk--search { background: #A9C8F5; --mx-leaf: #6F97D6; }
+.mk--search .mk-search { transform: rotate(-3deg); }
+.mk--search .mk-hit { box-shadow: 6px 6px 0 var(--mx-leaf); }
+.mk--search .mk-tag { color: #FBFDF4; }
+.wc-cover .mk--search .mk-search { transform: rotate(-3deg) scale(.78); }

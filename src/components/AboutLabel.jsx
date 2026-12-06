@@ -24,9 +24,9 @@ const TABS = [
         I run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, my Texas Momentum content hit <strong>150K+ organic views</strong>.
       </>
     ),
-    feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/card.webp", big: "150K+", label: "organic views for Texas Momentum", cta: "See the work" },
+    feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "150K+", label: "organic views for Texas Momentum", cta: "See the work" },
     side: [
-      { to: "/projects/harkey", img: "/projects/harkey/card.webp", big: "Now", label: "Social for the Harkey Institute" },
+      { to: "/projects/harkey", img: "/projects/harkey/cover.webp", big: "Now", label: "Social for the Harkey Institute" },
       { to: "/work/servicenow", mock: "servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model" },
     ],
   },
