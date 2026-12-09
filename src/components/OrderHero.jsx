@@ -113,6 +113,10 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 .oh-proofs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .oh-proofs li { border-top: 1.5px dashed rgba(23,48,31,.4); padding-top: 10px; }
 .oh-proofs b { display: block; font-family: var(--display); font-weight: 800; font-size: 23px; line-height: 1.05; }
+.oh-proofs b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.oh-tag { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: 0; padding: 5px 9px; border-radius: 999px; border: 1.5px solid rgb(23 48 31 / 0.55); white-space: nowrap; }
+html.poured .oh-tag, .pour-dark .oh-tag { border-color: rgb(238 242 222 / 0.55); }
+.oh-specials { margin: 0; font: 700 13px/1.2 var(--mono); }
 .oh-proofs span { display: block; font-size: 15px; line-height: 1.4; margin-top: 3px; }
 /* Full cup: the case behind the numbers, one tap from a preview. */
 .oh-case { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border: 2px solid var(--mx-ink); border-radius: 14px; background: #fff; color: var(--mx-ink); font: inherit; cursor: pointer; transition: transform var(--mx-t-hover) var(--mx-ease-out), box-shadow var(--mx-t-hover) var(--mx-ease-out); }
@@ -291,7 +295,8 @@ export default function OrderHero({ onPearl }) {
               <div className="oh-fill" style={{ background: cur.fill, transform: `scaleY(${level})` }} />
             </div>
           </div>
-          {size === "full" && kase && (
+          {size === "full" && cur.specials && <p className="oh-specials">{cur.specials}</p>}
+          {size === "full" && kase && !cur.specials && (
             <button type="button" className="oh-case" aria-haspopup="dialog" onClick={() => setPreview(true)}>
               {kase.media && <img className="oh-case-thumb" src={kase.media.src} alt="" width="44" height="44" loading="lazy" decoding="async" />}
               <span>
@@ -310,13 +315,13 @@ export default function OrderHero({ onPearl }) {
               exit={reduced ? undefined : { opacity: 0, y: -4, transition: { duration: 0.12, ease: EASE } }}
             >
               {proofs.map((p) => (
-                <li key={p.big}><b>{p.big}</b><span>{p.small}</span></li>
+                <li key={p.big}><b>{p.big}{p.tag && <em className="oh-tag">{p.tag}</em>}</b><span>{p.small}</span></li>
               ))}
             </motion.ul>
           </AnimatePresence>
           {size === "full" && kase ? (
             <div className="oh-up2">
-              <button type="button" className="oh-up" aria-haspopup="dialog" onClick={() => { setPreview(true); onPearl?.(); }}>Preview the case</button>
+              <button type="button" className="oh-up" aria-haspopup="dialog" onClick={() => { setPreview(true); onPearl?.(); }}>{cur.previewLabel ?? "Preview the case"}</button>
               <a className="oh-btn" href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
           ) : !ordered ? (

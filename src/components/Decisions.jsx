@@ -2,40 +2,47 @@ import { useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
 /*
- * "The calls I made": five tap-to-flip cards. Front = the number I saw.
+ * "The calls I made": seven tap-to-flip cards, each tagged with its source. Front = the number I saw.
  * Back = what I did about it. Every figure here is already on the site,
- * in the Xplore and ServiceNow case studies, with its source.
+ * in the Xplore and ServiceNow case studies or on the project pages.
  * Each card is a real <button> (aria-pressed), so it works with a tap, a
  * click, Enter or Space. Reduced motion swaps faces with no 3D turn.
  */
 const CARDS = [
   {
-    id: "login",
-    num: "43%",
-    front: "of new people dropped off at the login wall.",
-    back: "So I made Xplore guest-first. Browse freely, sign in only to save or review.",
-    tag: "PostHog",
-  },
-  {
     id: "events",
     num: "6x",
     front: "Events got 6x the taps of weekly specials (28.6% vs 4.7%).",
     back: "So I automated the event supply. 73 events a month by hand became 222 a month with an AI pipeline.",
-    tag: "Claude",
-  },
-  {
-    id: "return",
-    num: "2.5x",
-    front: "as likely to come back if new people open something on day one (20% vs 8%).",
-    back: "So I rebuilt Home to lead with live deals and events starting soon.",
-    tag: "Retention",
+    tag: "Xplore",
   },
   {
     id: "format",
     num: "18x",
     front: "Same matcha ranking, two formats. 6,407 views vs 119,185.",
     back: "The full ranking goes on slide one now. That post hit 100K+ views and 3.7K+ shares, $0 in ads.",
-    tag: "Instagram",
+    tag: "Xplore, Instagram",
+  },
+  {
+    id: "carrot",
+    num: "+121%",
+    front: "sales after my rebrand, with 200+ repeat customers.",
+    back: "I rebranded the packaging, posters and social visuals, and ran the stall at 3 farmers market locations.",
+    tag: "The Cultured Carrot",
+  },
+  {
+    id: "momentum",
+    num: "150K+",
+    front: "organic views on Texas Momentum content.",
+    back: "I led design and marketing for 40+ student interns across two program cycles.",
+    tag: "Texas Momentum",
+  },
+  {
+    id: "return",
+    num: "2.5x",
+    front: "as likely to come back if new people open something on day one (20% vs 8%).",
+    back: "So I rebuilt Home to lead with live deals and events starting soon.",
+    tag: "Xplore",
   },
   {
     id: "servicenow",
@@ -44,12 +51,19 @@ const CARDS = [
     back: "So I moved the Speakers Bureau from open nomination to an application. ~10 directors endorsed it.",
     tag: "ServiceNow",
   },
+  {
+    id: "login",
+    num: "43%",
+    front: "of new people left at the login wall. That was the leak.",
+    back: "So I made Xplore guest-first. Browse freely, sign in only to save or review.",
+    tag: "Xplore, PostHog",
+  },
 ];
 
 const CSS = `
 .dc-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; }
 @media (max-width: 560px) { .dc-grid { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 1100px) { .dc-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .dc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .dc-card { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: 300px; perspective: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dc-card:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 4px; border-radius: 26px; }
 /* Two layers so the two motions never share a curve: .dc-tilt takes the 200ms hover lean, .dc-inner takes the 480ms flip. */

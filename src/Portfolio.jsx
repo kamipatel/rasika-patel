@@ -348,10 +348,17 @@ export default function Portfolio({ theme = "dark" }) {
         <div data-theme="light" data-block="skills" style={{ background: "var(--mx-lime)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
         <section id="skills" className="cup-pad" aria-label="Skills section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
-            <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
+            <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 20px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               Build your order.
             </h2>
           </Reveal>
+          {/* range plus depth in one line: four fields, each tied to a project already on the site */}
+          <p className="sk-range">
+            <span><b>Marketing</b> <Link to="/work/servicenow">ServiceNow</Link></span>
+            <span><b>Product</b> <Link to="/work/xplore">Xplore Austin</Link></span>
+            <span><b>Design</b> <Link to="/projects/center-for-integrated-design">Center for Integrated Design</Link></span>
+            <span><b>AI</b> <Link to="/work/xplore">Xplore, built with Claude Code</Link></span>
+          </p>
           <SkillsOrder />
         </section></div>
 

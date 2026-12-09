@@ -580,3 +580,11 @@ html.lenis, html.lenis body { height: auto; }
 .lgn-logo:focus-visible, .lgn-link:focus-visible, .lgn-burger:focus-visible { outline: 3px solid #17301F; outline-offset: 2px; }
 @media (max-width: 920px) { .lgn-link { padding: 12px 15px; } }
 @media (prefers-reduced-motion: reduce) { .lgn-link, .lgn-burger { transition: none; } }
+
+/* skills: one line of range plus depth above the order panel */
+.sk-range { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 32px; font: 500 17px/1.4 var(--body); color: var(--text-light); }
+.sk-range span { white-space: nowrap; }
+.sk-range b { font-weight: 800; margin-right: 4px; }
+.sk-range a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; border-radius: 4px; }
+.sk-range a:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; }
+@media (max-width: 560px) { .sk-range { flex-direction: column; gap: 6px; } .sk-range span { white-space: normal; } }
