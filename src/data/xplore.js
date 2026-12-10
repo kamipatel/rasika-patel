@@ -248,16 +248,16 @@ export const traction = {
   chart: {
     title: "People who opened Xplore each month, 2026",
     bars: [
-      /* PostHog, unique people per month (Central time), localhost test traffic excluded. Pulled Dec 10 2026. */
-      { label: "Mar", value: 270 },
-      { label: "Apr", value: 171 },
-      { label: "May", value: 85 },
+      /* Same series as her Legacy Grant deck (PostHog, test traffic removed), Dec 10 2026. */
+      { label: "Mar", value: 266 },
+      { label: "Apr", value: 174 },
+      { label: "May", value: 86 },
       { label: "Jun", value: 81 },
       { label: "Jul", value: 70 },
-      { label: "Aug", value: 142 },
-      { label: "Sept", value: 354 },
-      { label: "Oct", value: 219 },
-      { label: "Nov", value: 202 },
+      { label: "Aug", value: 133 },
+      { label: "Sept", value: 326 },
+      { label: "Oct", value: 217 },
+      { label: "Nov", value: 199 },
     ],
     annotations: [
       { at: "Mar", text: "Launch month" },
