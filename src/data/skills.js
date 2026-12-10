@@ -15,6 +15,8 @@ export const skillProof = {
   Figma: ["center-for-integrated-design", "texas-convergent"],
   Canva: ["center-for-integrated-design", "xplore-austin"],
   React: ["foundry"],
+  JavaScript: ["foundry"],
+  "HTML/CSS": ["foundry"],
   Vercel: ["foundry", "xplore-austin"],
   Supabase: ["xplore-austin"],
   PostHog: ["xplore-austin"],
@@ -22,4 +24,29 @@ export const skillProof = {
   Claude: ["xplore-austin", "harkey"],
   "Claude Code": ["xplore-austin"],
   MCP: ["xplore-austin"],
+  SQL: ["xplore-austin"],
+  Qualtrics: ["xplore-austin"],
+  Illustrator: ["center-for-integrated-design"],
+  Photoshop: ["center-for-integrated-design"],
+  ChatGPT: ["xplore-austin"],
+  Gemini: ["xplore-austin"],
+  Perplexity: ["xplore-austin"],
+  "Next.js": ["xplore-austin"],
+};
+
+/* A short tag for what the tool did there, in her words (Dec 4, 2026). */
+export const skillHow = {
+  SQL: "Backend",
+  Qualtrics: "Surveys",
+  ChatGPT: "Image generation",
+  Gemini: "Image generation",
+  Perplexity: "Deep research",
+  "Next.js": "App build",
+};
+
+/* Learned in class, not shipped in a project. Shown without the dot. */
+export const skillClass = {
+  Excel: { title: "MIS class", tag: "UT Austin" },
+  Python: { title: "CS classes", tag: "4 semesters" },
+  Java: { title: "CS classes", tag: "4 semesters, high school" },
 };

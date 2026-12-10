@@ -22,7 +22,7 @@ const FEATURED = [
 /* One line per project in my words. Every number is already on the site. */
 const ROW_COPY = {
   harkey: "Social, the content calendar and Claude analytics workflows.",
-  "texas-momentum": "Design and marketing for 40+ interns. 150K+ views.",
+  "texas-momentum": "Design and marketing for 40+ interns. 100K+ views.",
   "sell-fellowship": "I mentor fellows through build and launch.",
   "center-for-integrated-design": "Event assets in Figma and Canva. Registration up ~35%.",
   "texas-convergent": "UX for two clients. Saved $9,000 per drill test.",
@@ -102,7 +102,13 @@ function FeatureCard({ project, item, eager }) {
   const big = project.slug === "xplore-austin";
   return (
     <Link to={project.href ?? `/projects/${project.slug}`} className="wm-card">
-      <Mockup slug={project.slug} height={big ? 360 : 230} decorative eager={eager} />
+      {shots[project.slug]?.cover ? (
+        <span className="mk mk--cover" style={{ "--mk-h": `${big ? 360 : 230}px` }}>
+          <img src={shots[project.slug].cover.src} alt="" width={shots[project.slug].cover.w} height={shots[project.slug].cover.h} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />
+        </span>
+      ) : (
+        <Mockup slug={project.slug} height={big ? 360 : 230} decorative eager={eager} />
+      )}
       <span className="wm-body">
         <span className="wm-kicker">{item.kicker}<br />{project.timeline}</span>
         <h3 className="wm-title">{project.title}</h3>
@@ -122,10 +128,10 @@ function SmallCard({ project, wide }) {
           wide && card.wide ? (
             <picture>
               <source media="(min-width: 561px)" srcSet={card.wide} />
-              <img src={card.src} alt="" loading="lazy" decoding="async" width="960" height="600" />
+              <img src={card.src} alt="" loading="lazy" decoding="async" width="1280" height="800" />
             </picture>
           ) : (
-            <img src={card.src} alt="" loading="lazy" decoding="async" width="960" height="600" />
+            <img src={card.src} alt="" loading="lazy" decoding="async" width="1280" height="800" />
           )
         ) : (
           <Mockup slug={project.slug} decorative />

@@ -47,6 +47,7 @@ export const servicenowMeta = () => ({
 
 export const archiveMeta = () => ({
   path: "/archive",
+  noindex: true, // kept for reference, not for search results
   title: "Previous versions | Rasika Patel",
   description: truncate(
     "Earlier versions of this portfolio, from its git history, with the date range of each."

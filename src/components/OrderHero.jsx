@@ -65,6 +65,10 @@ const CSS = `
 .oh-pill[aria-pressed="true"] { background: var(--mx-ink); color: var(--mx-lime); }
 .oh-pill:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) { .oh-pill[aria-pressed="false"]:hover { background: var(--mx-lime-soft); } }
+/* marketing and product lead; the other three are a quieter second row */
+.oh-pills::after { content: ""; order: 1; flex-basis: 100%; height: 0; }
+.oh-pill--also { order: 2; font-size: 14px; min-height: 44px; padding: 0 14px; border-width: 1.5px; background: transparent; }
+.oh-nums { display: none; }
 .oh-size { position: relative; display: inline-flex; border: 2px solid var(--mx-ink); border-radius: 999px; padding: 4px; background: var(--mx-foam); }
 .oh-size button { position: relative; z-index: 1; font: 700 15px var(--body); min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--mx-ink); cursor: pointer; transition: color 160ms var(--mx-ease-out); }
 .oh-size button[aria-pressed="true"] { color: var(--mx-lime); }
@@ -113,6 +117,10 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 .oh-proofs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .oh-proofs li { border-top: 1.5px dashed rgba(23,48,31,.4); padding-top: 10px; }
 .oh-proofs b { display: block; font-family: var(--display); font-weight: 800; font-size: 23px; line-height: 1.05; }
+.oh-proofs b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.oh-tag { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: 0; padding: 5px 9px; border-radius: 999px; border: 1.5px solid rgb(23 48 31 / 0.55); white-space: nowrap; }
+html.poured .oh-tag, .pour-dark .oh-tag { border-color: rgb(238 242 222 / 0.55); }
+.oh-specials { margin: 0; font: 700 13px/1.2 var(--mono); }
 .oh-proofs span { display: block; font-size: 15px; line-height: 1.4; margin-top: 3px; }
 /* Full cup: the case behind the numbers, one tap from a preview. */
 .oh-case { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border: 2px solid var(--mx-ink); border-radius: 14px; background: #fff; color: var(--mx-ink); font: inherit; cursor: pointer; transition: transform var(--mx-t-hover) var(--mx-ease-out), box-shadow var(--mx-t-hover) var(--mx-ease-out); }
@@ -166,6 +174,19 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
   .oh-scene.has-me .oh-shot { margin-right: -20px; }
   .oh-scene:not(.has-me) .oh-glass-wrap { width: min(42vw, 170px); }
   .oh-scene { --oh-h: calc(min(96vw, 400px) - 44px); }
+  /* phone: her photo and three numbers sit right under the headline, inside the first screen */
+  .oh-wrap { gap: 18px; }
+  .oh-copy { display: contents; }
+  .oh-h1 { order: 0; }
+  .oh-scene.has-me { order: 1; height: 232px; margin-top: 0; padding-bottom: 0; justify-content: space-between; align-items: flex-end; }
+  .oh-scene.has-me .oh-drink { display: none; }
+  .oh-nums { display: flex; flex-direction: column; justify-content: center; gap: 10px; align-self: center; list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .oh-nums b { display: block; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
+  .oh-nums span { display: block; font-size: 14px; line-height: 1.3; margin-top: 2px; }
+  .oh-sub { order: 2; font-size: 18px; max-width: none; }
+  .oh-copy > div { order: 3; }
+  .oh-copy > .oh-links { display: none; }
+  .oh-card { order: 4; }
   }
 `;
 
@@ -207,17 +228,17 @@ export default function OrderHero({ onPearl }) {
       <div className="oh-wrap">
         <div className="oh-copy">
           <h1 className="oh-h1">
-            <small className="oh-enter" style={enter(0)}>Hi, I’m Rasika Patel.</small>
+            <small className="oh-enter" style={enter(0)}>Hi, I’m Rasika Patel, a marketing junior at UT Austin.</small>
             <PourLine text="What can I" at={0.1} />
             <PourLine text="make you?" at={0.28} />
           </h1>
-          <p className="oh-sub oh-enter" style={enter(0.2)}>I build apps, then I get people to use them. Pick a role and a size.</p>
+          <p className="oh-sub oh-enter" style={enter(0.2)}>I build apps, then I get people to use them. Looking for a summer 2027 internship.</p>
 
           <div className="oh-enter" style={enter(0.26)}>
             <div className="oh-label" id="oh-role-label">Role you're hiring for</div>
             <div className="oh-pills" role="group" aria-labelledby="oh-role-label">
               {HERO_MENU.map((m, i) => (
-                <button key={m.id} type="button" className="oh-pill" aria-pressed={m.id === roleId} onClick={() => pickRole(m.id, i)}>{m.label}</button>
+                <button key={m.id} type="button" className={`oh-pill${i > 1 ? " oh-pill--also" : ""}`} aria-pressed={m.id === roleId} onClick={() => pickRole(m.id, i)}>{m.label}</button>
               ))}
             </div>
           </div>
@@ -270,6 +291,12 @@ export default function OrderHero({ onPearl }) {
             );
             if (!HERO_ME) return <div style={{ position: "relative", height: "100%" }}>{cup}{drink}</div>;
             return (
+              <>
+              <ul className="oh-nums" role="list">
+                <li><b>700+</b><span>App Store downloads</span></li>
+                <li><b>200K+</b><span>organic views</span></li>
+                <li><b>$0</b><span>spent on ads</span></li>
+              </ul>
               <div className="oh-shot">
                 <span className="oh-ground me" aria-hidden="true" />
                 <img className="oh-me" src={HERO_ME} srcSet={HERO_ME_SRCSET} sizes="(max-width: 760px) 250px, 360px" width="900" height="1307" alt="Rasika in a black blazer, leaning in and sipping the matcha through a straw, looking at the camera" />
@@ -277,6 +304,7 @@ export default function OrderHero({ onPearl }) {
                 {cup}
                 {drink}
               </div>
+              </>
             );
           })()}
         </div>
@@ -291,7 +319,8 @@ export default function OrderHero({ onPearl }) {
               <div className="oh-fill" style={{ background: cur.fill, transform: `scaleY(${level})` }} />
             </div>
           </div>
-          {size === "full" && kase && (
+          {size === "full" && cur.specials && <p className="oh-specials">{cur.specials}</p>}
+          {size === "full" && kase && !cur.specials && (
             <button type="button" className="oh-case" aria-haspopup="dialog" onClick={() => setPreview(true)}>
               {kase.media && <img className="oh-case-thumb" src={kase.media.src} alt="" width="44" height="44" loading="lazy" decoding="async" />}
               <span>
@@ -310,13 +339,13 @@ export default function OrderHero({ onPearl }) {
               exit={reduced ? undefined : { opacity: 0, y: -4, transition: { duration: 0.12, ease: EASE } }}
             >
               {proofs.map((p) => (
-                <li key={p.big}><b>{p.big}</b><span>{p.small}</span></li>
+                <li key={p.big}><b>{p.big}{p.tag && <em className="oh-tag">{p.tag}</em>}</b><span>{p.small}</span></li>
               ))}
             </motion.ul>
           </AnimatePresence>
           {size === "full" && kase ? (
             <div className="oh-up2">
-              <button type="button" className="oh-up" aria-haspopup="dialog" onClick={() => { setPreview(true); onPearl?.(); }}>Preview the case</button>
+              <button type="button" className="oh-up" aria-haspopup="dialog" onClick={() => { setPreview(true); onPearl?.(); }}>{cur.previewLabel ?? "Preview the case"}</button>
               <a className="oh-btn" href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
             </div>
           ) : !ordered ? (

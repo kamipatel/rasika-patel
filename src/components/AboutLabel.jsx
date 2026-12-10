@@ -21,13 +21,13 @@ const TABS = [
     label: "Marketing",
     body: (
       <>
-        I run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, my Texas Momentum content hit <strong>150K+ organic views</strong>.
+        I run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, my Texas Momentum content hit <strong>100K+ organic views</strong>.
       </>
     ),
-    feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/card.webp", big: "150K+", label: "organic views for Texas Momentum", cta: "See the work" },
+    feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "100K+", label: "organic views for Texas Momentum", cta: "See the work" },
     side: [
-      { to: "/projects/harkey", img: "/projects/harkey/card.webp", big: "Now", label: "Social for the Harkey Institute" },
-      { to: "/work/servicenow", mock: "servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model" },
+      { to: "/projects/harkey", img: "/projects/harkey/cover.webp", big: "Now", label: "Social for the Harkey Institute" },
+      { to: "/work/servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model at ServiceNow" },
     ],
   },
   {
@@ -223,7 +223,7 @@ export default function AboutLabel() {
           {current.side.map((p) => (
             <li key={p.label}>
               <Link to={p.to} className="about-tile small">
-                <Shot item={p} />
+                {(p.img || p.mock) && <Shot item={p} />}
                 <span className="about-cap">
                   <span className="about-big">{p.big}</span>
                   <span className="about-lab">{p.label}</span>

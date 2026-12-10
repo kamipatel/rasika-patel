@@ -108,7 +108,6 @@ export const caseFacts = {
     ],
     impact: [
       { value: "$9,000", label: "saved per groundwater drill test (Well Water Finders)" },
-      { value: "24K+", label: "UT users on the HerdUp platform" },
     ],
     structure: [
       { label: "Audience", text: "24K+ UT users on HerdUp, and a groundwater startup's clients." },
@@ -144,7 +143,7 @@ export const caseFacts = {
     ],
     impact: [
       { value: "60%", label: "higher event turnout" },
-      { value: "150K+", label: "organic views" },
+      { value: "100K+", label: "organic views" },
       { value: "60+", label: "Build-a-thon participants, with 4 sponsors" },
     ],
   },
@@ -190,7 +189,10 @@ export const caseFacts = {
       "Designed high-fidelity wireframes and the UI in Figma.",
       "Students add their major and interests, then follow orgs and see their events.",
     ],
-    impact: [{ value: "24K+", label: "UT users on the platform" }],
+    structure: [
+      { label: "Audience", text: "UT students looking for orgs. The platform serves 24K+ UT users." },
+      { label: "My role", text: "UX Design Consultant at Texas Convergent, Jan to Dec 2025. Wireframes and UI in Figma." },
+    ],
   },
 
   /* projects.js (desc, impact), resume.js (Well Water Finders bullet) */

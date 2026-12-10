@@ -69,7 +69,7 @@ export const HERO_CASES = {
     to: "/projects/harkey",
     gist: "I run social and the content calendar for McCombs' entrepreneurship institute.",
     nums: [
-      { v: "150K+", l: "organic views, Texas Momentum" },
+      { v: "100K+", l: "organic views, Texas Momentum" },
       { v: "~35%", l: "more CID registrations" },
     ],
     shots: [

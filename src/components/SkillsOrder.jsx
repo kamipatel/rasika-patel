@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { skillProof } from "../data/skills";
+import { skillProof, skillHow, skillClass } from "../data/skills";
 import { projects } from "../data/projects";
+import { shots } from "../data/shots";
+import { ArrowUpRight, GraduationCap } from "lucide-react";
 
 /* Home order: marketing and PM tools first, trimmed for screeners. The full
    list stays on /resume. */
@@ -43,18 +45,57 @@ const CSS = `
 .so-slip-where { margin-top: 8px; font-family: var(--body); font-size: 17px; line-height: 1.5; }
 .so-slip-where a { color: var(--text-light); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .so-slip-where a:hover { text-decoration-thickness: 3px; }
+.so-used-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.so-used { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; max-width: 380px; min-height: 76px; box-sizing: border-box; padding: 8px 14px 8px 8px; border: 2px solid var(--text-light); border-radius: 16px; background: var(--foam); color: var(--text-light); text-decoration: none; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), box-shadow 160ms cubic-bezier(0.23,1,0.32,1); }
+.so-used-pic { flex: none; width: 88px; height: 56px; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--text-light); background: var(--accent-bg, rgba(127,163,74,.18)); display: flex; align-items: center; justify-content: center; }
+.so-used-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.so-used-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+.so-used-txt strong { font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; }
+.so-used-tag { align-self: flex-start; font-family: var(--mono); font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: #fff; }
+html.poured .so-used-tag { color: #14201A; }
+.so-used-go { flex: none; opacity: .7; }
+.so-used:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.so-used:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .so-used:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .so-used { transition: none; } .so-used:hover, .so-used:active { transform: none; } }
 .so-clear { font-family: var(--mono); font-size: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--text-light); background: transparent; color: var(--text-light); cursor: pointer; }
 .so-clear:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 720px) { .so-panel { padding: 22px 18px; border-radius: 24px; } .so-row { grid-template-columns: 1fr; gap: 8px; } .so-group { padding-top: 0; } }
 @media (prefers-reduced-motion: reduce) { .so-pill, .so-slip { transition: none; animation: none; } }
 `;
 
-const join = (slugs) => slugs.map((slug, i) => (
-  <span key={slug}>
-    {i > 0 && (i === slugs.length - 1 ? " and " : ", ")}
-    <Link to={hrefOf(slug)}>{titleOf(slug)}</Link>
-  </span>
-));
+/* Where a skill was used, shown as the project itself: its picture, its
+   name and one short tag. No sentences. */
+const thumbOf = (slug) => slug === "xplore-austin"
+  ? "/projects/xplore-austin/screens/app-home.jpg"
+  : shots[slug]?.card?.src ?? shots[slug]?.images?.[0]?.src ?? null;
+
+function UsedTile({ slug, tag }) {
+  const src = thumbOf(slug);
+  return (
+    <Link to={hrefOf(slug)} className="so-used">
+      <span className="so-used-pic">{src && <img src={src} alt="" loading="lazy" decoding="async" />}</span>
+      <span className="so-used-txt">
+        <strong>{titleOf(slug)}</strong>
+        {tag && <span className="so-used-tag">{tag}</span>}
+      </span>
+      <ArrowUpRight size={18} aria-hidden="true" className="so-used-go" />
+    </Link>
+  );
+}
+
+function ClassTile({ title, tag }) {
+  return (
+    <Link to="/resume#tools" className="so-used">
+      <span className="so-used-pic so-used-pic--class"><GraduationCap size={30} aria-hidden="true" /></span>
+      <span className="so-used-txt">
+        <strong>{title}</strong>
+        <span className="so-used-tag">{tag}</span>
+      </span>
+      <ArrowUpRight size={18} aria-hidden="true" className="so-used-go" />
+    </Link>
+  );
+}
 
 export default function SkillsOrder() {
   // one skill at a time: tapping another swaps it, tapping the same one clears it
@@ -86,12 +127,14 @@ export default function SkillsOrder() {
                 <button type="button" className="so-clear" onClick={() => setPicked(null)}>Clear</button>
               </div>
               <div className="so-slip-item">1 x {picked}</div>
-              {/* every skill leads somewhere: its projects, or the resume where it is listed */}
-              <p className="so-slip-where" style={{ margin: "8px 0 0" }}>
+              {/* every skill leads somewhere: the projects it was used on, or the class */}
+              <div className="so-used-row">
                 {where
-                  ? <>Used at {join(where)}.</>
-                  : <>On my resume, under <Link to="/resume#tools">Tools</Link>.</>}
-              </p>
+                  ? where.map((slug) => <UsedTile key={slug} slug={slug} tag={skillHow[picked]} />)
+                  : skillClass[picked]
+                    ? <ClassTile {...skillClass[picked]} />
+                    : <Link to="/resume#tools" className="so-used"><span className="so-used-txt"><strong>Resume</strong></span><ArrowUpRight size={18} aria-hidden="true" className="so-used-go" /></Link>}
+              </div>
             </div>
           )}
         </div>

@@ -5,16 +5,22 @@
  *   quick: one proof for the "Quick sip" size
  *   full:  up to three proofs for the "Full cup" size
  *   level: how full the mini cup gets (0 to 1)
+ *   tag:   optional brand a proof came from
  */
 export const HERO_MENU = [
   {
     id: "marketing", label: "Marketing", drink: "a marketing latte", fill: "#4A6B2F", level: 0.82,
     cta: { label: "Read the ServiceNow case study", to: "/work/servicenow" },
-    quick: [{ big: "100K+ views", small: "on one post, with $0 in ads." }],
+    /* A mixed card: three wins from three places, so it is headed "Today's
+       Specials", each win carries its brand, and the preview button names
+       the one case it opens. */
+    specials: "Today's Specials",
+    previewLabel: "Preview the ServiceNow case",
+    quick: [{ big: "200K+ organic views", tag: "Xplore", small: "on Instagram, with $0 in ads." }],
     full: [
-      { big: "100K+ views", small: "on one matcha ranking post, with $0 in ads." },
-      { big: "Sales up 121%", small: "after I rebranded a farmers market stall." },
-      { big: "~10 directors", small: "endorsed the Speakers Bureau model I designed at ServiceNow." },
+      { big: "200K+ organic views", tag: "Xplore", small: "on Instagram with $0 in ads. One post hit 100K+." },
+      { big: "Sales up 121%", tag: "The Cultured Carrot", small: "after I rebranded a farmers market stall." },
+      { big: "~10 directors", tag: "ServiceNow", small: "endorsed the Speakers Bureau model I designed at ServiceNow." },
     ],
   },
   {
@@ -33,7 +39,7 @@ export const HERO_MENU = [
     quick: [{ big: "Harkey Institute", small: "Social and the content calendar at McCombs." }],
     full: [
       { big: "Harkey Institute", small: "I run social and the content calendar at McCombs." },
-      { big: "150K+ views", small: "on Texas Momentum content, all organic." },
+      { big: "100K+ views", small: "on Texas Momentum content, all organic." },
       { big: "Registration up ~35%", small: "for CID events, with assets I made in Figma and Canva." },
     ],
   },
@@ -44,7 +50,7 @@ export const HERO_MENU = [
     full: [
       { big: "SELL Fellowship", small: "I mentor fellows through build and launch." },
       { big: "2 client sites", small: "live through Foundry, my web design business." },
-      { big: "$9,000 saved", small: "per drill test, from one clearer UX flow at Texas Convergent." },
+      { big: "$6K+ a month", small: "from an Etsy shop I built and grew with social and SEO." },
     ],
   },
   {

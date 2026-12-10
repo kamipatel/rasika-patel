@@ -579,4 +579,41 @@ html.lenis, html.lenis body { height: auto; }
 .lgn-burger:active { transform: scale(0.95); }
 .lgn-logo:focus-visible, .lgn-link:focus-visible, .lgn-burger:focus-visible { outline: 3px solid #17301F; outline-offset: 2px; }
 @media (max-width: 920px) { .lgn-link { padding: 12px 15px; } }
+/* once the page pours dark, the glass is dark too: light links, light logo.
+   The active pill keeps its lime lamp, so its label stays dark ink. */
+/* the glass turns into a dark surface a step lighter than the page (depth
+   in dark mode comes from lighter surfaces, not shadows) */
+html.poured { --lg-rgb: 38 57 44; }
+html.poured .lgn-logo, html.poured .lgn-burger { color: #EEF2DE; }
+html.poured .lgn-link { color: rgb(238 242 222 / 0.78); }
+html.poured .lgn-link:hover { color: #EEF2DE; }
+html.poured .lgn-link.is-active { color: #17301F; }
+html.poured .lgn-logo:focus-visible, html.poured .lgn-link:focus-visible, html.poured .lgn-burger:focus-visible { outline-color: #EEF2DE; }
 @media (prefers-reduced-motion: reduce) { .lgn-link, .lgn-burger { transition: none; } }
+
+/* project page: open a long image group */
+.gs-more { margin-top: 16px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text-light); font: 600 14px var(--body); cursor: pointer; transition: transform 160ms var(--mx-ease-out), background-color 200ms var(--mx-ease-out); }
+.gs-more:active { transform: scale(0.97); }
+.gs-more:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gs-more { transition: none; } .gs-more:active { transform: none; } }
+
+/* work card covers: one system. Photo covers are composed images; the two
+   drawn ones (ServiceNow, AMA) get the same flat colour and hard shadow, with
+   light-surface colours pinned so dark mode cannot flip them. */
+.mk--cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mk--fan, .mk--search { --mx-ink: #17301F; --mx-foam: #FBFDF4; --mx-lime: #FBFDF4; }
+.mk--fan { background: #8ED2BF; --mx-leaf: #17301F; }
+.mk--fan .mk-fan { padding: 10px 14px; }
+.mk--search { background: #A9C8F5; --mx-leaf: #6F97D6; }
+.mk--search .mk-search { transform: rotate(-3deg); }
+.mk--search .mk-hit { box-shadow: 6px 6px 0 var(--mx-leaf); }
+.mk--search .mk-tag { color: #FBFDF4; }
+.wc-cover .mk--search .mk-search { transform: rotate(-3deg) scale(.78); }
+
+/* skills: one line of range plus depth above the order panel */
+.sk-range { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 32px; font: 500 17px/1.4 var(--body); color: var(--text-light); }
+.sk-range span { white-space: nowrap; }
+.sk-range b { font-weight: 800; margin-right: 4px; }
+.sk-range a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; border-radius: 4px; }
+.sk-range a:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; }
+@media (max-width: 560px) { .sk-range { flex-direction: column; gap: 6px; } .sk-range span { white-space: normal; } }

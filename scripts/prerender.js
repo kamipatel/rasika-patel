@@ -147,6 +147,9 @@ function buildHead(shell, route) {
     `<meta data-rh="true" name="twitter:description" content="${attr(description)}" />`,
     "twitter:description"
   );
+  if (route.noindex) {
+    html = replaceOne(html, /<\/head>/g, `  <meta name="robots" content="noindex" />\n  </head>`, "</head>");
+  }
   return html;
 }
 
@@ -168,7 +171,7 @@ function withStaticBody(html, route) {
 function writeSitemap() {
   const priority = (path) =>
     path === "/" ? "1.0" : path.startsWith("/work/") || path === "/resume" ? "0.9" : "0.8";
-  const body = ALL_ROUTES.map(
+  const body = ALL_ROUTES.filter((r) => !r.noindex).map(
     (r) => `  <url>\n    <loc>${absoluteUrl(r.path)}</loc>\n    <priority>${priority(r.path)}</priority>\n  </url>`
   ).join("\n");
   writeFileSync(
@@ -176,7 +179,7 @@ function writeSitemap() {
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`,
     "utf8"
   );
-  console.log(`  sitemap.xml with ${ALL_ROUTES.length} urls`);
+  console.log(`  sitemap.xml with ${ALL_ROUTES.filter((r) => !r.noindex).length} urls`);
 }
 
 const shell = readFileSync(SHELL, "utf8");
