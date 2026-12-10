@@ -599,3 +599,11 @@ html.lenis, html.lenis body { height: auto; }
 .mk--search .mk-hit { box-shadow: 6px 6px 0 var(--mx-leaf); }
 .mk--search .mk-tag { color: #FBFDF4; }
 .wc-cover .mk--search .mk-search { transform: rotate(-3deg) scale(.78); }
+
+/* skills: one line of range plus depth above the order panel */
+.sk-range { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 32px; font: 500 17px/1.4 var(--body); color: var(--text-light); }
+.sk-range span { white-space: nowrap; }
+.sk-range b { font-weight: 800; margin-right: 4px; }
+.sk-range a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; border-radius: 4px; }
+.sk-range a:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; }
+@media (max-width: 560px) { .sk-range { flex-direction: column; gap: 6px; } .sk-range span { white-space: normal; } }
