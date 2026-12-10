@@ -50,7 +50,7 @@ export const HERO_MENU = [
     full: [
       { big: "SELL Fellowship", small: "I mentor fellows through build and launch." },
       { big: "2 client sites", small: "live through Foundry, my web design business." },
-      { big: "$9,000 saved", small: "per drill test, from one clearer UX flow at Texas Convergent." },
+      { big: "$6K+ a month", small: "from an Etsy shop I built and grew with social and SEO." },
     ],
   },
   {

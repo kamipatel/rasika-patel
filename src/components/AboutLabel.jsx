@@ -27,7 +27,7 @@ const TABS = [
     feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "150K+", label: "organic views for Texas Momentum", cta: "See the work" },
     side: [
       { to: "/projects/harkey", img: "/projects/harkey/cover.webp", big: "Now", label: "Social for the Harkey Institute" },
-      { to: "/work/servicenow", mock: "servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model" },
+      { to: "/work/servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model at ServiceNow" },
     ],
   },
   {
@@ -223,7 +223,7 @@ export default function AboutLabel() {
           {current.side.map((p) => (
             <li key={p.label}>
               <Link to={p.to} className="about-tile small">
-                <Shot item={p} />
+                {(p.img || p.mock) && <Shot item={p} />}
                 <span className="about-cap">
                   <span className="about-big">{p.big}</span>
                   <span className="about-lab">{p.label}</span>

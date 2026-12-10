@@ -9,7 +9,7 @@ import { SITE_DEFAULTS, absoluteUrl } from "../lib/site";
  * Those static tags stay the homepage defaults, which is what non-JS
  * consumers (and the first paint) see.
  */
-export default function Seo({ title, description, metaDescription, path }) {
+export default function Seo({ title, description, metaDescription, path, noindex = false }) {
   const resolvedTitle = title || SITE_DEFAULTS.title;
   const resolvedDescription = description || SITE_DEFAULTS.description;
   const resolvedMeta = metaDescription || resolvedDescription;
@@ -23,6 +23,7 @@ export default function Seo({ title, description, metaDescription, path }) {
       <title>{resolvedTitle}</title>
       <link rel="canonical" href={url} />
       <meta name="description" content={resolvedMeta} />
+      {noindex && <meta name="robots" content="noindex" />}
 
       <meta property="og:title" content={resolvedTitle} />
       <meta property="og:description" content={resolvedDescription} />

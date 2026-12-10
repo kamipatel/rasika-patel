@@ -579,6 +579,16 @@ html.lenis, html.lenis body { height: auto; }
 .lgn-burger:active { transform: scale(0.95); }
 .lgn-logo:focus-visible, .lgn-link:focus-visible, .lgn-burger:focus-visible { outline: 3px solid #17301F; outline-offset: 2px; }
 @media (max-width: 920px) { .lgn-link { padding: 12px 15px; } }
+/* once the page pours dark, the glass is dark too: light links, light logo.
+   The active pill keeps its lime lamp, so its label stays dark ink. */
+/* the glass turns into a dark surface a step lighter than the page (depth
+   in dark mode comes from lighter surfaces, not shadows) */
+html.poured { --lg-rgb: 38 57 44; }
+html.poured .lgn-logo, html.poured .lgn-burger { color: #EEF2DE; }
+html.poured .lgn-link { color: rgb(238 242 222 / 0.78); }
+html.poured .lgn-link:hover { color: #EEF2DE; }
+html.poured .lgn-link.is-active { color: #17301F; }
+html.poured .lgn-logo:focus-visible, html.poured .lgn-link:focus-visible, html.poured .lgn-burger:focus-visible { outline-color: #EEF2DE; }
 @media (prefers-reduced-motion: reduce) { .lgn-link, .lgn-burger { transition: none; } }
 
 /* project page: open a long image group */

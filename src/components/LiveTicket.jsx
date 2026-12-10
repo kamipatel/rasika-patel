@@ -4,11 +4,11 @@ import { useReducedMotion } from "framer-motion";
 /* A thermal order ticket that prints a line as each section is reached. Skim layer for recruiters. */
 const INK = "#17301F";
 const LINES = [
-  { id: "about", qty: "1", item: "Builds the product, not just the campaign", note: "About" },
-  { id: "decisions", qty: "5", item: "Calls backed by data", note: "Tap to flip" },
-  { id: "work", qty: "1", item: "Xplore Austin, founder", note: "700+ downloads" },
-  { id: "skills", qty: "1", item: "Skills, your pick", note: "Build your order" },
-  { id: "contact", qty: "", item: "Total: one summer 2027 internship", note: "Marketing, PM, comms, innovation, AI" },
+  { id: "about", qty: "1", item: "Builds the product, not just the campaign", note: "About", short: "About" },
+  { id: "decisions", qty: "7", item: "Calls backed by data", note: "Tap to flip", short: "The calls" },
+  { id: "work", qty: "1", item: "Xplore Austin, founder", note: "700+ downloads", short: "The menu" },
+  { id: "skills", qty: "1", item: "Skills, your pick", note: "Build your order", short: "Skills" },
+  { id: "contact", qty: "", item: "Total: one summer 2027 internship", note: "Marketing, PM, comms, innovation, AI", short: "Contact" },
 ];
 
 export default function LiveTicket({ isMobile }) {
@@ -38,7 +38,7 @@ export default function LiveTicket({ isMobile }) {
   return (
     <aside className="float-deco" data-open={expanded} aria-label="Order ticket: a running summary of this page" style={{
       position: "fixed", zIndex: 50, right: isMobile ? "auto" : 20, left: isMobile ? 10 : "auto", bottom: isMobile ? 10 : 20,
-      width: isMobile ? "min(250px, calc(100vw - 80px))" : 250, background: "#FBFDF4", color: INK,
+      width: expanded ? (isMobile ? "min(250px, calc(100vw - 80px))" : 250) : "auto", background: "#FBFDF4", color: INK,
       border: `2px solid ${INK}`, borderRadius: 14, boxShadow: `5px 5px 0 ${INK}`, fontFamily: "var(--mono)", fontSize: 12,
     }}>
       <style>{`
@@ -50,7 +50,7 @@ export default function LiveTicket({ isMobile }) {
         style={{ all: "unset", boxSizing: "border-box", width: "100%", minHeight: 44, padding: "8px 14px", display: "flex",
           justifyContent: "space-between", alignItems: "center", cursor: "pointer", fontWeight: 700, fontSize: 12 }}>
         <span>Order #{String(seen).padStart(2, "0")}</span>
-        {!expanded ? <span style={{ fontWeight: 500, marginLeft: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, textAlign: "right" }}>{last.item}</span> : <span>{expanded ? "−" : "+"}</span>}
+        {!expanded ? <span style={{ fontWeight: 500, marginLeft: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, textAlign: "right" }}>{last.short}</span> : <span>{expanded ? "−" : "+"}</span>}
       </button>
       {expanded && (
         <ul style={{ listStyle: "none", margin: 0, padding: "2px 14px 12px", borderTop: `1.5px dashed ${INK}` }}>

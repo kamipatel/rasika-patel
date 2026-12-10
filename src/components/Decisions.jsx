@@ -64,7 +64,7 @@ const CSS = `
 .dc-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; }
 @media (max-width: 560px) { .dc-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1100px) { .dc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.dc-card { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: 300px; perspective: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dc-card { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: 236px; perspective: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dc-card:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 4px; border-radius: 26px; }
 /* Two layers so the two motions never share a curve: .dc-tilt takes the 200ms hover lean, .dc-inner takes the 480ms flip. */
 .dc-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 200ms var(--mx-ease-out); }

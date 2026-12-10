@@ -94,7 +94,7 @@ export default function LiquidGlass({ still = false, radius = 999, strength = 46
         backdropFilter: backdrop, WebkitBackdropFilter: backdrop === "none" ? "none" : refract && map ? backdrop : "blur(14px) saturate(1.7)",
         background: still
           ? "var(--mx-foam)"
-          : `linear-gradient(180deg, rgba(251,253,244,${tint + 0.08}) 0%, rgba(251,253,244,${tint - 0.06}) 55%, rgba(251,253,244,${tint}) 100%)`,
+          : `linear-gradient(180deg in oklch, rgb(var(--lg-rgb, 251 253 244) / ${tint + 0.08}) 0%, rgb(var(--lg-rgb, 251 253 244) / ${tint - 0.06}) 55%, rgb(var(--lg-rgb, 251 253 244) / ${tint}) 100%)`,
         boxShadow: [
           "inset 0 1.5px 0 rgba(255,255,255,0.9)",          // top highlight
           "inset 0 -1.5px 1px rgba(23,48,31,0.10)",         // bottom edge

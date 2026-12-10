@@ -20,7 +20,6 @@ const OUT = path.resolve("proposed/RasikaPatelResume-proposed.pdf");
 const CONTACT = [
   { text: "Austin, TX" },
   { text: "rasikap@utexas.edu", href: "mailto:rasikap@utexas.edu" },
-  { text: "(737) 207-1622" },
   { text: "LinkedIn.com/in/RasikaPatel", href: "https://www.linkedin.com/in/rasikapatel/" },
   { text: "rasika-patel.vercel.app", href: "https://rasika-patel.vercel.app" },
 ];
