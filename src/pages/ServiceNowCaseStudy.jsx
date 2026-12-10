@@ -24,6 +24,7 @@ import {
   handoff, hero, impact, lessons, acceptance, onboarding, paths, reframe,
   timeline, trust,
 } from "../data/servicenow";
+import { shots } from "../data/shots";
 
 /*
  * ServiceNow case study. Each section is a label, a one-line heading, a few
@@ -53,6 +54,14 @@ const HERO_CSS = `
 .sn-more > summary small { font-family: var(--body); font-weight: 400; font-size: 16px; opacity: .75; }
 .sn-more > summary:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 2px; }
 @media (max-width: 820px) { .sn-tldr-grid { grid-template-columns: minmax(0, 1fr); } }
+.sn-slides { padding: 24px 0 32px; }
+.sn-slides-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.sn-slide { margin: 0; background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; padding: 10px; box-shadow: 5px 5px 0 var(--mx-leaf); }
+.sn-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1512 / 850; object-fit: cover; border-radius: 12px; border: 1px solid rgb(0 0 0 / 0.12); }
+.sn-slide-link { display: block; border-radius: 12px; }
+.sn-slide-link:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 3px; }
+.sn-slide figcaption { font-family: var(--body); font-size: 16px; line-height: 1.4; color: var(--mx-ink); padding: 12px 6px 4px; }
+@media (max-width: 820px) { .sn-slides-grid { grid-template-columns: minmax(0, 1fr); } }
 `;
 
 function Hero() {
@@ -196,6 +205,25 @@ export default function ServiceNowCaseStudy() {
                 { big: "~10", sub: "directors endorsed it", backLabel: "What happened", back: "I presented in July. They handed it to the internal tech team to build." },
               ]}
             />
+          </div>
+        </section>
+
+        {/* Real slides from the final presentation, beside the rebuilt mockups below */}
+        <section aria-labelledby="sn-slides-title" className="sn-slides">
+          <div className="sn-wrap">
+            <h2 id="sn-slides-title" className="sn-tldr-title">From my final presentation</h2>
+            <ul className="sn-slides-grid">
+              {shots.servicenow.slides.map((s) => (
+                <li key={s.src}>
+                  <figure className="sn-slide">
+                    <a href={s.src} target="_blank" rel="noopener" className="sn-slide-link clickable" aria-label={`${s.caption}, open full size in a new tab`}>
+                      <img src={s.src} alt={s.alt} width="1512" height="850" loading="lazy" decoding="async" />
+                    </a>
+                    <figcaption>{s.caption}</figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

@@ -44,6 +44,14 @@ export const shots = {
       from: ["Personal networks", "Word of mouth", "Who's-who doc", "Org chart searches", "Other request tools", "Advocate recs", "Internal AI tool"],
       to: ["One application-", "based Bureau"],
     },
+    /* Real slides from her final intern presentation (Summer 2026), taken
+       from her presentation video. The cover is the Application Form slide. */
+    cover: { src: `${P}/servicenow/cover.webp`, w: 1280, h: 576 },
+    slides: [
+      { src: `${P}/servicenow/title.webp`, alt: "Title slide of my final intern presentation: Rebuilding the EBC Speakers Bureau, Summer 2026", caption: "The final presentation" },
+      { src: `${P}/servicenow/application.webp`, alt: "Slide showing the speaker Application Form I designed, in four sections", caption: "The application I designed" },
+      { src: `${P}/servicenow/onboarding.webp`, alt: "Slide showing the speaker Onboarding Form I designed, with fields pre-filled from the application", caption: "The onboarding I designed" },
+    ],
   },
   harkey: {
     kind: "poster",
