@@ -143,7 +143,7 @@ export const caseFacts = {
     ],
     impact: [
       { value: "60%", label: "higher event turnout" },
-      { value: "150K+", label: "organic views" },
+      { value: "100K+", label: "organic views" },
       { value: "60+", label: "Build-a-thon participants, with 4 sponsors" },
     ],
   },

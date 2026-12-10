@@ -294,7 +294,7 @@ export default function OrderHero({ onPearl }) {
               <>
               <ul className="oh-nums" role="list">
                 <li><b>700+</b><span>App Store downloads</span></li>
-                <li><b>300K+</b><span>organic views</span></li>
+                <li><b>200K+</b><span>organic views</span></li>
                 <li><b>$0</b><span>spent on ads</span></li>
               </ul>
               <div className="oh-shot">

@@ -64,7 +64,7 @@ export const experience = [
     slug: "xplore-austin",
     href: "/work/xplore",
     bullets: [
-      "Grew a campus content engine to 300K+ organic views & 1.3K+ followers with zero paid spend; 127K views in a 30-day period",
+      "Grew a campus content engine to 200K+ organic views & 1.3K+ followers with zero paid spend; 127K views in a 30-day period",
       "Developed a ranked local-guide content format driving 100K+ views & 3.7K+ shares on a single post, 79% from non-followers",
       "Launched UT-only discovery app on the App Store, converting into 700+ downloads; selected as a KS WELI Spark Founder",
     ],
@@ -147,7 +147,7 @@ export const leadership = [
     dates: "Spring 2025, Spring 2026",
     slug: "texas-momentum",
     bullets: [
-      "Managed marketing & creative strategy for 40+ student interns, driving 60% higher event turnout & 150K+ organic views",
+      "Managed marketing & creative strategy for 40+ student interns, driving 60% higher event turnout & 100K+ organic views",
       "Led branding & outreach for a 24-hour Build-a-thon, attracting 60+ participants & 4 sponsors across UT Austin",
     ],
   },

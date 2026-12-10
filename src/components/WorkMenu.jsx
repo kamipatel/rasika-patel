@@ -22,7 +22,7 @@ const FEATURED = [
 /* One line per project in my words. Every number is already on the site. */
 const ROW_COPY = {
   harkey: "Social, the content calendar and Claude analytics workflows.",
-  "texas-momentum": "Design and marketing for 40+ interns. 150K+ views.",
+  "texas-momentum": "Design and marketing for 40+ interns. 100K+ views.",
   "sell-fellowship": "I mentor fellows through build and launch.",
   "center-for-integrated-design": "Event assets in Figma and Canva. Registration up ~35%.",
   "texas-convergent": "UX for two clients. Saved $9,000 per drill test.",

@@ -16,9 +16,9 @@ export const HERO_MENU = [
        the one case it opens. */
     specials: "Today's Specials",
     previewLabel: "Preview the ServiceNow case",
-    quick: [{ big: "300K+ organic views", tag: "Xplore", small: "on Instagram, with $0 in ads." }],
+    quick: [{ big: "200K+ organic views", tag: "Xplore", small: "on Instagram, with $0 in ads." }],
     full: [
-      { big: "300K+ organic views", tag: "Xplore", small: "on Instagram with $0 in ads. One post hit 100K+." },
+      { big: "200K+ organic views", tag: "Xplore", small: "on Instagram with $0 in ads. One post hit 100K+." },
       { big: "Sales up 121%", tag: "The Cultured Carrot", small: "after I rebranded a farmers market stall." },
       { big: "~10 directors", tag: "ServiceNow", small: "endorsed the Speakers Bureau model I designed at ServiceNow." },
     ],
@@ -39,7 +39,7 @@ export const HERO_MENU = [
     quick: [{ big: "Harkey Institute", small: "Social and the content calendar at McCombs." }],
     full: [
       { big: "Harkey Institute", small: "I run social and the content calendar at McCombs." },
-      { big: "150K+ views", small: "on Texas Momentum content, all organic." },
+      { big: "100K+ views", small: "on Texas Momentum content, all organic." },
       { big: "Registration up ~35%", small: "for CID events, with assets I made in Figma and Canva." },
     ],
   },

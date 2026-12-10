@@ -41,10 +41,10 @@ const SECTIONS = [
 /* Phrases set in bold, so a skim lands on the numbers. */
 const EMPHASIS = [
   "4 root causes", "90–95% of ~450 profiles", "8-step self-serve onboarding flow",
-  "~35%", "300K+ organic views", "1.3K+ followers", "zero paid spend", "127K views", "100K+ views", "3.7K+ shares", "79%",
+  "~35%", "200K+ organic views", "1.3K+ followers", "zero paid spend", "127K views", "100K+ views", "3.7K+ shares", "79%",
   "700+ downloads", "KS WELI Spark Founder", "2 client sites", "121% sales increase", "200+ repeat customers", "$6K+/month",
   "24K+ UT users", "$9,000", "organic traffic by 40%", "25%", "18%", "40+ student interns", "60% higher event turnout",
-  "150K+ organic views", "60+ participants", "4 sponsors",
+  "100K+ organic views", "60+ participants", "4 sponsors",
 ];
 
 const CSS = `

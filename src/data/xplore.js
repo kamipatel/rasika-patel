@@ -56,7 +56,7 @@ export const tldr = [
     target: "growth",
     title: "Grown on Instagram, no ads",
     points: [
-      "Grew the account to 300K+ organic views with zero paid spend, including 127K in a 30-day period.",
+      "Grew the account to 200K+ organic views with zero paid spend, including 127K in a 30-day period.",
       "One ranked list hit 100K+ views and 3.7K+ shares.",
     ],
   },

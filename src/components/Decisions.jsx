@@ -32,7 +32,7 @@ const CARDS = [
   },
   {
     id: "momentum",
-    num: "150K+",
+    num: "100K+",
     front: "organic views on Texas Momentum content.",
     back: "I led design and marketing for 40+ student interns across two program cycles.",
     tag: "Texas Momentum",
