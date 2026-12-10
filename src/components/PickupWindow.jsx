@@ -12,7 +12,7 @@ const CSS = `
 .pk-title { font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 84px); line-height: 0.95; letter-spacing: -2px; color: var(--text-light); margin: 0 0 20px; overflow-wrap: break-word; min-width: 0; }
 .pk-sub { font-family: var(--body); font-size: 19px; line-height: 1.55; color: var(--text-light); max-width: 40ch; margin: 0 0 24px; }
 .pk-mailrow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.pk-copy { font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--text-light); cursor: pointer; transition: background .2s, color .2s; }
+.pk-copy { font-family: var(--mono); font-size: 15px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--text-light); cursor: pointer; transition: background .2s, color .2s; }
 .pk-copy:hover, .pk-copy:focus-visible { background: var(--accent); color: #0f1d14; }
 .pk-copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .pk-mail { display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(18px, 2.3vw, 28px); color: var(--text-light); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--accent); white-space: nowrap; }

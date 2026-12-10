@@ -186,7 +186,7 @@ export default function ProjectCard({ project, index, reduced, isActive, onActiv
           <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
             <span style={{
               fontFamily: "var(--mono)",
-              fontSize: "11px",
+              fontSize: "14px",
               fontWeight: 500,
               letterSpacing: "1px",
               textTransform: "uppercase",
@@ -229,7 +229,7 @@ export default function ProjectCard({ project, index, reduced, isActive, onActiv
             {project.clients?.length > 0 && (
               <p style={{
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 letterSpacing: "1px",
                 textTransform: "uppercase",
                 color: "var(--text-dim)",
@@ -270,7 +270,7 @@ export default function ProjectCard({ project, index, reduced, isActive, onActiv
               />
               <span style={{
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 fontWeight: 800,
                 letterSpacing: "0.5px",
                 textTransform: "uppercase",
@@ -284,7 +284,7 @@ export default function ProjectCard({ project, index, reduced, isActive, onActiv
             {project.impact && (
               <span style={{
                 fontFamily: "var(--mono)",
-                fontSize: "12px",
+                fontSize: "15px",
                 fontWeight: 700,
                 // `ink` overrides g1 where the gradient color is under 4.5:1 as text
                 color: "var(--accent)",
@@ -302,7 +302,7 @@ export default function ProjectCard({ project, index, reduced, isActive, onActiv
               onClick={handleViewProject}
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "13px",
+                fontSize: "15px",
                 fontWeight: 600,
                 color: "var(--text-light)",
                 background: "none",

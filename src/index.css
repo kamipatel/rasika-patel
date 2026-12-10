@@ -476,19 +476,19 @@ html.lenis, html.lenis body { height: auto; }
 .mk-hit, .mk-miss { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-radius: 14px; }
 .mk-hit { background: var(--mx-foam); border: 2px solid var(--mx-ink); color: var(--mx-ink); }
 .mk-hit b { font: 700 15px var(--body); }
-.mk-tag { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--mx-ink); color: var(--mx-lime); font: 700 13px var(--body); }
+.mk-tag { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--mx-ink); color: var(--mx-lime); font: 700 15px var(--body); }
 .mk-hit i, .mk-miss i { display: block; height: 7px; border-radius: 4px; background: var(--mx-ink); opacity: .18; }
 .mk-hit i:last-child, .mk-miss i:last-child { width: 62%; }
 .mk-miss { border: 2px dashed rgba(23,48,31,.35); }
 .mk-plate b { display: block; font: 800 clamp(26px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: -1px; overflow-wrap: anywhere; }
 .mk-plate i { display: block; margin: 6px 0; font: italic 400 16px var(--body); }
-.mk-plate small { display: block; max-width: 28ch; margin: 14px auto 0; font: 400 13px/1.45 var(--body); opacity: .8; }
+.mk-plate small { display: block; max-width: 28ch; margin: 14px auto 0; font: 400 15px/1.45 var(--body); opacity: .8; }
 
 /* ── snapshot strip: work first (native sideways scroll, no drag hijack) ── */
 .snap { position: relative; z-index: 12; background: transparent; color: #14201A; padding: clamp(28px, 4vw, 48px) 0 clamp(32px, 4vw, 52px); }
 .snap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 0 clamp(24px, 6vw, 80px); margin-bottom: 18px; }
 .snap-hand { color: #2f5a1f; font-family: "Snell Roundhand", "Segoe Script", "Bradley Hand", "Brush Script MT", cursive; font-size: clamp(26px, 3.2vw, 38px); transform: rotate(-2deg); display: inline-block; }
-.snap-hint { font: 500 13px var(--mono); opacity: .7; }
+.snap-hint { font: 500 15px var(--mono); opacity: .7; }
 .snap-strip { display: flex; gap: 16px; list-style: none; margin: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding-inline: clamp(24px, 6vw, 80px); padding: 6px clamp(24px, 6vw, 80px) 16px; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: #2f5a1f rgba(20,32,26,.12); }
 .snap-item { flex: 0 0 auto; width: clamp(200px, 22vw, 250px); scroll-snap-align: start; }
 .snap-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 20px; border: 2px solid #17301F; background: #FBFDF4; color: inherit; text-decoration: none; transition: transform 200ms cubic-bezier(.23,1,.32,1); }
@@ -503,7 +503,7 @@ html.lenis, html.lenis body { height: auto; }
 .snap-body { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; min-width: 0; }
 .snap-title { font: 800 19px/1.1 var(--display); letter-spacing: -.4px; overflow-wrap: anywhere; }
 .snap-role { font: 400 14px/1.35 var(--body); opacity: .85; overflow-wrap: anywhere; }
-.snap-meta { font: 500 12px var(--mono); opacity: .7; }
+.snap-meta { font: 500 15px var(--mono); opacity: .7; }
 
 /* ── work rail: the menu, one native sideways scroller on every screen ── */
 .wk { --wk-pad: max(clamp(24px, 6vw, 80px), calc((100vw - 1200px) / 2 + clamp(24px, 6vw, 80px))); color: #17301F; }
@@ -553,7 +553,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ── case file strip at the top of a project page ── */
 .cf { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 28px; margin: 0 0 32px; padding: 18px 0; border-top: 2px solid var(--text-light); border-bottom: 2px solid var(--text-light); }
-.cf dt { margin: 0 0 2px; font: 500 13px var(--mono); color: var(--text-dim); }
+.cf dt { margin: 0 0 2px; font: 500 15px var(--mono); color: var(--text-dim); }
 .cf dd { margin: 0; font: 600 17px/1.4 var(--body); color: var(--text-light); overflow-wrap: anywhere; }
 .cf-stage { margin: 0 0 40px; border: 2px solid #17301F; border-radius: 28px; overflow: hidden; }
 

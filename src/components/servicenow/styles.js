@@ -9,7 +9,7 @@
 export const BASE_CSS = `
 .sn {
   --sn-gutter: clamp(20px, 5vw, 64px);
-  --sn-small: 12px;
+  --sn-small: 14px;
   --sn-paper: #FBFAFD;
   --sn-paper-2: #F2EFF7;
   --sn-paper-line: #E3DEEC;
@@ -22,7 +22,7 @@ export const BASE_CSS = `
   --sn-ok-bg: #E8F6EF;
   --sn-ok-line: #BFE5D2;
 }
-@media (max-width: 640px) { .sn { --sn-small: 14px; } }
+@media (max-width: 640px) { .sn { --sn-small: 15px; } }
 .sn a { -webkit-tap-highlight-color: transparent; }
 .sn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sn a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

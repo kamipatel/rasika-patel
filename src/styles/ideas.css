@@ -55,10 +55,10 @@
 .wk-card--short .wk-title { font-size: 22px; letter-spacing: -0.5px; }
 .wk-card--feature .wk-title { font-size: clamp(26px, 3vw, 32px); }
 .wk-card--short .wk-body { padding: 14px 16px 18px; }
-.wk-stamp { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 3px 10px; background: var(--mx-foam); border: var(--mx-border) solid var(--mx-ink); border-radius: 2px; font: 700 13px var(--mono); color: var(--mx-ink); rotate: -3deg; }
+.wk-stamp { position: absolute; top: 14px; left: 14px; z-index: 3; padding: 3px 10px; background: var(--mx-foam); border: var(--mx-border) solid var(--mx-ink); border-radius: 2px; font: 700 15px var(--mono); color: var(--mx-ink); rotate: -3deg; }
 .wk-case { display: grid; gap: 8px; margin: 6px 0 0; }
 .wk-case > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; padding-top: 8px; border-top: 1.5px dashed rgba(23, 48, 31, 0.3); }
-.wk-case dt { font: 700 13px/1.5 var(--mono); color: var(--mx-ink); }
+.wk-case dt { font: 700 15px/1.5 var(--mono); color: var(--mx-ink); }
 .wk-case dd { margin: 0; font: 400 15px/1.45 var(--body); overflow-wrap: anywhere; }
 @media (max-width: 420px) { .wk-case > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 .wk-ba { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin: 10px 0 0; padding: 8px 10px; background: var(--mx-lime-soft); border-radius: 4px; font: 700 14px var(--mono); color: var(--mx-ink); }

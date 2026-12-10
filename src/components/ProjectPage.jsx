@@ -292,7 +292,7 @@ function WellWaterFindersMedia() {
           gap: "8px",
           marginTop: "12px",
           fontFamily: "var(--mono)",
-          fontSize: "11px",
+          fontSize: "14px",
           color: "var(--text-dim)",
           letterSpacing: "1px",
           textTransform: "uppercase",
@@ -366,7 +366,7 @@ function OpenProjectLink({ to }) {
         gap: "8px",
         textDecoration: "none",
         fontFamily: "var(--mono)",
-        fontSize: "12px",
+        fontSize: "15px",
         letterSpacing: "1.5px",
         textTransform: "uppercase",
         color: "var(--text-mid)",
@@ -513,7 +513,7 @@ export default function ProjectPage() {
             textDecoration: "none",
 
             fontFamily: "var(--mono)",
-            fontSize: "12px",
+            fontSize: "15px",
             letterSpacing: "1.5px",
             textTransform: "uppercase",
             color: "var(--text-mid)",
@@ -572,7 +572,7 @@ export default function ProjectPage() {
           <div
             style={{
               fontFamily: "var(--mono)",
-              fontSize: "12px",
+              fontSize: "15px",
               letterSpacing: "0.5px",
               color: "var(--text-dim)",
               marginTop: "-32px",
@@ -623,7 +623,7 @@ export default function ProjectPage() {
                 isFigure
                   ? {
                       fontFamily: "var(--mono)",
-                      fontSize: "12px",
+                      fontSize: "15px",
                       letterSpacing: "1.5px",
                       textTransform: "uppercase",
                       color: "var(--text-dim)",
@@ -658,7 +658,7 @@ export default function ProjectPage() {
               key={t}
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 color: "var(--text-dim)",
                 border: "1px solid var(--border)",
                 padding: "6px 16px",
@@ -738,7 +738,7 @@ export default function ProjectPage() {
                         <div
                           style={{
                             fontFamily: "var(--mono)",
-                            fontSize: "12px",
+                            fontSize: "15px",
                             fontWeight: 700,
                             color: "var(--text-light)",
                             letterSpacing: "0.5px",
@@ -750,7 +750,7 @@ export default function ProjectPage() {
                         <div
                           style={{
                             fontFamily: "var(--mono)",
-                            fontSize: "10px",
+                            fontSize: "14px",
                             color: "var(--text-dim)",
                             marginTop: "2px",
                           }}
@@ -783,7 +783,7 @@ export default function ProjectPage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "13px",
+                fontSize: "15px",
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 color: "var(--accent)",
@@ -802,7 +802,7 @@ export default function ProjectPage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "13px",
+                fontSize: "15px",
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 color: "var(--accent)",
@@ -825,7 +825,7 @@ export default function ProjectPage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "13px",
+                fontSize: "15px",
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 color: "var(--accent)",
@@ -878,7 +878,7 @@ export default function ProjectPage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "13px",
+                fontSize: "15px",
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 color: "var(--accent)",
@@ -896,7 +896,7 @@ export default function ProjectPage() {
                 gap: "8px",
                 marginTop: "12px",
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 color: "var(--text-dim)",
                 letterSpacing: "1px",
                 textTransform: "uppercase",
@@ -925,7 +925,7 @@ export default function ProjectPage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "13px",
+                fontSize: "15px",
                 letterSpacing: "3px",
                 textTransform: "uppercase",
                 color: "var(--accent)",
@@ -1002,7 +1002,7 @@ export default function ProjectPage() {
                       <span
                         style={{
                           fontFamily: "var(--mono)",
-                          fontSize: "11px",
+                          fontSize: "14px",
                           letterSpacing: "1px",
                           textTransform: "uppercase",
                           color: "var(--accent)",

@@ -57,6 +57,7 @@ export const shots = {
     kind: "poster",
     images: [{ src: `${P}/harkey/longhorn-market-flyer.png`, alt: "Longhorn Market flyer I designed for the Harkey Institute" }],
     card: { src: `${P}/harkey/cover.webp`, wide: `${P}/harkey/cover-wide.webp`, alt: "Stickers I designed for the Harkey Institute" },
+    cover: { src: `${P}/harkey/cover.webp`, w: 1280, h: 800 },
     tools: ["Claude", "Airtable"],
   },
   foundry: {
@@ -66,6 +67,7 @@ export const shots = {
       { src: `${P}/foundry/kakenkream.jpg`, alt: "Kake N Kream bakery website", url: "kakenkream.com" },
     ],
     cover: { src: `${P}/foundry/cover.webp`, w: 1320, h: 600 },
+    card: { src: `${P}/foundry/cover.webp`, wide: `${P}/foundry/cover.webp`, alt: "Mithas and Kake N Kream sites I built" },
     tools: ["React", "Vercel"],
   },
   "texas-momentum": {

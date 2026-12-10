@@ -32,7 +32,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
         <span
           style={{
             fontFamily: "var(--mono)",
-            fontSize: "11px",
+            fontSize: "14px",
             letterSpacing: "2px",
             textTransform: "uppercase",
             fontWeight: 700,
@@ -44,7 +44,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
         <span
           style={{
             fontFamily: "var(--mono)",
-            fontSize: "10px",
+            fontSize: "14px",
             letterSpacing: "1px",
             color: "var(--text-dim)",
           }}
@@ -55,7 +55,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
           <span
             style={{
               fontFamily: "var(--mono)",
-              fontSize: "9px",
+              fontSize: "14px",
               fontWeight: 700,
               letterSpacing: "1px",
               textTransform: "uppercase",
@@ -87,7 +87,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
           <div
             style={{
               fontFamily: "var(--mono)",
-              fontSize: "10px",
+              fontSize: "14px",
               letterSpacing: "1.5px",
               textTransform: "uppercase",
               color: "var(--text-dim)",
@@ -117,7 +117,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
                 key={r}
                 style={{
                   fontFamily: "var(--mono)",
-                  fontSize: "11px",
+                  fontSize: "14px",
                   color: "var(--text-dim)",
                   background: "var(--card)",
                   border: "1px solid var(--border)",
@@ -147,7 +147,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
               <span style={{ color: "var(--accent)", flexShrink: 0, opacity: 0.7 }}>•</span>
               <span>
                 {entry.bulletHeads?.[i] && (
-                  <span style={{ display: "block", fontFamily: "var(--mono)", fontSize: "11px", color: "var(--text-dim)" }}>
+                  <span style={{ display: "block", fontFamily: "var(--mono)", fontSize: "14px", color: "var(--text-dim)" }}>
                     {entry.bulletHeads[i]}
                   </span>
                 )}
@@ -165,7 +165,7 @@ export default function ResumeEntry({ entry, index, reduced, isMobile }) {
               display: "inline-block",
               marginTop: "16px",
               fontFamily: "var(--mono)",
-              fontSize: "12px",
+              fontSize: "15px",
               fontWeight: 600,
               letterSpacing: "0.5px",
               textDecoration: "none",

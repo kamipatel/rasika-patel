@@ -37,7 +37,7 @@ function SectionHead({ eyebrow, title, reduced }) {
             style={{
               display: "block",
               fontFamily: "var(--mono)",
-              fontSize: "13px",
+              fontSize: "15px",
               letterSpacing: "3px",
               textTransform: "uppercase",
               color: "var(--accent)",
@@ -102,7 +102,7 @@ export default function ResumePage() {
             gap: "8px",
             textDecoration: "none",
             fontFamily: "var(--mono)",
-            fontSize: "12px",
+            fontSize: "15px",
             letterSpacing: "1.5px",
             textTransform: "uppercase",
             color: "var(--text-mid)",
@@ -120,7 +120,7 @@ export default function ResumePage() {
         <div
           style={{
             fontFamily: "var(--mono)",
-            fontSize: "13px",
+            fontSize: "15px",
             letterSpacing: "3px",
             textTransform: "uppercase",
             color: "var(--accent)",
@@ -148,7 +148,7 @@ export default function ResumePage() {
           style={{
             display: "inline-block",
             fontFamily: "var(--mono)",
-            fontSize: "11px",
+            fontSize: "14px",
             letterSpacing: "1px",
             color: "var(--accent)",
             background: "var(--accent-bg)",
@@ -164,7 +164,7 @@ export default function ResumePage() {
         <p
           style={{
             fontFamily: "var(--mono)",
-            fontSize: "12px",
+            fontSize: "15px",
             letterSpacing: "0.4px",
             color: "var(--text-dim)",
             lineHeight: 1.6,
@@ -224,7 +224,7 @@ export default function ResumePage() {
               <span
                 style={{
                   fontFamily: "var(--mono)",
-                  fontSize: "12px",
+                  fontSize: "15px",
                   fontWeight: 700,
                   color: "var(--text-light)",
                   letterSpacing: "0.3px",
@@ -269,7 +269,7 @@ export default function ResumePage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "10px",
+                fontSize: "14px",
                 letterSpacing: "1.5px",
                 textTransform: "uppercase",
                 color: "var(--text-dim)",
@@ -312,7 +312,7 @@ export default function ResumePage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 letterSpacing: "2px",
                 textTransform: "uppercase",
                 fontWeight: 700,
@@ -326,7 +326,7 @@ export default function ResumePage() {
             <div
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 letterSpacing: "2px",
                 textTransform: "uppercase",
                 color: "var(--text-mid)",
@@ -339,7 +339,7 @@ export default function ResumePage() {
             <span
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "9px",
+                fontSize: "14px",
                 letterSpacing: "2px",
                 textTransform: "uppercase",
                 color: "var(--text-dim)",
@@ -355,7 +355,7 @@ export default function ResumePage() {
                   key={c}
                   style={{
                     fontFamily: "var(--body)",
-                    fontSize: "12px",
+                    fontSize: "15px",
                     color: "var(--text-dim)",
                     background: "rgba(255,255,255,0.03)",
                     padding: "4px 10px",
@@ -430,7 +430,7 @@ export default function ResumePage() {
               <span
                 style={{
                   fontFamily: "var(--mono)",
-                  fontSize: "11px",
+                  fontSize: "14px",
                   letterSpacing: "2.5px",
                   textTransform: "uppercase",
                   color: "var(--accent)",
@@ -445,7 +445,7 @@ export default function ResumePage() {
                     key={s}
                     style={{
                       fontFamily: "var(--mono)",
-                      fontSize: "13px",
+                      fontSize: "15px",
                       fontWeight: 500,
                       color: "var(--text-light)",
                       padding: "8px 20px",
@@ -477,7 +477,7 @@ export default function ResumePage() {
             className="clickable"
             style={{
               fontFamily: "var(--mono)",
-              fontSize: "12px",
+              fontSize: "15px",
               letterSpacing: "1.5px",
               textTransform: "uppercase",
               fontWeight: 700,
@@ -495,7 +495,7 @@ export default function ResumePage() {
             className="clickable"
             style={{
               fontFamily: "var(--mono)",
-              fontSize: "12px",
+              fontSize: "15px",
               letterSpacing: "1.5px",
               textTransform: "uppercase",
               fontWeight: 700,

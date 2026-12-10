@@ -118,7 +118,7 @@ export default function ProjectGrid({ projects, reduced, isMobile }) {
           <p
             style={{
               fontFamily: "var(--mono)",
-              fontSize: "11px",
+              fontSize: "14px",
               fontWeight: 700,
               letterSpacing: "2.5px",
               textTransform: "uppercase",

@@ -118,18 +118,18 @@ html.poured .oh-shot, .pour-dark .oh-shot { --oh-shadow: rgba(0,0,0,0.6); }
 .oh-proofs li { border-top: 1.5px dashed rgba(23,48,31,.4); padding-top: 10px; }
 .oh-proofs b { display: block; font-family: var(--display); font-weight: 800; font-size: 23px; line-height: 1.05; }
 .oh-proofs b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-.oh-tag { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: 0; padding: 5px 9px; border-radius: 999px; border: 1.5px solid rgb(23 48 31 / 0.55); white-space: nowrap; }
+.oh-tag { font: 500 15px/1 var(--mono); font-style: normal; letter-spacing: 0; padding: 5px 9px; border-radius: 999px; border: 1.5px solid rgb(23 48 31 / 0.55); white-space: nowrap; }
 html.poured .oh-tag, .pour-dark .oh-tag { border-color: rgb(238 242 222 / 0.55); }
-.oh-specials { margin: 0; font: 700 13px/1.2 var(--mono); }
+.oh-specials { margin: 0; font: 700 15px/1.2 var(--mono); }
 .oh-proofs span { display: block; font-size: 15px; line-height: 1.4; margin-top: 3px; }
 /* Full cup: the case behind the numbers, one tap from a preview. */
 .oh-case { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border: 2px solid var(--mx-ink); border-radius: 14px; background: #fff; color: var(--mx-ink); font: inherit; cursor: pointer; transition: transform var(--mx-t-hover) var(--mx-ease-out), box-shadow var(--mx-t-hover) var(--mx-ease-out); }
 @media (hover: hover) and (pointer: fine) { .oh-case:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--mx-leaf); } }
 .oh-case:active { transform: scale(0.98); }
 .oh-case:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 3px; }
-.oh-case span.oh-case-role { display: block; font-size: 13px; margin-top: 2px; }
+.oh-case span.oh-case-role { display: block; font-size: 15px; margin-top: 2px; }
 .oh-case-thumb { flex: none; width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--mx-ink); object-fit: cover; object-position: top; background: var(--mx-lime-soft); }
-.oh-case small { display: block; font-size: 13px; opacity: .75; }
+.oh-case small { display: block; font-size: 15px; opacity: .75; }
 .oh-case strong { display: block; font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.15; }
 .oh-up { min-height: 52px; border-radius: 999px; border: 0; background: var(--mx-ink); color: var(--mx-lime); font: 700 17px var(--body); cursor: pointer; transition: transform 160ms var(--mx-ease-out); }
 .oh-up:active { transform: scale(0.97); }
