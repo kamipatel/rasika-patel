@@ -58,6 +58,7 @@ const TONE = {
 };
 
 const CHAPTER_TONE = {
+  pitch: "product",
   problem: "neutral",
   product: "product",
   ai: "ai",
@@ -243,6 +244,11 @@ const CSS = `
 .xp-biz p { margin-top: 14px; }
 .xp-lesson { display: grid; gap: 12px; }
 .xp-lesson .xp-label { color: var(--accent); }
+.xp-pitch { margin-top: 40px; padding: 8px; }
+.xp-pitch-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #0d0a08; }
+.xp-pitch-foot { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between; padding: 14px 10px 6px; }
+.xp-pitch-foot a { font-family: var(--body); font-weight: 600; font-size: 16px; color: var(--text-light); text-underline-offset: 4px; }
+.xp-pitch-foot a:focus-visible { outline: 3px solid var(--text-light); outline-offset: 3px; border-radius: 4px; }
 .xp-next { margin-top: 28px; font-family: var(--body); font-size: 17px; line-height: 1.6; color: var(--text-mid); max-width: 760px; }
 .xp-next strong { color: var(--text-light); font-weight: 600; }
 
@@ -917,7 +923,25 @@ export default function XploreCaseStudy() {
           </div>
         </Chapter>
 
-        {/* ── 08 Lessons ── */}
+        {/* ── 08 The pitch: her SELL Legacy Grant deck, playable in place ── */}
+        <Chapter id="pitch">
+          <h2 id="pitch-title" className="xp-h2">I pitched it for the SELL Legacy Grant.</h2>
+          <div className="xp-card xp-pitch">
+            <iframe
+              className="xp-pitch-frame"
+              src="/xplore-pitch/?embed"
+              title="Xplore Austin pitch deck for the SELL Legacy Grant, 16 slides"
+              loading="lazy"
+              allow="fullscreen"
+            />
+            <div className="xp-pitch-foot">
+              <p className="xp-body">Click or tap the right side to move forward. Arrow keys work too. Press N for my script.</p>
+              <a href="/xplore-pitch/" target="_blank" rel="noopener" className="clickable">Open full screen</a>
+            </div>
+          </div>
+        </Chapter>
+
+        {/* ── 09 Lessons ── */}
         <Chapter id="lessons">
           <h2 id="lessons-title" className="xp-h2">{lessons.headline}</h2>
           <div style={{ marginTop: 40 }}>

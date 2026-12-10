@@ -81,7 +81,8 @@ export const chapters = [
   { id: "growth", num: "05", label: "Growth" },
   { id: "traction", num: "06", label: "Traction" },
   { id: "business", num: "07", label: "Business" },
-  { id: "lessons", num: "08", label: "Lessons" },
+  { id: "pitch", num: "08", label: "The pitch" },
+  { id: "lessons", num: "09", label: "Lessons" },
 ];
 
 export const problem = {
