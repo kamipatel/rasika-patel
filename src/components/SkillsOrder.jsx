@@ -35,12 +35,12 @@ const CSS = `
 .so-cup { display: flex; align-items: center; gap: 14px; }
 .so-pill[aria-pressed="true"] { animation: so-plop 280ms cubic-bezier(0.23,1,0.32,1); }
 @keyframes so-plop { 0% { transform: translateY(-6px) scale(1.06); } 100% { transform: none; } }
-.so-hint { font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--text-light); opacity: .8; margin: 0 0 22px; }
+.so-hint { font-family: var(--mono); font-size: 15px; line-height: 1.5; color: var(--text-light); opacity: .8; margin: 0 0 22px; }
 .so-pill[aria-pressed="true"] .so-dot { background: #fff; }
 .so-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); vertical-align: middle; margin-left: 8px; }
 .so-slip { margin-top: 26px; padding: 18px 20px 16px; border: 2px dashed var(--text-light); border-radius: 18px; background: #fff; font-family: var(--mono); color: var(--text-light); transform-origin: top center; animation: so-print 320ms cubic-bezier(0.23,1,0.32,1); }
 @keyframes so-print { from { opacity: 0; transform: translateY(-8px) scaleY(.92); } to { opacity: 1; transform: none; } }
-.so-slip-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; opacity: .75; margin-bottom: 10px; }
+.so-slip-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; opacity: .75; margin-bottom: 10px; }
 .so-slip-item { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; line-height: 1.1; }
 .so-slip-where { margin-top: 8px; font-family: var(--body); font-size: 17px; line-height: 1.5; }
 .so-slip-where a { color: var(--text-light); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -51,14 +51,14 @@ const CSS = `
 .so-used-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .so-used-txt { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
 .so-used-txt strong { font-family: var(--display); font-weight: 800; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; }
-.so-used-tag { align-self: flex-start; font-family: var(--mono); font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: #fff; }
+.so-used-tag { align-self: flex-start; font-family: var(--mono); font-size: 15px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: #fff; }
 html.poured .so-used-tag { color: #14201A; }
 .so-used-go { flex: none; opacity: .7; }
 .so-used:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .so-used:active { transform: scale(0.98); }
 @media (hover: hover) and (pointer: fine) { .so-used:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--accent); } }
 @media (prefers-reduced-motion: reduce) { .so-used { transition: none; } .so-used:hover, .so-used:active { transform: none; } }
-.so-clear { font-family: var(--mono); font-size: 12px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--text-light); background: transparent; color: var(--text-light); cursor: pointer; }
+.so-clear { font-family: var(--mono); font-size: 15px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--text-light); background: transparent; color: var(--text-light); cursor: pointer; }
 .so-clear:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 720px) { .so-panel { padding: 22px 18px; border-radius: 24px; } .so-row { grid-template-columns: 1fr; gap: 8px; } .so-group { padding-top: 0; } }
 @media (prefers-reduced-motion: reduce) { .so-pill, .so-slip { transition: none; animation: none; } }

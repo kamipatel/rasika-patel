@@ -39,7 +39,7 @@ export default function LiveTicket({ isMobile }) {
     <aside className="float-deco" data-open={expanded} aria-label="Order ticket: a running summary of this page" style={{
       position: "fixed", zIndex: 50, right: isMobile ? "auto" : 20, left: isMobile ? 10 : "auto", bottom: isMobile ? 10 : 20,
       width: expanded ? (isMobile ? "min(250px, calc(100vw - 80px))" : 250) : "auto", background: "#FBFDF4", color: INK,
-      border: `2px solid ${INK}`, borderRadius: 14, boxShadow: `5px 5px 0 ${INK}`, fontFamily: "var(--mono)", fontSize: 12,
+      border: `2px solid ${INK}`, borderRadius: 14, boxShadow: `5px 5px 0 ${INK}`, fontFamily: "var(--mono)", fontSize: 15,
     }}>
       <style>{`
         @keyframes lt-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
@@ -48,7 +48,7 @@ export default function LiveTicket({ isMobile }) {
       `}</style>
       <button onClick={() => setOpen((o) => !o)} aria-expanded={expanded}
         style={{ all: "unset", boxSizing: "border-box", width: "100%", minHeight: 44, padding: "8px 14px", display: "flex",
-          justifyContent: "space-between", alignItems: "center", cursor: "pointer", fontWeight: 700, fontSize: 12 }}>
+          justifyContent: "space-between", alignItems: "center", cursor: "pointer", fontWeight: 700, fontSize: 15 }}>
         <span>Order #{String(seen).padStart(2, "0")}</span>
         {!expanded ? <span style={{ fontWeight: 500, marginLeft: 10, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, textAlign: "right" }}>{last.short}</span> : <span>{expanded ? "−" : "+"}</span>}
       </button>

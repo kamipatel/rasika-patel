@@ -79,13 +79,13 @@ const CSS = `
 .about-row { padding: 12px 0; border-bottom: 1px dashed var(--border); }
 .about-row:first-child { padding-top: 0; }
 .about-row:last-child { border-bottom: 0; }
-.about-label dt { color: var(--text-dim); font-size: 12px; line-height: 1.4; }
+.about-label dt { color: var(--text-dim); font-size: 15px; line-height: 1.4; }
 .about-label dd { margin: 2px 0 0; color: var(--text-light); font-size: 15px; font-weight: 600; line-height: 1.45; }
 /* tear-off stub: the perforation carries the notches */
 .about-stub { position: relative; margin-top: auto; padding: 20px 24px 22px; border-top: 2px dashed var(--text-light); border-radius: 0 0 26px 26px; background: var(--accent); color: var(--bg); }
 .about-stub::before, .about-stub::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--text-light); }
 .about-stub::before { left: -10px; } .about-stub::after { right: -10px; }
-.about-stub small { display: block; font-family: var(--mono); font-size: 12px; line-height: 1.4; opacity: .8; }
+.about-stub small { display: block; font-family: var(--mono); font-size: 15px; line-height: 1.4; opacity: .8; }
 .about-stub b { display: block; margin-top: 2px; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.05; letter-spacing: -0.02em; }
 
 /* the proof side */

@@ -33,7 +33,7 @@ export default function MagButton({ children, href, filled = false, onClick }) {
         gap: "8px",
         textDecoration: "none",
         fontFamily: "var(--mono)",
-        fontSize: "12px",
+        fontSize: "15px",
         letterSpacing: "1.5px",
         textTransform: "uppercase",
         fontWeight: 700,

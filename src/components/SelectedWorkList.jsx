@@ -65,7 +65,7 @@ function Row({ project, index, reduced, isMobile }) {
             <span
               style={{
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 letterSpacing: "1px",
                 textTransform: "uppercase",
                 color: "var(--text-dim)",
@@ -92,7 +92,7 @@ function Row({ project, index, reduced, isMobile }) {
         <span
           style={{
             fontFamily: "var(--mono)",
-            fontSize: "13px",
+            fontSize: "15px",
             fontWeight: 700,
             color: "var(--accent)",
             letterSpacing: "0.3px",
@@ -107,7 +107,7 @@ function Row({ project, index, reduced, isMobile }) {
                 display: "block",
                 marginTop: "6px",
                 fontFamily: "var(--mono)",
-                fontSize: "11px",
+                fontSize: "14px",
                 fontWeight: 400,
                 color: "var(--text-dim)",
               }}

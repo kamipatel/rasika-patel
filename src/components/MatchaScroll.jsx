@@ -129,7 +129,7 @@ export default function MatchaScroll({ isMobile = false }) {
         <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: 24 }}>
           {STEPS.map((s) => (
             <div key={s.n}>
-              <div style={{ fontFamily: "var(--mono)", fontSize: 12, color: "var(--accent)" }}>{s.n}</div>
+              <div style={{ fontFamily: "var(--mono)", fontSize: 15, color: "var(--accent)" }}>{s.n}</div>
               <h3 style={{ fontFamily: "var(--display)", color: "var(--text-light)", fontSize: 22 }}>{s.title}</h3>
               <p style={{ color: "var(--text-mid)", fontFamily: "var(--body)" }}>{s.body} <strong style={{ color: "var(--accent)" }}>{s.big} {s.unit}</strong></p>
             </div>
@@ -178,7 +178,7 @@ export default function MatchaScroll({ isMobile = false }) {
             ))}
           </div>
           <div style={{ opacity: textOpacity, transform: `translateY(${textShift}px)` }}>
-            <div style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "0.12em", color: "var(--accent)", marginBottom: 10 }}>
+            <div style={{ fontFamily: "var(--mono)", fontSize: 15, letterSpacing: "0.12em", color: "var(--accent)", marginBottom: 10 }}>
               STEP {STEPS[idx].n}
             </div>
             <h2 style={{
@@ -193,7 +193,7 @@ export default function MatchaScroll({ isMobile = false }) {
               <span style={{ fontFamily: "var(--display)", fontWeight: 800, letterSpacing: "-2px", fontSize: isMobile ? 46 : 68, lineHeight: 1, color: "var(--accent)" }}>
                 {STEPS[idx].big}
               </span>
-              <span style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-dim)" }}>
+              <span style={{ fontFamily: "var(--mono)", fontSize: 15, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--text-dim)" }}>
                 {STEPS[idx].unit}
               </span>
             </div>

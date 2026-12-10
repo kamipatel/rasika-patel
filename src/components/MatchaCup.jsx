@@ -200,10 +200,10 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
               opacity: on ? 1 : 0.55, transition: "opacity .4s ease",
               borderTop: `2px solid ${INK}`, paddingLeft: 8, paddingTop: 2, minWidth: 78,
             }}>
-              <div style={{ fontSize: 13, fontWeight: 700, lineHeight: 1 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, lineHeight: 1 }}>
                 {`${m.val}${m.suffix}`}
               </div>
-              <div style={{ fontSize: 11, opacity: 0.85 }}>{m.label}</div>
+              <div style={{ fontSize: 14, opacity: 0.85 }}>{m.label}</div>
             </div>
           );
         })}
@@ -211,7 +211,7 @@ export default function MatchaCup({ reduced, isMobile, pearls = 0, registerTick 
       {pearls > 0 && (
         <div style={{
           position: "absolute", bottom: -14, left: "50%", transform: "translateX(-50%)",
-          background: INK, color: CREAM, fontFamily: "var(--mono)", fontSize: 10, fontWeight: 700,
+          background: INK, color: CREAM, fontFamily: "var(--mono)", fontSize: 14, fontWeight: 700,
           borderRadius: 999, padding: "4px 10px",
           whiteSpace: "nowrap",
         }}>

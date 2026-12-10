@@ -163,7 +163,7 @@ function SkillRow({ group, index, reduced, isMobile }) {
       }}
     >
       <span style={{
-        fontFamily: "var(--mono)", fontSize: "11px", letterSpacing: "2.5px",
+        fontFamily: "var(--mono)", fontSize: "14px", letterSpacing: "2.5px",
         textTransform: "uppercase", color: "var(--accent)", fontWeight: 700,
       }}>{group.label}</span>
       <motion.div
@@ -194,7 +194,7 @@ function SkillChip({ name, reduced }) {
       whileHover={reduced ? undefined : { background: "var(--surface-hover)", borderColor: "var(--accent)", y: -2 }}
       style={{
         display: "inline-block",
-        fontFamily: "var(--mono)", fontSize: "13px", fontWeight: 500,
+        fontFamily: "var(--mono)", fontSize: "15px", fontWeight: 500,
         letterSpacing: "0.2px",
         color: "var(--text-light)",
         cursor: "default",

@@ -32,7 +32,7 @@ export function Receipt({ p, all, compact }) {
       clipPath: "polygon(0 0,100% 0,100% calc(100% - 12px),96% 100%,92% calc(100% - 12px),88% 100%,84% calc(100% - 12px),80% 100%,76% calc(100% - 12px),72% 100%,68% calc(100% - 12px),64% 100%,60% calc(100% - 12px),56% 100%,52% calc(100% - 12px),48% 100%,44% calc(100% - 12px),40% 100%,36% calc(100% - 12px),32% 100%,28% calc(100% - 12px),24% 100%,20% calc(100% - 12px),16% 100%,12% calc(100% - 12px),8% 100%,4% calc(100% - 12px),0 100%)",
     }}>
       <p style={{ fontSize: compact ? 13 : 15, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", textAlign: "center" }}>Rasika's order</p>
-      <p style={{ fontSize: 12, textAlign: "center", marginTop: 4, opacity: 0.7 }}>One iced matcha latte, made on scroll</p>
+      <p style={{ fontSize: 15, textAlign: "center", marginTop: 4, opacity: 0.7 }}>One iced matcha latte, made on scroll</p>
       <div style={{ borderTop: `1.5px dashed ${INK}`, margin: compact ? "12px 0" : "16px 0" }} />
       {LINES.map((l, i) => (
         <div key={l.item} style={{
@@ -41,21 +41,21 @@ export function Receipt({ p, all, compact }) {
           opacity: shown(i) ? 1 : 0, transform: shown(i) ? "none" : "translateY(10px)",
           transition: "opacity .35s ease, transform .35s ease",
         }}>
-          <span style={{ fontSize: compact ? 12.5 : 14 }}>1 x {l.item}<br /><span style={{ opacity: 0.62, fontSize: 11.5 }}>{l.note}</span></span>
+          <span style={{ fontSize: compact ? 15 : 14 }}>1 x {l.item}<br /><span style={{ opacity: 0.62, fontSize: 14 }}>{l.note}</span></span>
           <span style={{ fontFamily: "var(--display)", fontWeight: 800, fontSize: compact ? 28 : 36, letterSpacing: "-0.04em", lineHeight: 1 }}>{l.val}</span>
         </div>
       ))}
       <div style={{ borderTop: `1.5px dashed ${INK}`, margin: compact ? "12px 0 10px" : "16px 0 12px", position: "relative" }}>
         <span style={{
           position: "absolute", left: "50%", top: -8, transform: "translateX(-50%)",
-          background: "#FFFFFF", padding: "0 8px", fontSize: 9, letterSpacing: "0.2em",
+          background: "#FFFFFF", padding: "0 8px", fontSize: 14, letterSpacing: "0.2em",
           textTransform: "uppercase", opacity: total ? 0.55 : 0, transition: "opacity .4s ease",
         }}>tear here</span>
       </div>
       <div style={{
         opacity: total ? 1 : 0,
         transition: "opacity .4s ease",
-        fontSize: compact ? 12.5 : 14, lineHeight: 1.45,
+        fontSize: compact ? 15 : 14, lineHeight: 1.45,
         transform: tear > 0 ? `rotate(${tear * 5}deg) translateY(${tear * 30}px)` : "none",
         transformOrigin: "50% 0",
         background: "#FFFFFF",

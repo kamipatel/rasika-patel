@@ -44,7 +44,7 @@ const HERO_CSS = `
 .sn-tldr-title { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; margin: 0 0 16px; color: var(--text-light); }
 .sn-tldr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
 .sn-tldr-grid > div { background: var(--mx-foam); border: 2px solid var(--mx-ink); border-radius: 22px; padding: 20px; box-shadow: 5px 5px 0 var(--mx-leaf); }
-.sn-tldr-grid dt { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.sn-tldr-grid dt { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
 .sn-tldr-grid dd { margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.45; color: var(--mx-ink); }
 .sn-more { margin: 24px 0; }
 .sn-more > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding-top: 20px; padding-bottom: 20px; border-top: 2px solid var(--mx-ink); border-bottom: 2px solid var(--mx-ink); font-family: var(--display); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); color: var(--mx-ink); }

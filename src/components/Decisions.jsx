@@ -77,7 +77,7 @@ const CSS = `
 .dc-num { font-family: var(--display); font-weight: 800; white-space: nowrap; font-size: clamp(34px, 3.2vw, 56px); line-height: 0.9; letter-spacing: -0.04em; }
 .dc-text { font-family: var(--body); font-size: 17px; line-height: 1.4; margin-top: 14px; }
 .dc-back .dc-text { font-size: 18px; margin-top: 0; }
-.dc-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; opacity: 0.8; }
+.dc-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 15px; opacity: 0.8; }
 .dc-flip { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
 .dc-flip svg { transition: transform 200ms var(--mx-ease-out); }
 @media (hover: hover) and (pointer: fine) {

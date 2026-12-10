@@ -25,7 +25,7 @@ const CSS = `
 .cp-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 18px 24px 0; padding: 0; list-style: none; }
 .cp-nums li { border: 2px solid var(--mx-ink); border-radius: 14px; padding: 10px 12px; background: #fff; }
 .cp-nums b { display: block; font-family: var(--display); font-size: 26px; line-height: 1.05; font-variant-numeric: tabular-nums; }
-.cp-nums span { display: block; font-size: 13.5px; line-height: 1.3; margin-top: 3px; }
+.cp-nums span { display: block; font-size: 15px; line-height: 1.3; margin-top: 3px; }
 /* The stage: one sample at a time. Dots are tappable; the note above points at
    the dot you picked. Thumbnails switch the sample. */
 .cp-stage { display: grid; grid-template-columns: minmax(0, auto) 140px; justify-content: center; gap: 28px; align-items: center; padding: 60px 24px 8px; }
@@ -35,9 +35,9 @@ const CSS = `
 .cp-shot.is-wide img { height: auto; width: 100%; }
 .cp-shot.is-square img { height: 280px; }
 .cp-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.cp-note { position: absolute; bottom: 100%; transform: translate(-50%, -14px) rotate(-2deg); background: var(--mx-lime); border: 1.5px solid var(--mx-ink); border-radius: 9px; padding: 4px 9px; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: 2px 2px 0 var(--mx-ink); }
+.cp-note { position: absolute; bottom: 100%; transform: translate(-50%, -14px) rotate(-2deg); background: var(--mx-lime); border: 1.5px solid var(--mx-ink); border-radius: 9px; padding: 4px 9px; font-size: 15px; font-weight: 700; line-height: 1.2; white-space: nowrap; box-shadow: 2px 2px 0 var(--mx-ink); }
 .cp-thumbs { display: grid; gap: 8px; }
-.cp-thumb { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 5px 8px 5px 5px; border-radius: 12px; border: 2px solid transparent; background: #fff; box-shadow: inset 0 0 0 1px rgba(23, 48, 31, 0.25); cursor: pointer; font: 700 13px var(--body); color: var(--mx-ink); text-align: left; transition: transform 160ms var(--mx-ease-out), border-color 150ms ease; }
+.cp-thumb { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 5px 8px 5px 5px; border-radius: 12px; border: 2px solid transparent; background: #fff; box-shadow: inset 0 0 0 1px rgba(23, 48, 31, 0.25); cursor: pointer; font: 700 15px var(--body); color: var(--mx-ink); text-align: left; transition: transform 160ms var(--mx-ease-out), border-color 150ms ease; }
 .cp-thumb img { flex: none; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; object-position: top; }
 .cp-thumb[aria-pressed="true"] { border-color: var(--mx-ink); background: var(--mx-lime); }
 .cp-thumb:active { transform: scale(0.97); }
@@ -71,14 +71,14 @@ const CSS = `
   .cp-nums { margin: 14px 18px 0; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
   .cp-nums li { padding: 8px 9px; }
   .cp-nums b { font-size: 19px; }
-  .cp-nums span { font-size: 12px; }
+  .cp-nums span { font-size: 15px; }
   .cp-stage { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 14px 18px 8px; }
   .cp-thumbs { order: -1; }
   .cp-shot { margin-top: 52px; }
   .cp-shot img { height: 260px; }
   .cp-shot.is-square img { height: 220px; }
   .cp-thumbs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
-  .cp-thumb { min-height: 44px; font-size: 12px; }
+  .cp-thumb { min-height: 44px; font-size: 15px; }
   .cp-thumb img { width: 30px; height: 30px; }
   .cp-gist { margin: 8px 18px 16px; }
   .cp-diag { margin: 14px 18px 8px; }

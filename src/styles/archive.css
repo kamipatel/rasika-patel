@@ -8,7 +8,7 @@
 .ar-back {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: 40px; padding: 10px 20px;
   border: 1px solid var(--border); border-radius: 100px; text-decoration: none;
-  font: 500 13px var(--mono); color: var(--text-mid);
+  font: 500 15px var(--mono); color: var(--text-mid);
   transition: transform var(--mx-t-press) var(--mx-ease-out);
 }
 .ar-back:active { transform: scale(0.97); }
@@ -44,7 +44,7 @@
 .ar-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; object-fit: cover; }
 .ar-cap {
   padding: 8px 14px; background: var(--mx-foam); color: var(--mx-ink);
-  border-top: var(--mx-border) dashed var(--mx-ink); font: 400 13px/1.4 var(--body);
+  border-top: var(--mx-border) dashed var(--mx-ink); font: 400 15px/1.4 var(--body);
 }
 @media (min-width: 820px) {
   /* image keeps its own height; the divider lives on the text side so it runs full height */
@@ -61,14 +61,14 @@
 
 .ar-facts { display: grid; gap: 6px; margin: 0; }
 .ar-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; padding-top: 6px; border-top: 1.5px dashed rgba(23, 48, 31, 0.3); }
-.ar-facts dt { font: 700 13px/1.5 var(--mono); }
+.ar-facts dt { font: 700 15px/1.5 var(--mono); }
 .ar-facts dd { margin: 0; font: 400 15px/1.5 var(--body); overflow-wrap: anywhere; }
 
-.ar code { font: 500 13px var(--mono); }
+.ar code { font: 500 15px var(--mono); }
 
 
 .ar-commits { display: grid; gap: 6px; margin: 4px 0 0; padding: 10px 12px; list-style: none; background: var(--mx-lime-soft); border-radius: 4px; }
-.ar-commits li { font: 400 13px/1.45 var(--mono); overflow-wrap: anywhere; }
+.ar-commits li { font: 400 15px/1.45 var(--mono); overflow-wrap: anywhere; }
 .ar-commits li::before { content: "$ "; opacity: 0.5; }
 
 .ar-cta {
@@ -93,5 +93,5 @@
 /* the quiet link under the Contact receipt */
 .ar-quiet { display: flex; justify-content: center; margin: -8px 0 clamp(28px, 4vw, 44px); }
 
-.ar-quiet a { font: 500 13px var(--mono); color: var(--text-mid); text-decoration: underline; text-underline-offset: 3px; padding: 12px 4px; }
+.ar-quiet a { font: 500 15px var(--mono); color: var(--text-mid); text-decoration: underline; text-underline-offset: 3px; padding: 12px 4px; }
 .ar-quiet a:hover { color: var(--text-light); }

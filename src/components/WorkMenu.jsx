@@ -16,12 +16,12 @@ import CylinderCarousel from "./CylinderCarousel";
 const FEATURED = [
   { slug: "xplore-austin", kicker: "Founder: product, design, growth", result: "700+ downloads. 100K+ views on one post. $0 in ads.", cta: "Read the case study" },
   { slug: "servicenow", kicker: "Marketing intern in New York", result: "Open nomination became an application. ~10 directors endorsed it.", cta: "Read the case study" },
-  { slug: "foundry", kicker: "My web design business", result: "2 client sites live: Mithas and Kake N Kream.", cta: "See the sites" },
+  { slug: "harkey", kicker: "Communications intern at McCombs", result: "I run social and the content calendar, and built Claude workflows that read our Meta analytics.", cta: "See the work" },
 ];
 
 /* One line per project in my words. Every number is already on the site. */
 const ROW_COPY = {
-  harkey: "Social, the content calendar and Claude analytics workflows.",
+  foundry: "2 client sites live: Mithas and Kake N Kream.",
   "texas-momentum": "Design and marketing for 40+ interns. 100K+ views.",
   "sell-fellowship": "I mentor fellows through build and launch.",
   "center-for-integrated-design": "Event assets in Figma and Canva. Registration up ~35%.",
