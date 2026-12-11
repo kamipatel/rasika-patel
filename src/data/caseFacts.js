@@ -32,8 +32,9 @@ export const caseFacts = {
   "xplore-austin": {
 
     problem:
-      "Students don't have a shortlist. They have twenty minutes and a vague craving, so they default to the same five places and the local and student-run spots three blocks from campus stay invisible.",
+      "Students don't know what's on near campus, and the local and student-run spots three blocks away can't reach them. I launched a decision engine first. Students wanted pop-ups and free stuff.",
     decisions: [
+      "Pivoted to pop-ups and free stuff after 85 people tried Pick For Me but 250 opened deals.",
       "Made the app guest-first after 43% of new people dropped off at the login wall.",
       "Rebuilt Home to lead with live deals and events, because new people who open one on day one come back 2.5x as often (20% vs 8%).",
       "Bet on ranked lists over crowd reviews: 11 reviews a month, but one ranked list got 100K+ views.",
@@ -45,8 +46,8 @@ export const caseFacts = {
       { value: "1.3K+", label: "Instagram followers" },
     ],
     structure: [
-      { label: "Audience", text: "UT students deciding where to go with twenty minutes and a vague craving." },
-      { label: "Positioning", text: "A decision engine, not a review app." },
+      { label: "Audience", text: "UT students, and the local spots trying to reach them." },
+      { label: "Positioning", text: "What's on near campus today: pop-ups, deals, and free stuff." },
       { label: "Go-to-market", text: "Instagram with $0 in ads. The full ranking goes on slide one." },
       { label: "My role", text: "Founder: product, design, code with Claude Code, growth." },
       { label: "Results", text: "700+ downloads. 100K+ views and 3.7K+ shares on one post. 1.3K+ followers." },
@@ -119,9 +120,9 @@ export const caseFacts = {
   /* projects.js (desc), resume.js (Harkey entry) */
   harkey: {
     decisions: [
-      "Built Claude workflows that read the Institute's Meta analytics and show what's working.",
+      "Designed the Longhorn Market flyer and sticker set, plus posters, handouts, and merch for Institute programs.",
       "Managed the content calendar and tracked post performance by format and channel.",
-      "Designed the Longhorn Market flyer and stickers.",
+      "Built Claude workflows that read the Institute's Meta analytics and show what's working.",
     ],
   },
 
