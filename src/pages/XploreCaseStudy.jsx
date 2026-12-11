@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   CalendarDays,
   Dices,
+  Gift,
   ListOrdered,
   Mail,
   Search,
@@ -72,6 +73,7 @@ const CHAPTER_TONE = {
 const FEATURE_ICONS = {
   zap: Zap,
   dice: Dices,
+  gift: Gift,
   sparkles: Sparkles,
   ticket: Ticket,
   calendar: CalendarDays,
@@ -148,6 +150,7 @@ const CSS = `
 .xp-quote { position: relative; margin: 40px 0 0; padding: 0 0 0 clamp(20px, 3vw, 36px); border-left: 3px solid var(--accent); max-width: 900px; }
 .xp-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.2vw, 40px); letter-spacing: -0.02em; line-height: 1.22; color: var(--text-light); margin: 0; }
 .xp-quote footer { margin-top: 18px; }
+.xp-problem-body { margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.5; color: var(--text-light); }
 
 /* Product */
 .xp-rule { display: grid; gap: 8px; margin-top: 36px; max-width: 760px; border-left: 3px solid var(--tone); }
@@ -752,8 +755,9 @@ export default function XploreCaseStudy() {
           <Reveal reduced={reduced}>
             <blockquote className="xp-quote">
               <p>&ldquo;{problem.quote}&rdquo;</p>
-              <footer className="xp-label">From my pitch competition application</footer>
+              <footer className="xp-label">{problem.source}</footer>
             </blockquote>
+            <p className="xp-problem-body">{problem.body}</p>
           </Reveal>
         </Chapter>
 
@@ -761,7 +765,7 @@ export default function XploreCaseStudy() {
         <Chapter id="product">
           <h2 id="product-title" className="xp-h2">{product.headline}</h2>
           <div className="xp-card xp-rule">
-            <span className="xp-label" style={{ color: "var(--tone)" }}>The rule</span>
+            <span className="xp-label" style={{ color: "var(--tone)" }}>{product.pivotLabel}</span>
             <p>{product.principle}</p>
           </div>
 

@@ -47,8 +47,8 @@ export const tldr = [
     target: "decisions",
     title: "Decisions made from data",
     points: [
+      "85 people tried Pick For Me. 250 opened deals. So I pivoted to pop-ups and free stuff.",
       "A 43% drop at the login wall made the app guest-first.",
-      "Events got 6x the taps of specials, so Home now leads with what's happening.",
     ],
   },
   {
@@ -68,9 +68,10 @@ export const timeline = [
   { date: "Jan 2026", text: "First code, written with Claude" },
   { date: "Feb 2026", text: "Fixes 5 App Store review issues, then launches" },
   { date: "Mar 2026", text: "200+ downloads in the first 3 weeks" },
-  { date: "Sept 2026", text: "AI vibe search ships" },
-  { date: "Oct 2026", text: "AI starts running the event pipeline" },
+  { date: "Sept 2026", text: "Back to school: monthly users go from 133 to 326" },
+  { date: "Fall 2026", text: "Pivots to pop-ups and free stuff" },
   { date: "Nov 2026", text: "Payments go live for businesses" },
+  { date: "Dec 2026", text: "Free stuff alerts go live" },
 ];
 
 export const chapters = [
@@ -86,16 +87,18 @@ export const chapters = [
 ];
 
 export const problem = {
-  headline: "Students need a decision.",
+  headline: "Students and local spots keep missing each other.",
   quote:
-    "Reviews assume you already have a shortlist. Students don't have a shortlist. They have twenty minutes and a vague craving.",
-  body: "So they default to the same five places, and the local and student-run spots three blocks from campus stay invisible.",
+    "Most of the new places that I try were places that my friends recommended to me.",
+  source: "Kevin Smith, UT sophomore",
+  body: "Students don't know what's on nearby, and the local and student-run spots three blocks from campus can't reach them.",
 };
 
 export const product = {
-  headline: "A decision engine, not a review app.",
+  headline: "I launched a decision engine. Students wanted pop-ups and free stuff.",
+  pivotLabel: "What the data said",
   principle:
-    "Every feature had to help a UT student decide where to go in under 10 seconds.",
+    "85 people tried Pick For Me. 250 opened deals. So I rebuilt the app around what's on near campus today.",
   screens: [
     { src: "/projects/xplore-austin/screens/app-home.jpg", label: "Home", alt: "Home screen with live deals and pop-ups this week" },
     { src: "/projects/xplore-austin/screens/app-events.jpg", label: "Events", alt: "Events list with add to calendar, notify, and share buttons" },
@@ -105,7 +108,7 @@ export const product = {
   screensCaption: "Screenshots of the live app, Nov 2026",
   features: [
     { icon: "zap", title: "Right now", text: "Live deals, happy hours, and events starting soon sit at the top of Home." },
-    { icon: "dice", title: "Pick For Me", text: "One tap, one place, scored on reviews, distance, polls, and what's active." },
+    { icon: "gift", title: "Free stuff alerts", text: "A push when there's free food or free merch near campus. Live since Dec 2026." },
     { icon: "sparkles", title: "Vibe search", text: "A search typed in plain words, like \"somewhere quiet to study that's open now\".", ai: true },
     { icon: "ticket", title: "Show at the counter", text: "Deals open as a screen the cashier can read in one glance." },
     { icon: "calendar", title: "Pop-ups and events", text: "A calendar of what's coming up (99 events were listed in early Nov). Pop-ups only show on the map while they're live." },

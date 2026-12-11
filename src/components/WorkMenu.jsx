@@ -16,7 +16,7 @@ import CylinderCarousel from "./CylinderCarousel";
 const FEATURED = [
   { slug: "xplore-austin", kicker: "Founder: product, design, growth", result: "700+ downloads. 100K+ views on one post. $0 in ads.", cta: "Read the case study" },
   { slug: "servicenow", kicker: "Marketing intern in New York", result: "Open nomination became an application. ~10 directors endorsed it.", cta: "Read the case study" },
-  { slug: "harkey", kicker: "Communications intern at McCombs", result: "I run social and the content calendar, and built Claude workflows that read our Meta analytics.", cta: "See the work" },
+  { slug: "harkey", kicker: "Communications intern at McCombs", result: "I design the flyers, stickers, posters, and merch for UT's entrepreneurship institute, and run its content calendar.", cta: "See the designs" },
 ];
 
 /* One line per project in my words. Every number is already on the site. */

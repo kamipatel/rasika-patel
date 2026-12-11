@@ -26,7 +26,7 @@ const TABS = [
     ),
     feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "100K+", label: "organic views for Texas Momentum", cta: "See the work" },
     side: [
-      { to: "/projects/harkey", img: "/projects/harkey/cover.webp", big: "Now", label: "Social for the Harkey Institute" },
+      { to: "/projects/harkey", img: "/projects/harkey/cover.webp", big: "Now", label: "Design and social for the Harkey Institute" },
       { to: "/work/servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model at ServiceNow" },
     ],
   },
