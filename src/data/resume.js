@@ -109,7 +109,7 @@ export const projects = [
     /* Sub-project label shown above the bullet at the same index. */
     bulletHeads: ["HerdUp (Jan 2025 – Dec 2025)", "Well Water Finders (Aug – Dec 2024)"],
     bullets: [
-      "Designed UI on Figma for HerdUp, a student organization platform improving accessibility & engagement for 24K+ UT users",
+      "Designed UI on Figma for HerdUp, a student organization platform with 24K+ UT users",
       "Streamlined user flow for Well Water Finders on Figma, enhancing usability & saving clients $9,000 per groundwater drill test",
     ],
   },

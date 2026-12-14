@@ -25,6 +25,7 @@ const CSS = `
 .so-row { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 16px; padding: 18px 0; border-top: 1.5px dashed rgba(20,41,27,0.25); align-items: start; }
 .so-row:first-of-type { border-top: 0; padding-top: 0; }
 .so-group { font-family: var(--body); font-weight: 700; font-size: 19px; color: var(--text-light); padding-top: 9px; }
+ .so-class { font-size: 14px; font-weight: 400; }
 .so-pills { display: flex; flex-wrap: wrap; gap: 10px; }
 .so-pill { font-family: var(--mono); font-size: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--text-light); background: transparent; color: var(--text-light); cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms cubic-bezier(0.23,1,0.32,1), color 160ms; }
 .so-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -106,14 +107,14 @@ export default function SkillsOrder() {
     <div>
       <style>{CSS}</style>
       <div className="so-panel">
-        <p className="so-hint">Tap a skill to see where I used it. <span className="so-dot" aria-hidden="true" style={{ marginLeft: 4 }} /> = shipped in real work</p>
+        <p className="so-hint">Tap a skill to see where I used it. Everything here shipped in real work, except where it says class.</p>
         {HOME_GROUPS.map((g) => (
           <div className="so-row" key={g.label}>
             <div className="so-group">{g.label}</div>
             <div className="so-pills">
               {g.items.map((it) => (
                 <button key={it} type="button" className="so-pill" aria-pressed={picked === it} onClick={() => toggle(it)}>
-                  {it}{skillProof[it] && <><span className="so-dot" aria-hidden="true" /><span className="sr-only"> (used in real work)</span></>}
+                  {it}{!skillProof[it] && <span className="so-class"> (class)</span>}
                 </button>
               ))}
             </div>

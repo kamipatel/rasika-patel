@@ -21,12 +21,12 @@ const TABS = [
     label: "Marketing",
     body: (
       <>
-        I run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, my Texas Momentum content hit <strong>100K+ organic views</strong>.
+        I design and run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, I grew an Etsy shop to <strong>$6K+ a month</strong> with social and SEO.
       </>
     ),
-    feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "100K+", label: "organic views for Texas Momentum", cta: "See the work" },
+    feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "100K+", label: "organic views on Texas Momentum content", cta: "See the work" },
     side: [
-      { to: "/projects/harkey", img: "/projects/harkey/cover.webp", big: "Now", label: "Design and social for the Harkey Institute" },
+      { to: "/resume", big: "$6K+", label: "a month in Etsy sales, grown with social and SEO" },
       { to: "/work/servicenow", big: "~10", label: "directors endorsed my Speakers Bureau model at ServiceNow" },
     ],
   },
@@ -65,7 +65,7 @@ const FACTS = [
   ["studying", "UT Austin, McCombs"],
   ["founder of", "Xplore Austin"],
   ["currently", "Communications at the Harkey Institute"],
-  ["looking for", "Marketing, PM, communications, innovation and AI internships"],
+  ["looking for", "Marketing and product internships"],
 ];
 
 const EASE = "cubic-bezier(0.23,1,0.32,1)";

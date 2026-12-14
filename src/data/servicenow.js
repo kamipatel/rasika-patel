@@ -30,7 +30,7 @@ export const hero = {
     "15+ stakeholder interviews",
     "4 root causes found",
     "90 to 95% of ~450 profiles dormant",
-    "Presented to ~10 directors",
+    "Endorsed by ~10 directors",
   ],
 };
 

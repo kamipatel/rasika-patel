@@ -21,14 +21,14 @@ export const hero = {
 };
 
 export const proof = [
+  { value: "1,136", label: "People who used the app" },
+  { value: "1 in 3", label: "Came back more than once (372)" },
   { value: "700+", label: "App Store downloads" },
   { value: "100K+", label: "Views on our matcha rankings post" },
-  { value: "3.7K+", label: "Shares of that post" },
-  { value: "1.3K+", label: "Instagram followers" },
 ];
 
 export const SOURCES_NOTE =
-  "Downloads are from the App Store. The matcha post's views and shares, and the follower count, are from Instagram Insights.";
+  "People and return visits are from PostHog, test traffic removed (Dec 10 2026). Downloads are from the App Store. The matcha post's views and shares, and the follower count, are from Instagram Insights.";
 
 /* The three things a recruiter should leave with. Tones map to the site-wide
    highlight colors: ai = violet, product = green, growth = orange. */

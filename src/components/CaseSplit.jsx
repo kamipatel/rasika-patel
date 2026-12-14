@@ -71,10 +71,10 @@ export default function CaseSplit({ slug }) {
         )}
         {hasDecisions && (
           <div className="cs-block">
-            <h2 className="cs-h">Decisions</h2>
+            <h2 className="cs-h">What I did</h2>
             {facts.decisions.length > 1 ? (
               <Steps
-                label="Decisions"
+                label="What I did"
                 dotLabel={() => ""}
                 items={facts.decisions.map((d, i) => ({ title: `${i + 1} of ${facts.decisions.length}`, text: d }))}
               />

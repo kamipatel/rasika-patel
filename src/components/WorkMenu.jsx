@@ -14,7 +14,7 @@ import CylinderCarousel from "./CylinderCarousel";
  */
 
 const FEATURED = [
-  { slug: "xplore-austin", kicker: "Founder: product, design, growth", result: "700+ downloads. 100K+ views on one post. $0 in ads.", cta: "Read the case study" },
+  { slug: "xplore-austin", kicker: "Founder: product, design, growth", result: "1,136 people used it. 1 in 3 came back. 100K+ views on one post, $0 in ads.", cta: "Read the case study" },
   { slug: "servicenow", kicker: "Marketing intern in New York", result: "Open nomination became an application. ~10 directors endorsed it.", cta: "Read the case study" },
   { slug: "harkey", kicker: "Communications intern at McCombs", result: "I design the flyers, stickers, posters, and merch for UT's entrepreneurship institute, and run its content calendar.", cta: "See the designs" },
 ];
@@ -26,7 +26,7 @@ const ROW_COPY = {
   "sell-fellowship": "I mentor fellows through build and launch.",
   "center-for-integrated-design": "Event assets in Figma and Canva. Registration up ~35%.",
   "texas-convergent": "UX for two clients. Saved $9,000 per drill test.",
-  ama: "SEO for Baya Systems. Organic traffic up 40%.",
+  ama: "SEO, a content roadmap, and a dashboard for a chip company.",
   "cultured-carrot": "Rebranded a market stall. Sales up 121%, 200+ repeat customers.",
 };
 
