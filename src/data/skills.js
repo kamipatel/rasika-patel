@@ -36,6 +36,11 @@ export const skillProof = {
 
 /* A short tag for what the tool did there, in her words (Dec 4, 2026). */
 export const skillHow = {
+  PostHog: "Product analytics",
+  "Claude Code": "Built the app",
+  MCP: "Connected tools",
+  Supabase: "Backend",
+  Airtable: "Content calendar",
   SQL: "Backend",
   Qualtrics: "Surveys",
   ChatGPT: "Image generation",

@@ -19,7 +19,7 @@ import ExpertiseNote from "../components/servicenow/ExpertiseNote";
 import Timeline from "../components/servicenow/Timeline";
 import ImpactStats from "../components/servicenow/ImpactStats";
 import DocTiles from "../components/servicenow/DocTiles";
-import {
+import { summary,
   alsoThisSummer, application, breaking, context, dataWork, discovery, flow,
   handoff, hero, impact, lessons, acceptance, onboarding, paths, reframe,
   timeline, trust,
@@ -196,15 +196,8 @@ export default function ServiceNowCaseStudy() {
         {/* In 30 seconds: the whole case for a recruiter who reads nothing else */}
         <section aria-labelledby="sn-tldr-title" className="sn-tldr">
           <div className="sn-wrap">
-            <h2 id="sn-tldr-title" className="sn-tldr-title">In 30 seconds</h2>
-            <Flips
-              hint="More"
-              items={[
-                { big: "~450", sub: "speaker profiles, 90 to 95% dormant", backLabel: "The problem", back: "Coordinators worked around the platform to find experts for C-suite briefings." },
-                { big: "15+", sub: "interviews, 4 root causes", backLabel: "What I did", back: "Moved the Bureau from open nomination to an application, with an 8-step onboarding flow and 5 lifecycle emails." },
-                { big: "~10", sub: "directors endorsed it", backLabel: "What happened", back: "I presented in July. They handed it to the internal tech team to build." },
-              ]}
-            />
+            <h2 id="sn-tldr-title" className="sn-tldr-title">{summary.title}</h2>
+            <Flips hint="More" items={summary.items} />
           </div>
         </section>
 

@@ -34,6 +34,17 @@ export const hero = {
   ],
 };
 
+/* "In 30 seconds": the whole case for a recruiter who reads nothing else.
+   The endorsement is a stakeholder decision, not a rollout or a measured result. */
+export const summary = {
+  title: "In 30 seconds",
+  items: [
+    { big: "~450", sub: "speaker profiles, 90 to 95% dormant", backLabel: "What I noticed", back: "Coordinators worked around the platform to find experts for C-suite briefings." },
+    { big: "15+", sub: "interviews, 4 root causes", backLabel: "What I changed", back: "Moved the Bureau from open nomination to an application, with an 8-step onboarding flow and 5 lifecycle emails." },
+    { big: "~10", sub: "directors endorsed it", backLabel: "What happened", back: "A stakeholder decision, not a launch: after my July presentation they endorsed the model and handed it to the internal tech team to build." },
+  ],
+};
+
 export const context = {
   label: "The context",
   heading: "High-stakes meetings, sourced by hand.",
@@ -263,9 +274,9 @@ export const impact = {
     stats: [
       { value: "5", label: "Lifecycle emails" },
       { value: "8-step", label: "Self-serve onboarding flow" },
-      { value: "4", label: "Root causes of underuse diagnosed" },
+      { value: "~10", label: "Directors endorsed the model" },
     ],
-    outcome: "Model endorsed and handed off to be built",
+    outcome: "A stakeholder decision, not a rollout result: endorsed and handed to the internal tech team to build",
   },
   projected: {
     label: "Projected",

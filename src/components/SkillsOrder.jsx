@@ -5,14 +5,27 @@ import { projects } from "../data/projects";
 import { shots } from "../data/shots";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 
-/* Home order: marketing and PM tools first, trimmed for screeners. The full
-   list stays on /resume. */
+/* Home shows only tools with work behind them, each leading to that work.
+   Class-only skills sit on one line under the chips; the full list stays on
+   /resume. */
 const HOME_GROUPS = [
-  { label: "Analytics", items: ["PostHog", "SQL", "Excel", "Qualtrics"] },
+  { label: "Analytics", items: ["PostHog", "SQL", "Qualtrics", "Airtable"] },
   { label: "Design", items: ["Figma", "Canva", "Illustrator", "Photoshop"] },
-  { label: "AI", items: ["Claude", "Claude Code", "MCP", "ChatGPT", "Gemini", "Perplexity"] },
-  { label: "Build", items: ["React", "Next.js", "JavaScript", "HTML/CSS", "Python", "Supabase", "Vercel", "Airtable"] },
+  { label: "AI", items: ["Claude Code", "Claude", "MCP", "Perplexity"] },
+  { label: "Build", items: ["Next.js", "React", "Supabase", "Vercel"] },
 ];
+
+/* Where a tool's evidence lives inside a case study, deeper than the project
+   page: the AI chapter for the AI tools, the decisions chapter for analytics. */
+const DEEP_LINKS = {
+  "xplore-austin": {
+    "Claude Code": "/work/xplore#ai",
+    Claude: "/work/xplore#ai",
+    MCP: "/work/xplore#ai",
+    PostHog: "/work/xplore#decisions",
+    SQL: "/work/xplore#decisions",
+  },
+};
 
 const titleOf = (slug) => projects.find((p) => p.slug === slug)?.title ?? slug;
 const hrefOf = (slug) => {
@@ -25,7 +38,7 @@ const CSS = `
 .so-row { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 16px; padding: 18px 0; border-top: 1.5px dashed rgba(20,41,27,0.25); align-items: start; }
 .so-row:first-of-type { border-top: 0; padding-top: 0; }
 .so-group { font-family: var(--body); font-weight: 700; font-size: 19px; color: var(--text-light); padding-top: 9px; }
- .so-class { font-size: 14px; font-weight: 400; }
+.so-classline { margin: 18px 0 0; font-family: var(--body); font-size: 16px; line-height: 1.5; color: var(--text-light); }
 .so-pills { display: flex; flex-wrap: wrap; gap: 10px; }
 .so-pill { font-family: var(--mono); font-size: 14px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--text-light); background: transparent; color: var(--text-light); cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 160ms cubic-bezier(0.23,1,0.32,1), color 160ms; }
 .so-pill[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -71,10 +84,10 @@ const thumbOf = (slug) => slug === "xplore-austin"
   ? "/projects/xplore-austin/screens/app-home.jpg"
   : shots[slug]?.card?.src ?? shots[slug]?.images?.[0]?.src ?? null;
 
-function UsedTile({ slug, tag }) {
+function UsedTile({ slug, tag, skill }) {
   const src = thumbOf(slug);
   return (
-    <Link to={hrefOf(slug)} className="so-used">
+    <Link to={DEEP_LINKS[slug]?.[skill] ?? hrefOf(slug)} className="so-used">
       <span className="so-used-pic">{src && <img src={src} alt="" loading="lazy" decoding="async" />}</span>
       <span className="so-used-txt">
         <strong>{titleOf(slug)}</strong>
@@ -107,14 +120,14 @@ export default function SkillsOrder() {
     <div>
       <style>{CSS}</style>
       <div className="so-panel">
-        <p className="so-hint">Tap a skill to see where I used it. Everything here shipped in real work, except where it says class.</p>
+        <p className="so-hint">Tap a tool to open the work it's in.</p>
         {HOME_GROUPS.map((g) => (
           <div className="so-row" key={g.label}>
             <div className="so-group">{g.label}</div>
             <div className="so-pills">
               {g.items.map((it) => (
                 <button key={it} type="button" className="so-pill" aria-pressed={picked === it} onClick={() => toggle(it)}>
-                  {it}{!skillProof[it] && <span className="so-class"> (class)</span>}
+                  {it}
                 </button>
               ))}
             </div>
@@ -131,7 +144,7 @@ export default function SkillsOrder() {
               {/* every skill leads somewhere: the projects it was used on, or the class */}
               <div className="so-used-row">
                 {where
-                  ? where.map((slug) => <UsedTile key={slug} slug={slug} tag={skillHow[picked]} />)
+                  ? where.map((slug) => <UsedTile key={slug} slug={slug} skill={picked} tag={skillHow[picked]} />)
                   : skillClass[picked]
                     ? <ClassTile {...skillClass[picked]} />
                     : <Link to="/resume#tools" className="so-used"><span className="so-used-txt"><strong>Resume</strong></span><ArrowUpRight size={18} aria-hidden="true" className="so-used-go" /></Link>}
@@ -139,6 +152,7 @@ export default function SkillsOrder() {
             </div>
           )}
         </div>
+        <p className="so-classline">From class, not yet in shipped work: Excel (MIS) and Python (4 semesters of CS).</p>
       </div>
     </div>
   );

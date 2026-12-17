@@ -175,7 +175,7 @@ export const decisions = {
     },
     {
       metric: "2.5x",
-      saw: "New people who open a place, event, or deal on day one come back 2.5x as often (20% vs 8%).",
+      saw: "New people who opened a place, event, or deal on day one came back 2.5x as often (20% vs 8%). A comparison, not a tested cause.",
       did: "Rebuilt Home to lead with live deals and events.",
     },
     {

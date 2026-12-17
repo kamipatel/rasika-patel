@@ -27,6 +27,18 @@ const useMediaQuery = (query) => {
   return matches;
 };
 
+/* Keeps a case study's static first frame up until its chunk arrives (main.jsx
+   captures it). It only shows on the route it was rendered for, so it can
+   cover more than one suspense on that page but never a different page. */
+function RouteFallback() {
+  const { pathname } = useLocation();
+  const frame = typeof window !== "undefined" ? window.__firstFrame : "";
+  if (frame && pathname.replace(/\/$/, "") === window.__firstFramePath) {
+    return <div dangerouslySetInnerHTML={{ __html: frame }} />;
+  }
+  return <div style={{ minHeight: "100vh" }} />;
+}
+
 export default function App() {
   const [theme, setTheme] = useState("light");
   const [scrollY, setScrollY] = useState(0);
@@ -118,7 +130,7 @@ export default function App() {
       {/* Routes with one calm fade between pages (PageTransition); ClickSpark adds a matcha spark burst on clicks/taps */}
       <ClickSpark sparkColor="#3F6B21" sparkSize={9} sparkRadius={24} sparkCount={7} duration={430}>
       <PageTransition routeKey={location.pathname}>
-        <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+        <Suspense fallback={<RouteFallback />}>
         <Routes location={location}>
           <Route
             path="/"

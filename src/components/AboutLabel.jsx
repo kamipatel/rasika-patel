@@ -21,7 +21,7 @@ const TABS = [
     label: "Marketing",
     body: (
       <>
-        I design and run social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, I grew an Etsy shop to <strong>$6K+ a month</strong> with social and SEO.
+        This fall I designed and ran social for the Harkey Institute at McCombs. Last summer I rebuilt ServiceNow's Speakers Bureau in New York. Before that, I grew an Etsy shop to <strong>$6K+ a month</strong> with social and SEO.
       </>
     ),
     feature: { to: "/projects/texas-momentum", img: "/projects/texas-momentum/cover.webp", big: "100K+", label: "organic views on Texas Momentum content", cta: "See the work" },
@@ -64,7 +64,7 @@ const FACTS = [
   ["for", "Rasika Patel"],
   ["studying", "UT Austin, McCombs"],
   ["founder of", "Xplore Austin"],
-  ["currently", "Communications at the Harkey Institute"],
+  ["this fall", "Communications at the Harkey Institute"],
   ["looking for", "Marketing and product internships"],
 ];
 

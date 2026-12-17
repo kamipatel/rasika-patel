@@ -38,11 +38,10 @@ export const experience = [
     org: "Harkey Institute for Entrepreneurial Studies",
     role: "Communications & Campus Engagement Intern",
     location: "Austin, TX",
-    dates: "Aug 2026 – Present",
-    current: true,
+    dates: "Aug – Dec 2026",
     bullets: [
-      "Create social content & manage the content calendar for Institute programs, tracking post performance by format & channel",
-      "Support the email newsletter & recruitment events, including tabling & the fall entrepreneurship expo",
+      "Created social content & managed the content calendar for Institute programs, tracking post performance by format & channel",
+      "Supported the email newsletter & recruitment events, including tabling & the fall entrepreneurship expo",
     ],
   },
   {
