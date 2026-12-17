@@ -67,7 +67,7 @@ export const HERO_CASES = {
     role: p("harkey").role,
     when: p("harkey").timeline,
     to: "/projects/harkey",
-    gist: "I run social and the content calendar for McCombs' entrepreneurship institute.",
+    gist: "I designed and ran social and the content calendar for McCombs' entrepreneurship institute this fall.",
     nums: [
       { v: "100K+", l: "organic views, Texas Momentum" },
       { v: "~35%", l: "more CID registrations" },
@@ -111,7 +111,7 @@ export const HERO_CASES = {
   },
   ai: {
     ...XPLORE_BASE,
-    gist: "Built Xplore end to end with Claude Code. At Harkey, Claude reads our Meta analytics.",
+    gist: "Built Xplore end to end with Claude Code. At Harkey, I built Claude workflows that read the Meta analytics.",
     nums: [
       { v: "700+", l: "App Store downloads" },
       { v: "73 to 222", l: "campus events a month" },

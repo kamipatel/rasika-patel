@@ -7,16 +7,16 @@ import CylinderCarousel from "./CylinderCarousel";
 /*
  * "The menu": three deep dives get big tilting cards, everything else gets a
  * smaller card with its own cover (shots.js `card`, made from the project's
- * own images). Harkey, the current role, spans two columns on desktop so the
+ * own images). Harkey, the most recent role, spans two columns on desktop so the
  * grid fills evenly (2+1+1, then 4). Every card is a plain link, so Tab,
  * Enter, middle-click and screen readers all work. Reduced motion: no tilt,
  * no lift.
  */
 
 const FEATURED = [
-  { slug: "xplore-austin", kicker: "Founder: product, design, growth", result: "700+ downloads. 100K+ views on one post. $0 in ads.", cta: "Read the case study" },
+  { slug: "xplore-austin", kicker: "Founder: product, design, growth", result: "1,136 people used it. 1 in 3 came back. 100K+ views on one post, $0 in ads.", cta: "Read the case study" },
   { slug: "servicenow", kicker: "Marketing intern in New York", result: "Open nomination became an application. ~10 directors endorsed it.", cta: "Read the case study" },
-  { slug: "harkey", kicker: "Communications intern at McCombs", result: "I design the flyers, stickers, posters, and merch for UT's entrepreneurship institute, and run its content calendar.", cta: "See the designs" },
+  { slug: "harkey", kicker: "Communications intern at McCombs", result: "I designed the flyers, stickers, posters, and merch for UT's entrepreneurship institute, and ran its content calendar.", cta: "See the designs" },
 ];
 
 /* One line per project in my words. Every number is already on the site. */
@@ -26,7 +26,7 @@ const ROW_COPY = {
   "sell-fellowship": "I mentor fellows through build and launch.",
   "center-for-integrated-design": "Event assets in Figma and Canva. Registration up ~35%.",
   "texas-convergent": "UX for two clients. Saved $9,000 per drill test.",
-  ama: "SEO for Baya Systems. Organic traffic up 40%.",
+  ama: "SEO, a content roadmap, and a dashboard for a chip company.",
   "cultured-carrot": "Rebranded a market stall. Sales up 121%, 200+ repeat customers.",
 };
 

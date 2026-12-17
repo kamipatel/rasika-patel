@@ -38,11 +38,10 @@ export const experience = [
     org: "Harkey Institute for Entrepreneurial Studies",
     role: "Communications & Campus Engagement Intern",
     location: "Austin, TX",
-    dates: "Aug 2026 – Present",
-    current: true,
+    dates: "Aug – Dec 2026",
     bullets: [
-      "Create social content & manage the content calendar for Institute programs, tracking post performance by format & channel",
-      "Support the email newsletter & recruitment events, including tabling & the fall entrepreneurship expo",
+      "Created social content & managed the content calendar for Institute programs, tracking post performance by format & channel",
+      "Supported the email newsletter & recruitment events, including tabling & the fall entrepreneurship expo",
     ],
   },
   {
@@ -109,7 +108,7 @@ export const projects = [
     /* Sub-project label shown above the bullet at the same index. */
     bulletHeads: ["HerdUp (Jan 2025 – Dec 2025)", "Well Water Finders (Aug – Dec 2024)"],
     bullets: [
-      "Designed UI on Figma for HerdUp, a student organization platform improving accessibility & engagement for 24K+ UT users",
+      "Designed UI on Figma for HerdUp, a student organization platform with 24K+ UT users",
       "Streamlined user flow for Well Water Finders on Figma, enhancing usability & saving clients $9,000 per groundwater drill test",
     ],
   },

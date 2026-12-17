@@ -15,11 +15,11 @@
  * Route metadata comes from src/lib/routeMeta.js — the same module the React
  * pages use — so the static and runtime tags cannot drift apart.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { ALL_ROUTES, PRERENDER_ROUTES } from "../src/lib/routeMeta.js";
 import { absoluteUrl } from "../src/lib/site.js";
-import { homeStaticBody, servicenowStaticBody } from "../src/lib/staticBodies.js";
+import { homeStaticBody, servicenowStaticBody, servicenowFirstFrame, xploreFirstFrame } from "../src/lib/staticBodies.js";
 
 const DIST = path.resolve("dist");
 const SHELL = path.join(DIST, "index.html");
@@ -50,6 +50,7 @@ const HOME_FIRST_FRAME = `<style>
 .pf h1 small{display:block;font:600 20px/1.3 'Outfit',sans-serif;letter-spacing:0;color:#17301F;-webkit-text-stroke:0;margin-bottom:14px}
 .pf h1 span{display:block}
 .pf p{font-size:20px;line-height:1.4;max-width:30ch;margin:20px 0 0}
+.pf-l{display:flex;gap:6px 20px;flex-wrap:wrap}.pf-l a{color:#17301F;font-weight:600;font-size:16px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;padding:10px 0}
 .pf-r{position:relative;height:clamp(440px,58vh,560px);padding-bottom:44px;box-sizing:border-box;display:flex;justify-content:flex-start;align-items:flex-end}
 .pf-r img{position:relative;z-index:0;height:100%;width:auto;margin-left:calc((clamp(440px,58vh,560px) - 44px)*-.188)}
 .pf-g{position:relative;z-index:1;height:100%;width:clamp(190px,15vw,236px);border:4px solid #17301F;border-top-width:0;border-radius:6px 6px 52px 52px;overflow:hidden;background:rgba(251,253,244,.55)}
@@ -59,7 +60,7 @@ const HOME_FIRST_FRAME = `<style>
 @media (max-width:1099px){.pf-w{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}.pf-c{display:none}}
 @media (max-width:760px){.pf-w{grid-template-columns:minmax(0,1fr);padding:92px 20px 40px;gap:24px;min-height:0}.pf h1{font-size:clamp(48px,14vw,64px)}.pf-r{height:min(96vw,400px);margin-top:60px;justify-content:center}.pf-g{width:min(42vw,170px)}.pf-r img{margin-left:calc((min(96vw,400px) - 44px)*-.188)}}
 @media (prefers-reduced-motion:reduce){.pf h1{color:#17301F;-webkit-text-stroke:0}}
-</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I’m Rasika Patel.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Pick a role and a size.</p></div><div class="pf-r" aria-hidden="true"><div class="pf-g"><i></i><b></b></div><img src="/hero-me.webp" srcset="/hero-me-760.webp 511w, /hero-me.webp 753w" sizes="(max-width: 760px) 240px, 350px" alt="" width="753" height="1120"></div><div class="pf-c"></div></div></section>`;
+</style><section class="pf" aria-label="Hero section"><div class="pf-w"><div><h1><small>Hi, I’m Rasika Patel, a marketing junior at UT Austin.</small><span>What can I</span><span>make you?</span></h1><p>I build apps, then I get people to use them. Looking for a summer 2027 internship.</p><p class="pf-l"><a href="#work">Selected work</a><a href="/resume">Résumé</a></p></div><div class="pf-r" aria-hidden="true"><div class="pf-g"><i></i><b></b></div><img src="/hero-me.webp" srcset="/hero-me-760.webp 511w, /hero-me.webp 753w" sizes="(max-width: 760px) 240px, 350px" alt="" width="753" height="1120"></div><div class="pf-c"></div></div></section>`;
 
 /** Escape a value for use inside a double-quoted HTML attribute. */
 const attr = (value) =>
@@ -153,14 +154,54 @@ function buildHead(shell, route) {
   return html;
 }
 
+/*
+ * Case study first frames: painted inside #root so a cold visit to a case link
+ * shows its title, role and summary at once, not a blank screen while the JS
+ * loads. Each route also preloads its lazy page chunk and that chunk's imports,
+ * so the real page arrives in one round trip instead of two.
+ */
+const CASE_FRAMES = {
+  "/work/servicenow": { frame: servicenowFirstFrame, chunk: "ServiceNowCaseStudy" },
+  "/work/xplore": { frame: xploreFirstFrame, chunk: "XploreCaseStudy" },
+};
+
+const ASSETS = path.join(DIST, "assets");
+
+/** The chunk file for a lazy page, plus every chunk it imports, recursively. */
+function chunkGraph(name) {
+  const files = readdirSync(ASSETS);
+  const entry = files.find((f) => f.startsWith(`${name}-`) && f.endsWith(".js"));
+  if (!entry) throw new Error(`prerender: no built chunk for ${name}`);
+  const seen = new Set();
+  const visit = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    const src = readFileSync(path.join(ASSETS, file), "utf8");
+    for (const m of src.matchAll(/from\s*"\.\/([^"]+\.js)"/g)) visit(m[1]);
+  };
+  visit(entry);
+  return [...seen];
+}
+
+function withCaseFrame(html, route) {
+  const spec = CASE_FRAMES[route.path];
+  if (!spec) return html;
+  const preloads = chunkGraph(spec.chunk)
+    .filter((f) => !html.includes(`/assets/${f}"`))
+    .map((f) => `<link rel="modulepreload" crossorigin href="/assets/${f}" />`)
+    .join("\n    ");
+  html = replaceOne(html, /<\/head>/g, `  ${preloads}\n  </head>`, "</head>");
+  return replaceOne(html, /<div id="root"><\/div>/g, `<div id="root">${spec.frame()}</div>`, "case first frame");
+}
+
 function withStaticBody(html, route) {
   const build = STATIC_BODIES[route.path];
   if (!build) return html;
   return replaceOne(
     html,
-    /<div id="root"><\/div>/g,
-    `<div id="root"></div>\n    <noscript>${build()}</noscript>`,
-    "root"
+    /<\/body>/g,
+    `  <noscript>${build()}</noscript>\n  </body>`,
+    "</body>"
   );
 }
 
@@ -187,7 +228,7 @@ const shell = readFileSync(SHELL, "utf8");
 for (const route of PRERENDER_ROUTES) {
   const outDir = path.join(DIST, route.path.replace(/^\//, ""));
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(path.join(outDir, "index.html"), withStaticBody(buildHead(shell, route), route), "utf8");
+  writeFileSync(path.join(outDir, "index.html"), withStaticBody(withCaseFrame(buildHead(shell, route), route), route), "utf8");
   console.log(`  prerendered ${route.path}`);
 }
 

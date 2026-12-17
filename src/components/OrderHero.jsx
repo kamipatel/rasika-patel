@@ -73,6 +73,8 @@ const CSS = `
 .oh-size button { position: relative; z-index: 1; font: 700 15px var(--body); min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--mx-ink); cursor: pointer; transition: color 160ms var(--mx-ease-out); }
 .oh-size button[aria-pressed="true"] { color: var(--mx-lime); }
 .oh-thumb { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--mx-ink); }
+.oh-proof-link { color: var(--mx-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; white-space: nowrap; }
+.oh-proof-link:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 2px; border-radius: 4px; }
 .oh-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; font-weight: 600; }
 .oh-links a { color: var(--mx-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; padding: 10px 0; }
 /* The drawn cup is the hero's main element (canvas option 7). Its matcha
@@ -184,9 +186,9 @@ html.poured .oh-tag, .pour-dark .oh-tag { border-color: rgb(238 242 222 / 0.55);
   .oh-nums b { display: block; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
   .oh-nums span { display: block; font-size: 14px; line-height: 1.3; margin-top: 2px; }
   .oh-sub { order: 2; font-size: 18px; max-width: none; }
-  .oh-copy > div { order: 3; }
-  .oh-copy > .oh-links { display: none; }
-  .oh-card { order: 4; }
+  .oh-copy > .oh-links { order: 3; margin-top: -4px; }
+  .oh-copy > div { order: 4; }
+  .oh-card { order: 5; }
   }
 `;
 
@@ -234,6 +236,13 @@ export default function OrderHero({ onPearl }) {
           </h1>
           <p className="oh-sub oh-enter" style={enter(0.2)}>I build apps, then I get people to use them. Looking for a summer 2027 internship.</p>
 
+          {/* Plain next steps, before any controls: a recruiter should not have
+              to configure the page to find the work or the résumé. */}
+          <div className="oh-links oh-enter" style={enter(0.22)}>
+            <a href="#work">Selected work</a>
+            <Link to="/resume">Résumé</Link>
+          </div>
+
           <div className="oh-enter" style={enter(0.26)}>
             <div className="oh-label" id="oh-role-label">Role you're hiring for</div>
             <div className="oh-pills" role="group" aria-labelledby="oh-role-label">
@@ -257,10 +266,6 @@ export default function OrderHero({ onPearl }) {
             </div>
           </div>
 
-          <div className="oh-links oh-enter" style={enter(0.34)}>
-            <a href="#work">See all my work</a>
-            <a href="/RasikaPatelResume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
-          </div>
         </div>
 
         <div className={`oh-scene oh-enter${HERO_ME ? " has-me" : ""}`} style={enter(0.12)}>
@@ -339,7 +344,7 @@ export default function OrderHero({ onPearl }) {
               exit={reduced ? undefined : { opacity: 0, y: -4, transition: { duration: 0.12, ease: EASE } }}
             >
               {proofs.map((p) => (
-                <li key={p.big}><b>{p.big}{p.tag && <em className="oh-tag">{p.tag}</em>}</b><span>{p.small}</span></li>
+                <li key={p.big}><b>{p.big}{p.tag && <em className="oh-tag">{p.tag}</em>}</b><span>{p.small}{p.to && <>{" "}<Link to={p.to} className="oh-proof-link clickable">See the case</Link></>}</span></li>
               ))}
             </motion.ul>
           </AnimatePresence>

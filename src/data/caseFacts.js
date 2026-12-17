@@ -40,17 +40,17 @@ export const caseFacts = {
       "Bet on ranked lists over crowd reviews: 11 reviews a month, but one ranked list got 100K+ views.",
     ],
     impact: [
+      { value: "1,136", label: "people used the app" },
+      { value: "1 in 3", label: "came back more than once" },
       { value: "700+", label: "App Store downloads" },
       { value: "100K+", label: "views on the matcha rankings post" },
-      { value: "3.7K+", label: "shares of that post" },
-      { value: "1.3K+", label: "Instagram followers" },
     ],
     structure: [
       { label: "Audience", text: "UT students, and the local spots trying to reach them." },
       { label: "Positioning", text: "What's on near campus today: pop-ups, deals, and free stuff." },
       { label: "Go-to-market", text: "Instagram with $0 in ads. The full ranking goes on slide one." },
       { label: "My role", text: "Founder: product, design, code with Claude Code, growth." },
-      { label: "Results", text: "700+ downloads. 100K+ views and 3.7K+ shares on one post. 1.3K+ followers." },
+      { label: "Results", text: "1,136 people used it and 1 in 3 came back. 700+ downloads. 100K+ views on one post." },
     ],
     beforeAfter: [
       { label: "Instagram followers", before: "440", after: "1.3K+", beforeN: 440, afterN: 1379, note: "Mar to Nov 2026" },
@@ -111,7 +111,7 @@ export const caseFacts = {
       { value: "$9,000", label: "saved per groundwater drill test (Well Water Finders)" },
     ],
     structure: [
-      { label: "Audience", text: "24K+ UT users on HerdUp, and a groundwater startup's clients." },
+      { label: "Audience", text: "HerdUp, a platform with 24K+ UT users, and a groundwater startup's clients." },
       { label: "My role", text: "UX Design Consultant, Fall 2024 to Fall 2025." },
       { label: "Results", text: "A clearer flow saved the client $9,000 per groundwater drill test." },
     ],
@@ -191,7 +191,7 @@ export const caseFacts = {
       "Students add their major and interests, then follow orgs and see their events.",
     ],
     structure: [
-      { label: "Audience", text: "UT students looking for orgs. The platform serves 24K+ UT users." },
+      { label: "Audience", text: "UT students looking for orgs. HerdUp has 24K+ UT users." },
       { label: "My role", text: "UX Design Consultant at Texas Convergent, Jan to Dec 2025. Wireframes and UI in Figma." },
     ],
   },

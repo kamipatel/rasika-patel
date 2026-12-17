@@ -61,7 +61,7 @@ export default function PickupWindow() {
         <h2 className="pk-title">
           Order's up. Say hi.
         </h2>
-        <p className="pk-sub">Hiring a summer 2027 intern in marketing, product, communications, innovation or AI? I'd love to chat.</p>
+        <p className="pk-sub">Hiring a summer 2027 marketing or product intern? I'd love to chat. Comms, innovation, and AI roles too.</p>
         <div className="pk-mailrow">
           <a className="pk-mail" href="mailto:rasikap@utexas.edu">rasikap@utexas.edu</a>
           <button type="button" className="pk-copy" onClick={() => { navigator.clipboard?.writeText("rasikap@utexas.edu"); setCopied(true); setTimeout(() => setCopied(false), 1800); }}><span className="pk-copy-labels"><span aria-hidden={copied}>Copy</span><span aria-hidden={!copied}>Copied</span></span></button>

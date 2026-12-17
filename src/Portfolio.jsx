@@ -307,7 +307,7 @@ export default function Portfolio({ theme = "dark" }) {
 
         {/* About: the cup label */}
         <div data-theme="dark" data-block="about" style={{ background: "var(--bg)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="about" className="cup-pad" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <section id="about" className="cup-pad" aria-label="About section" style={{ padding: "clamp(60px, 8vw, 96px) clamp(24px, 6vw, 80px) clamp(36px, min(5vw, 7vh), 72px)", maxWidth: "1200px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 40px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               I build the product,{" "}
@@ -319,13 +319,13 @@ export default function Portfolio({ theme = "dark" }) {
 
         {/* Decisions: the calls I made, for PM and marketing readers */}
         <div data-theme="light" data-block="decisions" style={{ background: "var(--mx-milk)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="decisions" data-cup-avoid aria-labelledby="decisions-title" style={{ padding: "clamp(64px, 8vw, 128px) clamp(24px, 6vw, 80px)", maxWidth: "1400px", margin: "0 auto", position: "relative", zIndex: 10 }}>
+        <section id="decisions" data-cup-avoid aria-labelledby="decisions-title" style={{ padding: "clamp(40px, min(6vw, 8vh), 88px) clamp(24px, 6vw, 80px)", maxWidth: "1400px", margin: "0 auto", position: "relative", zIndex: 10 }}>
           <Reveal reduced={reduced}>
             <h2 id="decisions-title" style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: "0 0 14px", maxWidth: "18ch", overflowWrap: "break-word" }}>
               The calls I made.
             </h2>
             <p style={{ margin: 0, maxWidth: "46ch", fontFamily: "var(--body)", fontSize: 19, lineHeight: 1.5 }}>
-              Every one started with a number. Tap one to see what I did.
+              Every one started with a number. Tap one for the detail.
             </p>
           </Reveal>
           <Decisions />
@@ -333,7 +333,7 @@ export default function Portfolio({ theme = "dark" }) {
 
         {/* Work: the menu board */}
         <div data-theme="light" data-block="work" style={{ background: "var(--mx-oat)", color: "var(--text-light)", position: "relative", zIndex: 10 }}>
-        <section id="work" aria-label="Work section" style={{ padding: "clamp(60px, 8vw, 96px) 0", position: "relative", zIndex: 10 }}>
+        <section id="work" aria-label="Work section" style={{ padding: "clamp(36px, min(5vw, 7vh), 72px) 0 clamp(60px, 8vw, 96px)", position: "relative", zIndex: 10 }}>
           <div style={{ padding: "0 clamp(24px, 6vw, 80px)", maxWidth: "1200px", margin: "0 auto 32px" }}>
             <Reveal reduced={reduced}>
               <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(34px, 6vw, 64px)", fontWeight: 800, lineHeight: 1.02, letterSpacing: "-1.5px", margin: 0, maxWidth: "18ch", overflowWrap: "break-word" }}>

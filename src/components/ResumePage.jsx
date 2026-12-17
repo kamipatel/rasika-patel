@@ -22,11 +22,43 @@ const useMediaQuery = (query) => {
   return matches;
 };
 
+/* Short labels so nothing truncates; the full address sits below, where it can
+   wrap and be copied. aria-label keeps the destination for screen readers. */
+const EMAIL = "rasikap@utexas.edu";
 const CONTACT_LINKS = [
-  { label: "rasikap@utexas.edu", href: "mailto:rasikap@utexas.edu", icon: Mail },
-  { label: "linkedin.com/in/rasikapatel", href: "https://www.linkedin.com/in/rasikapatel/", icon: Linkedin },
-  { label: "Download PDF", href: RESUME_PDF_URL, icon: FileDown },
+  { label: "Email", aria: `Email ${EMAIL}`, href: `mailto:${EMAIL}`, icon: Mail },
+  { label: "LinkedIn", aria: "LinkedIn profile, linkedin.com/in/rasikapatel, opens in a new tab", href: "https://www.linkedin.com/in/rasikapatel/", icon: Linkedin },
+  { label: "Download PDF", aria: "Download my résumé as a PDF, opens in a new tab", href: RESUME_PDF_URL, icon: FileDown },
 ];
+
+const CONTACT_CSS = `
+.rp-addr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 72px; font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--text-light); }
+.rp-addr > span:first-of-type { overflow-wrap: anywhere; user-select: all; }
+.rp-copy { font: inherit; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--accent); background: transparent; color: var(--text-light); cursor: pointer; transition: background-color 200ms var(--mx-ease-out), color 200ms var(--mx-ease-out); }
+.rp-copy:hover, .rp-copy:focus-visible { background: var(--accent); color: #0f1d14; }
+.rp-copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.rp-copy-labels { display: inline-grid; }
+.rp-copy-labels > span { grid-area: 1 / 1; text-align: center; transition: opacity 150ms var(--mx-ease-out); }
+.rp-copy-labels > span[aria-hidden="true"] { opacity: 0; }
+`;
+
+function EmailLine() {
+  const [copied, setCopied] = useState(false);
+  return (
+    <p className="rp-addr">
+      <style>{CONTACT_CSS}</style>
+      <span>{EMAIL}</span>
+      <button
+        type="button"
+        className="rp-copy clickable"
+        onClick={() => { navigator.clipboard?.writeText(EMAIL); setCopied(true); setTimeout(() => setCopied(false), 1800); }}
+      >
+        <span className="rp-copy-labels"><span aria-hidden={copied}>Copy email</span><span aria-hidden={!copied}>Copied</span></span>
+      </button>
+      <span className="sr-only" aria-live="polite">{copied ? "Email copied" : ""}</span>
+    </p>
+  );
+}
 
 function SectionHead({ eyebrow, title, reduced }) {
   return (
@@ -185,13 +217,14 @@ export default function ResumePage() {
             display: "grid",
             gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fill, minmax(220px, 1fr))",
             gap: "12px",
-            marginBottom: "72px",
+            marginBottom: "16px",
           }}
         >
-          {CONTACT_LINKS.map(({ label, href, icon: Icon }) => (
+          {CONTACT_LINKS.map(({ label, aria, href, icon: Icon }) => (
             <a
               key={href}
               href={href}
+              aria-label={aria}
               target={href.startsWith("mailto:") ? undefined : "_blank"}
               rel="noopener noreferrer"
               className="clickable link-card"
@@ -238,6 +271,8 @@ export default function ResumePage() {
             </a>
           ))}
         </div>
+
+        <EmailLine />
 
         {/* ─── Education ─── */}
         <SectionHead eyebrow="Education" title="McCombs School of Business" reduced={reduced} />

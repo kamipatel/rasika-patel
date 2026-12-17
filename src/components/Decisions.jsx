@@ -2,61 +2,69 @@ import { useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
 /*
- * "The calls I made": seven tap-to-flip cards, each tagged with its source. Front = the number I saw.
- * Back = what I did about it. Every figure here is already on the site,
+ * "The calls I made": seven tap-to-flip cards, each tagged with its source.
+ * Front = the number I saw and the decision it drove, so the call reads
+ * without a tap. Back = the detail behind it. Most important cards first. Every figure here is already on the site,
  * in the Xplore and ServiceNow case studies or on the project pages.
  * Each card is a real <button> (aria-pressed), so it works with a tap, a
  * click, Enter or Space. Reduced motion swaps faces with no 3D turn.
  */
 const CARDS = [
   {
+    id: "login",
+    num: "43%",
+    front: "of new people left at the login wall.",
+    did: "So I made Xplore guest-first.",
+    back: "Browse freely, sign in only to save or review. The wall now comes after people see the value.",
+    tag: "Xplore, PostHog",
+  },
+  {
+    id: "servicenow",
+    num: "90–95%",
+    front: "of ~450 speaker profiles were dormant. Found in 15+ interviews.",
+    did: "So I moved the Bureau to an application.",
+    back: "~10 directors endorsed the model and handed it to the internal tech team to build. A stakeholder decision, not a launch.",
+    tag: "ServiceNow",
+  },
+  {
+    id: "carrot",
+    num: "+121%",
+    front: "sales, with 200+ repeat customers.",
+    did: "After I rebranded the packaging and posters.",
+    back: "I also redid the social visuals and ran the stall at 3 farmers market locations.",
+    tag: "The Cultured Carrot",
+  },
+  {
+    id: "return",
+    num: "2.5x",
+    front: "the return rate for new people who opened something on day one (20% vs 8%).",
+    did: "So I rebuilt Home around live deals.",
+    back: "Deals and events starting soon now lead Home. It's a comparison between two groups, not a tested cause.",
+    tag: "Xplore",
+  },
+  {
     id: "events",
     num: "6x",
-    front: "Events got 6x the taps of weekly specials (28.6% vs 4.7%).",
-    back: "So I automated the event supply. 73 events a month by hand became 222 a month with an AI pipeline.",
+    front: "the taps on events vs weekly specials (28.6% vs 4.7%).",
+    did: "So I automated the event supply.",
+    back: "73 events a month by hand became 222 a month with an AI pipeline.",
     tag: "Xplore",
   },
   {
     id: "format",
     num: "18x",
-    front: "Same matcha ranking, two formats. 6,407 views vs 119,185.",
-    back: "The full ranking goes on slide one now. That post hit 100K+ views and 3.7K+ shares, $0 in ads.",
+    front: "views from the same matcha ranking in a new format. 6,407 vs 119,185.",
+    did: "So the full ranking goes on slide one.",
+    back: "That post hit 100K+ views and 3.7K+ shares, $0 in ads.",
     tag: "Xplore, Instagram",
-  },
-  {
-    id: "carrot",
-    num: "+121%",
-    front: "sales after my rebrand, with 200+ repeat customers.",
-    back: "I rebranded the packaging, posters and social visuals, and ran the stall at 3 farmers market locations.",
-    tag: "The Cultured Carrot",
   },
   {
     id: "momentum",
     num: "100K+",
     front: "organic views on Texas Momentum content.",
-    back: "I led design and marketing for 40+ student interns across two program cycles.",
+    did: "I led design and marketing for it.",
+    back: "40+ student interns across two program cycles, spring 2025 and spring 2026.",
     tag: "Texas Momentum",
-  },
-  {
-    id: "return",
-    num: "2.5x",
-    front: "as likely to come back if new people open something on day one (20% vs 8%).",
-    back: "So I rebuilt Home to lead with live deals and events starting soon.",
-    tag: "Xplore",
-  },
-  {
-    id: "servicenow",
-    num: "90–95%",
-    front: "of ~450 ServiceNow speaker profiles were dormant. Found in 15+ interviews.",
-    back: "So I moved the Speakers Bureau from open nomination to an application. ~10 directors endorsed it.",
-    tag: "ServiceNow",
-  },
-  {
-    id: "login",
-    num: "43%",
-    front: "of new people left at the login wall. That was the leak.",
-    back: "So I made Xplore guest-first. Browse freely, sign in only to save or review.",
-    tag: "Xplore, PostHog",
   },
 ];
 
@@ -64,7 +72,7 @@ const CSS = `
 .dc-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 40px 0 0; }
 @media (max-width: 560px) { .dc-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1100px) { .dc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.dc-card { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: 236px; perspective: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dc-card { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; min-height: 268px; perspective: 1100px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dc-card:focus-visible { outline: 3px solid var(--mx-ink); outline-offset: 4px; border-radius: 26px; }
 /* Two layers so the two motions never share a curve: .dc-tilt takes the 200ms hover lean, .dc-inner takes the 480ms flip. */
 .dc-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 200ms var(--mx-ease-out); }
@@ -77,6 +85,7 @@ const CSS = `
 .dc-num { font-family: var(--display); font-weight: 800; white-space: nowrap; font-size: clamp(34px, 3.2vw, 56px); line-height: 0.9; letter-spacing: -0.04em; }
 .dc-text { font-family: var(--body); font-size: 17px; line-height: 1.4; margin-top: 14px; }
 .dc-back .dc-text { font-size: 18px; margin-top: 0; }
+.dc-did { font-family: var(--body); font-weight: 700; font-size: 17px; line-height: 1.35; margin-top: 10px; }
 .dc-foot { margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--mono); font-size: 15px; opacity: 0.8; }
 .dc-flip { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
 .dc-flip svg { transition: transform 200ms var(--mx-ease-out); }
@@ -121,7 +130,8 @@ export default function Decisions() {
                   <span className="dc-face dc-front" aria-hidden={on}>
                     <span className="dc-num">{c.num}</span>
                     <span className="dc-text">{c.front}</span>
-                    <span className="dc-foot"><span>{c.tag}</span><span className="dc-flip"><Flip /> What I did</span></span>
+                    <span className="dc-did">{c.did}</span>
+                    <span className="dc-foot"><span>{c.tag}</span><span className="dc-flip"><Flip /> More</span></span>
                   </span>
                   <span className="dc-face dc-back" aria-hidden={!on}>
                     <span className="dc-text">{c.back}</span>

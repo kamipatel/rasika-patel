@@ -18,9 +18,9 @@ export const HERO_MENU = [
     previewLabel: "Preview the ServiceNow case",
     quick: [{ big: "200K+ organic views", tag: "Xplore", small: "on Instagram, with $0 in ads." }],
     full: [
-      { big: "200K+ organic views", tag: "Xplore", small: "on Instagram with $0 in ads. One post hit 100K+." },
-      { big: "Sales up 121%", tag: "The Cultured Carrot", small: "after I rebranded a farmers market stall." },
-      { big: "~10 directors", tag: "ServiceNow", small: "endorsed the Speakers Bureau model I designed at ServiceNow." },
+      { big: "200K+ organic views", tag: "Xplore", small: "across Xplore's Instagram, $0 in ads. Separately, putting the full ranking on slide one took one topic from 6.4K to 119K views." },
+      { big: "Sales up 121%", tag: "The Cultured Carrot", small: "after I rebranded a farmers market stall's packaging and posters.", to: "/projects/cultured-carrot" },
+      { big: "~10 directors", tag: "ServiceNow", small: "endorsed the Speakers Bureau model I designed. A stakeholder decision, not a launch." },
     ],
   },
   {
@@ -30,15 +30,15 @@ export const HERO_MENU = [
     full: [
       { big: "700+ downloads", small: "on Xplore Austin, built solo with Claude Code." },
       { big: "43% drop-off", small: "at the login wall, so I made the app guest-first." },
-      { big: "2.5x", small: "as likely to come back if new people open something on day one." },
+      { big: "20% vs 8%", small: "came back when new people opened something on day one, vs when they didn't. So Home leads with live deals now." },
     ],
   },
   {
     id: "comms", label: "Comms", drink: "a comms cold foam", fill: "#7FA650", level: 0.7,
     cta: { label: "See my Harkey work", to: "/projects/harkey" },
-    quick: [{ big: "Harkey Institute", small: "Social and the content calendar at McCombs." }],
+    quick: [{ big: "Harkey Institute", small: "I designed and ran social and the content calendar at McCombs this fall." }],
     full: [
-      { big: "Harkey Institute", small: "I run social and the content calendar at McCombs." },
+      { big: "Harkey Institute", small: "I designed and ran social and the content calendar at McCombs this fall." },
       { big: "100K+ views", small: "on Texas Momentum content, all organic." },
       { big: "Registration up ~35%", small: "for CID events, with assets I made in Figma and Canva." },
     ],
@@ -59,7 +59,7 @@ export const HERO_MENU = [
     quick: [{ big: "Built with Claude", small: "Xplore went from idea to the App Store with Claude Code." }],
     full: [
       { big: "Built with Claude", small: "Xplore Austin went from idea to the App Store with Claude Code." },
-      { big: "AI workflows", small: "Claude workflows that read our Meta analytics at Harkey." },
+      { big: "AI workflows", small: "I built Claude workflows that read the Harkey Institute's Meta analytics." },
     ],
   },
 ];
